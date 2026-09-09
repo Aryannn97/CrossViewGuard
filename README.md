@@ -114,12 +114,16 @@ These are experimental targets, not promised results. A negative result remains 
 
 ## Available device and maintainer
 
-- **Development device:** personal computer for coding, data preparation, visualization, and lightweight tests
-- **Planned experiment compute:** one university or cloud NVIDIA GPU; the implementation is designed for approximately 12-16 GB of VRAM by using a 4-bit Qwen2.5-VL-3B checkpoint
+- **Development device:** ASUS TUF Gaming A15 laptop running 64-bit Windows 11
+- **Processor:** AMD Ryzen 7 6800H with Radeon Graphics, 3.20 GHz
+- **Memory:** 16 GB RAM (15.2 GB usable)
+- **Graphics:** NVIDIA GeForce RTX 3050 Ti Laptop GPU with 4 GB VRAM, plus integrated AMD Radeon Graphics
+- **Storage:** 954 GB total with approximately 95 GB free at the time of the proposal audit
+- **Planned experiment compute:** the laptop will handle coding, data preparation, visualization, metrics, and lightweight smoke tests. Full six-camera VLM inference will use one university or cloud NVIDIA GPU with approximately 12-16 GB VRAM. The 4 GB laptop GPU is not treated as sufficient for the full evaluation workload.
 - **Physical hardware:** no car, robot, LiDAR, radar, or camera purchase is required
 - **Maintainer for Claude Code or other coding assistance:** Aryan Dandwekar
 
-Exact local GPU, RAM, and operating-system details will be recorded after the available personal device is confirmed.
+The storage plan uses nuScenes mini and a carefully selected DriveBench subset rather than downloading every available dataset split. Cached VLM scores will be retained, while redundant media and temporary outputs will be removed after validation.
 
 ## Repository structure
 
@@ -152,7 +156,7 @@ CrossViewGuard/
 - [x] AI novelty and feasibility audit
 - [x] Proposal and experiment specification
 - [x] Decision-policy skeleton and unit tests
-- [ ] Device details confirmed
+- [x] Device details confirmed
 - [ ] DriveBench/nuScenes pilot data prepared
 - [ ] Camera-only baseline reproduced
 - [ ] Calibration and conditional verifier implemented

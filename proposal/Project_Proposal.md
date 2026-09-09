@@ -110,7 +110,9 @@ The proposed contribution is the narrow combination of: (1) an independent rathe
 
 ## 7. Device, Maintainer, and Feasibility
 
-Development and data preparation will use a personal computer. GPU-intensive inference is planned for one university or cloud NVIDIA GPU. The implementation targets approximately 12-16 GB of VRAM through Qwen2.5-VL-3B 4-bit inference, small image batches, and cached scores. No car, robot, camera, LiDAR, radar, or other physical hardware needs to be purchased. Exact personal-device GPU, RAM, and operating-system details will be added once confirmed.
+Development will use an ASUS TUF Gaming A15 laptop running 64-bit Windows 11. The device has an AMD Ryzen 7 6800H processor at 3.20 GHz, 16 GB RAM (15.2 GB usable), an NVIDIA GeForce RTX 3050 Ti Laptop GPU with 4 GB VRAM, and integrated AMD Radeon Graphics. Its 954 GB drive had approximately 95 GB free at the time of the proposal audit.
+
+The laptop is sufficient for coding, data preparation, semantic-BEV rendering, metrics, visualization, and lightweight smoke tests. It is not treated as the primary device for full six-camera Qwen2.5-VL-3B evaluation because 4 GB of discrete VRAM provides limited inference headroom. GPU-intensive experiments will use one university or cloud NVIDIA GPU with approximately 12-16 GB VRAM, 4-bit model loading, batch size one, and cached action scores. The data plan begins with nuScenes mini and a selected DriveBench subset to remain within local storage limits. No car, robot, camera, LiDAR, radar, or other physical hardware needs to be purchased.
 
 Aryan Dandwekar is the sole developer, repository maintainer, and maintainer for potential Claude Code assistance.
 
