@@ -1,0 +1,67 @@
+project:
+  name: CrossViewGuard
+  seed: 249
+
+data:
+  pilot: nuscenes-mini
+  primary: drivebench-nuscenes-matched
+  unique_frame_target: [200, 400]
+  split_unit: scene
+  action_classes:
+    - STOP
+    - SLOW_OR_YIELD
+    - MAINTAIN
+    - ACCELERATE
+    - LEFT
+    - RIGHT
+  corruptions:
+    - blur
+    - low_light
+    - partial_occlusion
+    - camera_loss
+
+model:
+  id: Qwen/Qwen2.5-VL-3B-Instruct
+  frozen: true
+  quantization_bits: 4
+  input_layout: six_camera_mosaic
+  prediction: candidate_conditional_log_likelihood
+
+calibration:
+  method: temperature_scaling
+  target_coverage: 0.80
+  tune_on: validation
+
+gate:
+  primary_model: logistic_regression
+  optional_model: mlp
+  features:
+    - calibrated_max_probability
+    - top_two_margin
+    - predictive_entropy
+    - brightness
+    - contrast
+    - blur_score
+    - missing_view_fraction
+
+verification:
+  representation: annotation_rendered_semantic_bev
+  policy: agree_and_bev_confident_else_abstain
+  noisy_bev_ablations:
+    - actor_position_noise
+    - actor_deletion
+    - map_layer_removal
+
+metrics:
+  primary: selective_wrong_action_risk_at_80_coverage
+  secondary:
+    - macro_f1
+    - failure_detection_auroc
+    - risk_coverage_auc
+    - expected_calibration_error
+    - brier_score
+    - clean_false_abstention_rate
+    - bev_trigger_rate
+    - mean_latency_ms
+    - p95_latency_ms
+    - peak_gpu_memory_mb

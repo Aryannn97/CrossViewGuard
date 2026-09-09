@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crossviewguard"
+version = "0.1.0"
+description = "Conditional BEV verification and calibrated abstention for driving VLMs"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Aryan Dandwekar"}]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
