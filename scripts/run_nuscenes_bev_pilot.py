@@ -207,6 +207,11 @@ def load_frame_records(nusc, dataroot: Path, frames_per_scene: int, seed: int):
                 sd = nusc.get("sample_data", sample["data"][camera])
                 image_paths[camera] = dataroot / sd["filename"]
             annots = [nusc.get("sample_annotation", token) for token in sample["anns"]]
+            # nuScenes sample_annotation records identify an instance; the
+            # category is stored on that instance, not on the annotation.
+            for annotation in annots:
+                instance = nusc.get("instance", annotation["instance_token"])
+                annotation["category_token"] = instance["category_token"]
             records.append({
                 "scene_id": scene["token"], "scene_name": scene["name"],
                 "sample_id": sample["token"], "split": scene_splits[scene["token"]],
