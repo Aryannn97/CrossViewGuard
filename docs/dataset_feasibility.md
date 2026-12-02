@@ -15,15 +15,19 @@ The official [nuScenes tutorial](https://www.nuscenes.org/tutorials/nuscenes_tut
 ## DriveLM sample and DriveQA alternatives
 
 The official [DriveLM repository](https://github.com/OpenDriveLab/DriveLM/blob/main/challenge/README.md)
-states that a small `train_sample.json` and sampled images are available for a
-demo; the [DriveLM Hugging Face dataset page](https://huggingface.co/datasets/OpenDriveLab/DriveLM)
-also describes an image subset. This may support a quick image-plus-QA model
-smoke test if downloaded and license terms are accepted. It is not a drop-in
-CrossViewGuard evaluation: the task is graph-based visual QA, not the proposal's
-six-class driving action; camera/BEV paired outputs, DriveBench corruption
-conditions, and action ground truth are not thereby established. The dataset
-page lists CC BY-NC-SA 4.0, and the underlying nuScenes imagery remains subject
-to nuScenes terms.
+offers a small `train_sample.json` and sampled images for a demo; its
+[Hugging Face dataset page](https://huggingface.co/datasets/OpenDriveLab/DriveLM)
+describes a larger image subset. We downloaded only the official demo
+annotation and its referenced images to temporary storage to verify the paths:
+2 scene tokens, 9 keyframes, 54 unique camera JPEGs (about 6.1 MB), including
+behavior QA. This is a genuine image-input smoke-test candidate, but two scenes
+cannot support the required calibration/validation/test scene-disjoint split.
+It is not a drop-in CrossViewGuard evaluation: its task is graph-based visual
+QA, not the proposal's six-class action; the sample has no paired semantic BEV
+rasters, and DriveBench corruption conditions are absent. The dataset page
+lists CC BY-NC-SA 4.0, and underlying nuScenes imagery remains subject to
+nuScenes terms. The images and annotation are outside this Git repository and
+must not be pushed.
 
 The [DriveQA dataset page](https://huggingface.co/datasets/DriveQA/DriveQA_Dataset)
 lists a 42.7 GB dataset, with image archives ranging from hundreds of MB to
