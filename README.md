@@ -156,9 +156,11 @@ CrossViewGuard/
 |-- scripts/
 |   |-- evaluate_scores.py
 |   |-- generate_architecture.py
+|   |-- run_drivelm_vlm_pilot.py
 |   |-- run_synthetic_demo.py
 |   `-- run_synthetic_stress_test.py
 |-- results/
+|   |-- drivelm_vlm_pilot/
 |   |-- synthetic_demo/
 |   `-- synthetic_stress_test/
 |-- tests/
@@ -238,7 +240,25 @@ python scripts/run_synthetic_demo.py
 
 The script writes `results/synthetic_demo/metrics.json`, `test_predictions.csv`, and the vector chart `coverage.svg`. These results exercise policy plumbing only: they are **not** measurements from Qwen, DriveBench, nuScenes, or a vehicle. See [Synthetic demo notes](docs/synthetic_demo.md) for assumptions and interpretation.
 
-The existing decision policy is a routing primitive, not an end-to-end driving system. Real VLM inference, dataset alignment, learned/calibrated risk estimation, GPU profiling, and real-data evaluation remain unfinished. Do not use synthetic scores as real-world safety evidence.
+The existing decision policy is a routing primitive, not an end-to-end driving system. A small real-image VLM smoke pilot now exists, but dataset alignment, BEV verification, learned/calibrated risk estimation on real data, and a scene-disjoint evaluation remain unfinished. Do not use synthetic scores as real-world safety evidence.
+
+## DriveLM real-image VLM smoke pilot
+
+The repo includes a script for running frozen `Qwen/Qwen2.5-VL-3B-Instruct` on the official DriveLM challenge demo images. It maps only two annotation actions (`STOP`, `GO_STRAIGHT`), creates a six-camera mosaic, and compares clean images with Gaussian blur, low-light, and front-camera blackout perturbations. The pilot is real model inference on real sample images; the corruptions are synthetic.
+
+To reproduce it, use a CUDA GPU environment with PyTorch installed for that CUDA version, then install the tested VLM-side packages:
+
+```bash
+python -m pip install -r requirements-vlm-pilot.txt
+python scripts/run_drivelm_vlm_pilot.py \
+  --annotations /path/to/train_sample.json \
+  --dataset-root /path/to/DriveLM_sample_images \
+  --output-dir results/drivelm_vlm_pilot
+```
+
+The dataset root is expected to contain `nuscenes/samples/<CAMERA_NAME>/...` images referenced by the annotation JSON. The demo annotations and sample images are provided separately from the larger DriveLM data; follow the [official DriveLM challenge instructions](https://github.com/OpenDriveLab/DriveLM/blob/main/challenge/README.md). The run downloads the model from the [Qwen2.5-VL-3B-Instruct model page](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct).
+
+The committed pilot results are in [`results/drivelm_vlm_pilot/`](results/drivelm_vlm_pilot/), including a [vector accuracy chart](results/drivelm_vlm_pilot/accuracy_by_condition.svg). On nine keyframes from two scenes, descriptive accuracy was 4/9 clean, 4/9 with blur, 1/9 in low light, and 4/9 after front-camera blackout. The clean first forward pass was a 1.51 s cold-start outlier; warmed forward passes were about 90–173 ms. The RTX 4090 peak allocated memory, including the model, was about 7.39 GB. These values are descriptive only: frames are not independent, class coverage is limited to two actions, and this pilot does not include BEV, a train/calibration/test split, calibrated probabilities, or a safety evaluation. See [`drivelm_vlm_pilot_summary.json`](results/drivelm_vlm_pilot/drivelm_vlm_pilot_summary.json) for the complete conditions and caveats.
 
 ## Synthetic shared-error stress test
 

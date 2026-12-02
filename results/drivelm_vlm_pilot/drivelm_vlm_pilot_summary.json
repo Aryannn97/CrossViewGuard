@@ -1,0 +1,85 @@
+{
+  "evidence_type": "real frozen VLM inference on the official DriveLM demo images; descriptive smoke pilot only",
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "device": "NVIDIA GeForce RTX 4090",
+  "dataset": "OpenDriveLab/DriveLM challenge train_sample.json and sampled nuScenes images",
+  "n_scenes": 2,
+  "n_keyframes": 9,
+  "label_mapping": {
+    "STOP": "planning QA target action is stationary",
+    "GO_STRAIGHT": "planning QA target action is go straight"
+  },
+  "conditions": [
+    "clean",
+    "gaussian_blur",
+    "low_light",
+    "front_camera_loss"
+  ],
+  "results_by_condition": {
+    "clean": {
+      "n_keyframes": 9,
+      "accuracy_descriptive_only": 0.4444444444444444,
+      "mean_restricted_action_probability": 0.541424936718411,
+      "prediction_flip_rate_vs_clean": 0.0,
+      "mean_model_forward_latency_ms": 263.2125925997065,
+      "median_model_forward_latency_ms": 104.52622710727155,
+      "peak_gpu_memory_mb_including_model": 7386.21044921875,
+      "label_counts": {
+        "STOP": 5,
+        "GO_STRAIGHT": 4
+      }
+    },
+    "gaussian_blur": {
+      "n_keyframes": 9,
+      "accuracy_descriptive_only": 0.4444444444444444,
+      "mean_restricted_action_probability": 0.5380640692181058,
+      "prediction_flip_rate_vs_clean": 0.2222222222222222,
+      "mean_model_forward_latency_ms": 99.07744338528977,
+      "median_model_forward_latency_ms": 95.27883492410183,
+      "peak_gpu_memory_mb_including_model": 7386.21044921875,
+      "label_counts": {
+        "STOP": 5,
+        "GO_STRAIGHT": 4
+      }
+    },
+    "low_light": {
+      "n_keyframes": 9,
+      "accuracy_descriptive_only": 0.1111111111111111,
+      "mean_restricted_action_probability": 0.5345963570806715,
+      "prediction_flip_rate_vs_clean": 0.3333333333333333,
+      "mean_model_forward_latency_ms": 105.20346936148901,
+      "median_model_forward_latency_ms": 96.6301232110709,
+      "peak_gpu_memory_mb_including_model": 7386.21044921875,
+      "label_counts": {
+        "STOP": 5,
+        "GO_STRAIGHT": 4
+      }
+    },
+    "front_camera_loss": {
+      "n_keyframes": 9,
+      "accuracy_descriptive_only": 0.4444444444444444,
+      "mean_restricted_action_probability": 0.5514135691854689,
+      "prediction_flip_rate_vs_clean": 0.2222222222222222,
+      "mean_model_forward_latency_ms": 104.4477639047222,
+      "median_model_forward_latency_ms": 92.72256004624069,
+      "peak_gpu_memory_mb_including_model": 7386.21044921875,
+      "label_counts": {
+        "STOP": 5,
+        "GO_STRAIGHT": 4
+      }
+    }
+  },
+  "limitations": [
+    "Only 9 keyframes from 2 scenes; rows are not independent samples.",
+    "Only STOP and GO_STRAIGHT target actions occur; slow/accelerate/left/right are absent.",
+    "No scene-disjoint calibration/validation/test evaluation is supported.",
+    "Action probabilities are normalized over two allowed next-token codes, not calibrated probabilities.",
+    "No BEV branch or conditional verification was run in this pilot.",
+    "Synthetic image corruptions are controlled perturbations, not measured sensor failures.",
+    "This pilot does not establish vehicle safety or real-world performance."
+  ],
+  "outputs": [
+    "drivelm_vlm_pilot_predictions.csv",
+    "drivelm_vlm_pilot_summary.json"
+  ]
+}
