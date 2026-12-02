@@ -17,7 +17,7 @@ The original proposal and September 2026 commits were created by Aryan before Ha
 
 ## Abstract
 
-Driving vision-language models (VLMs) can return plausible and confident decisions even when their camera inputs are blurred, dark, blocked, or missing. CrossViewGuard investigates whether an independent bird's-eye-view (BEV) representation can serve as an on-demand second opinion for these unreliable cases. A frozen Qwen2.5-VL-3B model first predicts a discrete driving action from surround-view camera images. A lightweight reliability gate uses calibrated action scores and image-quality features to decide whether the camera prediction should be accepted or sent for BEV verification. For triggered samples, the same model independently predicts from a semantic BEV raster derived from nuScenes annotations. Agreement supports acceptance; disagreement or low verifier confidence produces `ABSTAIN` and a safety-fallback signal. The system will be evaluated offline on matched DriveBench/nuScenes scenes under clean and corrupted camera conditions. The study focuses on selective risk, calibration, robustness, verifier-use rate, latency, and memory rather than claiming real-world vehicle safety.
+Driving vision-language models (VLMs) can return plausible decisions when camera inputs are blurred, dark, blocked, or missing. CrossViewGuard studies whether a bird's-eye-view (BEV) representation can serve as an on-demand second opinion, with abstention when evidence is weak. The proposed design uses a camera VLM, an error-risk gate, and a separate BEV action score. The current implementation is a limited pilot: frozen Qwen2.5-VL-3B inference on nuScenes-mini camera mosaics and an annotation-derived actor-box BEV, with weak future-motion proxy labels and controlled camera corruptions. Its fitted risk gate did not produce a reliable calibrated system, and the actor-only BEV performed poorly. The results are exploratory and do not support a safety claim; a mapped semantic BEV, larger scene-disjoint evaluation, and probability-calibration improvements remain open work.
 
 ## Research question
 
@@ -33,7 +33,9 @@ CrossViewGuard does not claim novelty from BEV, VLMs, corruption testing, or unc
 4. **Cost-aware evaluation:** Safety improvement is evaluated together with verifier trigger rate, latency, and GPU memory.
 5. **Verifier stress testing:** Ground-truth semantic BEV establishes an upper bound, followed by noisy and incomplete BEV ablations.
 
-## System overview
+## Proposed system overview
+
+This diagram records the research design. The pilot implements camera and actor-box BEV scoring plus an exploratory fitted error gate; it does not yet realize the full calibrated semantic-BEV system below.
 
 ```mermaid
 flowchart TD
@@ -47,7 +49,7 @@ flowchart TD
     F -->|Disagree or uncertain| H["ABSTAIN + safety fallback"]
 ```
 
-## Input and output
+## Proposed input and output
 
 **Inputs**
 
@@ -74,7 +76,7 @@ flowchart TD
 
 Large datasets, nuScenes media, and model weights will not be committed to this repository.
 
-## Technical approach
+## Proposed technical approach
 
 1. Run frozen **Qwen2.5-VL-3B-Instruct** on camera mosaics and score the six candidate actions by conditional log likelihood.
 2. Apply temperature scaling on a held-out calibration split.
@@ -159,13 +161,14 @@ CrossViewGuard/
 |   |-- generate_architecture.py
 |   |-- run_drivelm_vlm_pilot.py
 |   |-- run_nuscenes_bev_pilot.py
+|   |-- summarize_nuscenes_bev_pilot.py
 |   |-- run_synthetic_demo.py
 |   `-- run_synthetic_stress_test.py
 |-- results/
 |   |-- drivelm_vlm_pilot/
 |   |-- synthetic_demo/
 |   |-- synthetic_stress_test/
-|   `-- nuscenes_bev_pilot/            # generated locally; dataset/model excluded
+|   `-- nuscenes_bev_pilot/            # derived scores, evaluation, vector figures; dataset/model excluded
 |-- tests/
 |   |-- test_decision.py
 |   `-- test_nuscenes_bev_pilot.py
@@ -196,7 +199,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 ## Implemented versus planned model work
 
-The repository contains the policy primitive, synthetic studies, an evaluator for **precomputed** camera/BEV scores, and an exploratory nuScenes-mini pilot runner. The pilot builds six-view camera mosaics, controlled camera corruptions, weak trajectory-derived labels, and an annotation-derived actor-box BEV; it scores both modalities with frozen Qwen. The mini split has only ten scenes, labels are motion proxies, and no HD map expansion is included. The evaluator can fit a small logistic error-risk gate on calibration rows, select its trigger threshold on validation, and report test metrics. None of this should be treated as safety validation or a well-powered benchmark. See [the pilot protocol and limitations](docs/nuscenes_bev_pilot.md).
+The repository contains the policy primitive, synthetic studies, an evaluator for **precomputed** camera/BEV scores, and an exploratory nuScenes-mini pilot runner. The pilot builds six-view camera mosaics, controlled camera corruptions, weak trajectory-derived labels, and an annotation-derived actor-box BEV; frozen Qwen scores both modalities. The mini split has only ten scenes, labels are motion proxies, and no HD map expansion is included. The evaluator fits a small logistic error-risk gate on calibration rows, selects its trigger threshold on validation, and reports test metrics. In the current pilot the gate is poorly calibrated and conditional verification does not meaningfully reduce error. None of this is safety validation or a well-powered benchmark. See [the protocol and measured results](docs/nuscenes_bev_pilot.md).
 
 The score evaluator checks schema and scene leakage; it does not itself generate VLM scores. The pilot runner is separate and writes a paired camera/BEV score CSV. There are no model checkpoints or driving images in this repository. The proposed model is [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct); inference requires a compatible GPU runtime and legally obtained data.
 
@@ -214,12 +217,13 @@ Dataset starting points are the [DriveBench QA annotations](https://huggingface.
 - [x] Deterministic synthetic policy demonstration and vector output
 - [x] Scene-disjoint synthetic sensitivity analysis with a fitted synthetic risk gate and shared-error stress test
 - [x] nuScenes-mini matched camera/actor-BEV pilot pipeline and weak-label audit trail implemented
-- [ ] DriveBench/nuScenes pilot data prepared
-- [ ] Camera-only baseline reproduced
+- [x] nuScenes-mini subset prepared and 80-keyframe frozen-VLM camera/actor-BEV pilot run
+- [x] Exploratory camera-only baseline and controlled corruption measurements
 - [x] Conditional accept/verify/abstain policy primitive implemented and tested
-- [ ] Real VLM-driven calibration and semantic-BEV verifier integration
+- [x] Exploratory calibration-split logistic error gate and actor-box BEV score integration; calibration quality is poor
+- [ ] Temperature-scaled action probabilities, mapped semantic BEV, and robust conditional verification
 - [ ] Full ablations and final report completed
-- [ ] Real VLM inference, real-data results, and hardware profiling
+- [x] Exploratory real VLM inference, real-data pilot metrics, and RTX 4090 profiling
 - [ ] Final report PDF and two-minute video demo
 
 ## Proposal-stage verification
@@ -242,7 +246,7 @@ python scripts/run_synthetic_demo.py
 
 The script writes `results/synthetic_demo/metrics.json`, `test_predictions.csv`, and the vector chart `coverage.svg`. These results exercise policy plumbing only: they are **not** measurements from Qwen, DriveBench, nuScenes, or a vehicle. See [Synthetic demo notes](docs/synthetic_demo.md) for assumptions and interpretation.
 
-The existing decision policy is a routing primitive, not an end-to-end driving system. A small real-image VLM smoke pilot now exists, but dataset alignment, BEV verification, learned/calibrated risk estimation on real data, and a scene-disjoint evaluation remain unfinished. Do not use synthetic scores as real-world safety evidence.
+The existing decision policy is a routing primitive, not an end-to-end driving system. The nuScenes-mini pilot adds real VLM inference and matched actor-box BEV scoring, but its held-out slice contains only two scenes and its labels are weak motion proxies. Do not use either pilot or synthetic scores as real-world safety evidence.
 
 ## DriveLM real-image VLM smoke pilot
 
@@ -261,6 +265,32 @@ python scripts/run_drivelm_vlm_pilot.py \
 The dataset root is expected to contain `nuscenes/samples/<CAMERA_NAME>/...` images referenced by the annotation JSON. The demo annotations and sample images are provided separately from the larger DriveLM data; follow the [official DriveLM challenge instructions](https://github.com/OpenDriveLab/DriveLM/blob/main/challenge/README.md). The run downloads the model from the [Qwen2.5-VL-3B-Instruct model page](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct).
 
 The committed pilot results are in [`results/drivelm_vlm_pilot/`](results/drivelm_vlm_pilot/), including a [vector accuracy chart](results/drivelm_vlm_pilot/accuracy_by_condition.svg). On nine keyframes from two scenes, descriptive accuracy was 4/9 clean, 4/9 with blur, 1/9 in low light, and 4/9 after front-camera blackout. The clean first forward pass was a 1.51 s cold-start outlier; warmed forward passes were about 90–173 ms. The RTX 4090 peak allocated memory, including the model, was about 7.39 GB. These values are descriptive only: frames are not independent, class coverage is limited to two actions, and this pilot does not include BEV, a train/calibration/test split, calibrated probabilities, or a safety evaluation. See [`drivelm_vlm_pilot_summary.json`](results/drivelm_vlm_pilot/drivelm_vlm_pilot_summary.json) for the complete conditions and caveats.
+
+## nuScenes-mini camera / actor-BEV pilot
+
+The frozen Qwen model was run on 80 keyframes from all ten scenes, with scene-disjoint 48/16/16 keyframe calibration/validation/test splits. Each keyframe has four paired camera conditions (clean, blur, low light, front-view loss) and one current-frame actor-box BEV input: 400 forward passes total. Labels are six-way proxies from future ego-motion, not human intent. The BEV is rendered from current nuScenes object annotations (oracle-like box input; no lane/map layers), so this is not a fair standalone sensor comparison or a deployable BEV perception system.
+
+| Held-out test input | Correct / 16 | Accuracy | Test majority baseline |
+|---|---:|---:|---:|
+| Camera, clean | 5 / 16 | 31.3% | 50.0% |
+| Camera, blur | 1 / 16 | 6.3% | 50.0% |
+| Camera, low light | 5 / 16 | 31.3% | 50.0% |
+| Camera, front view lost | 3 / 16 | 18.8% | 50.0% |
+| Actor-box BEV | 1 / 16 | 6.3% | 50.0% |
+
+The six-action test slice contains eight STOP, six MAINTAIN, one LEFT, and one ACCELERATE label; this imbalance and two-scene test make all figures descriptive. The calibration-split logistic error gate reached test Brier 0.204, ECE 0.249, and failure-detection AUROC 0.680. Across the 64 paired test rows (16 keyframes × 4 conditions), B0 camera-forced error was 78.1% at 100% coverage; B4 conditional verification had 73.4% coverage, 74.5% error among accepted actions, 26.6% BEV trigger rate, and 132 ms mean model-forward latency. That small risk change with reduced coverage is not a convincing improvement. Median camera/BEV forward times were 91/98 ms, and peak allocated GPU memory including the model was 7.39 GB on an RTX 4090.
+
+![Held-out test accuracy by input condition](results/nuscenes_bev_pilot/test_accuracy_by_condition.svg)
+
+![Held-out test policy coverage and accepted-action error](results/nuscenes_bev_pilot/test_policy_coverage_risk.svg)
+
+Reproduce score generation with the instructions in [`docs/nuscenes_bev_pilot.md`](docs/nuscenes_bev_pilot.md). Aggregate the score outputs with:
+
+```bash
+python scripts/summarize_nuscenes_bev_pilot.py
+```
+
+Raw nuScenes media and model weights are not included. See the [complete score CSV](results/nuscenes_bev_pilot/nuscenes_bev_pilot_scores.csv), [run metadata](results/nuscenes_bev_pilot/nuscenes_bev_pilot_summary.json), [fitted-gate evaluation](results/nuscenes_bev_pilot/evaluation.json), and [protocol/limitations](docs/nuscenes_bev_pilot.md).
 
 ## Synthetic shared-error stress test
 

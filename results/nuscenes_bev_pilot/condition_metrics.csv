@@ -1,0 +1,16 @@
+split,modality,condition,n,correct,accuracy,majority_baseline
+calibration,camera,clean,48,26,0.5416666666666666,0.6666666666666666
+calibration,camera,gaussian_blur,48,10,0.20833333333333334,0.6666666666666666
+calibration,camera,low_light,48,24,0.5,0.6666666666666666
+calibration,camera,front_camera_loss,48,16,0.3333333333333333,0.6666666666666666
+calibration,bev_actor_boxes,bev_actor_boxes,48,4,0.08333333333333333,0.6666666666666666
+validation,camera,clean,16,8,0.5,0.5
+validation,camera,gaussian_blur,16,1,0.0625,0.5
+validation,camera,low_light,16,11,0.6875,0.5
+validation,camera,front_camera_loss,16,4,0.25,0.5
+validation,bev_actor_boxes,bev_actor_boxes,16,0,0.0,0.5
+test,camera,clean,16,5,0.3125,0.5
+test,camera,gaussian_blur,16,1,0.0625,0.5
+test,camera,low_light,16,5,0.3125,0.5
+test,camera,front_camera_loss,16,3,0.1875,0.5
+test,bev_actor_boxes,bev_actor_boxes,16,1,0.0625,0.5

@@ -1,0 +1,127 @@
+{
+  "evidence_type": "exploratory frozen-VLM inference on nuScenes mini",
+  "test_scene_count": 2,
+  "test_keyframes": 16,
+  "test_majority_baseline": 0.5,
+  "test_accuracy": {
+    "clean": {
+      "correct": 5,
+      "n": 16,
+      "accuracy": 0.3125
+    },
+    "gaussian_blur": {
+      "correct": 1,
+      "n": 16,
+      "accuracy": 0.0625
+    },
+    "low_light": {
+      "correct": 5,
+      "n": 16,
+      "accuracy": 0.3125
+    },
+    "front_camera_loss": {
+      "correct": 3,
+      "n": 16,
+      "accuracy": 0.1875
+    },
+    "bev_actor_boxes": {
+      "correct": 1,
+      "n": 16,
+      "accuracy": 0.0625
+    }
+  },
+  "test_action_label_counts": {
+    "LEFT": 1,
+    "ACCELERATE": 1,
+    "MAINTAIN": 6,
+    "STOP": 8
+  },
+  "risk_gate_test_metrics": {
+    "brier_score": 0.20431942361477062,
+    "expected_calibration_error": 0.24921552950123774,
+    "failure_detection_auroc": 0.68
+  },
+  "policy_methods_test": [
+    {
+      "method": "B0 camera forced",
+      "n": 64,
+      "accepted": 64,
+      "coverage": 1.0,
+      "selective_risk": 0.78125,
+      "accepted_accuracy": 0.21875,
+      "forced_accuracy": 0.21875,
+      "macro_f1_accepted": 0.14063723831165692,
+      "risk_at_target_coverage": 0.7450980392156863,
+      "bev_trigger_rate": 0.0,
+      "mean_latency_ms": 100.13757646083832,
+      "p95_latency_ms": 143.3828780427575,
+      "peak_gpu_memory_mb": 7392.35546875
+    },
+    {
+      "method": "B1 confidence-only abstention",
+      "n": 64,
+      "accepted": 60,
+      "coverage": 0.9375,
+      "selective_risk": 0.7833333333333333,
+      "accepted_accuracy": 0.21666666666666667,
+      "forced_accuracy": 0.203125,
+      "macro_f1_accepted": 0.13791208791208792,
+      "risk_at_target_coverage": 0.7450980392156863,
+      "bev_trigger_rate": 0.0,
+      "mean_latency_ms": 100.13757646083832,
+      "p95_latency_ms": 143.3828780427575,
+      "peak_gpu_memory_mb": 7392.35546875
+    },
+    {
+      "method": "B2 BEV-only",
+      "n": 64,
+      "accepted": 64,
+      "coverage": 1.0,
+      "selective_risk": 0.9375,
+      "accepted_accuracy": 0.0625,
+      "forced_accuracy": 0.0625,
+      "macro_f1_accepted": 0.029411764705882353,
+      "risk_at_target_coverage": null,
+      "bev_trigger_rate": 1.0,
+      "mean_latency_ms": 114.8108025372494,
+      "p95_latency_ms": 171.49908794090152,
+      "peak_gpu_memory_mb": 7392.35546875
+    },
+    {
+      "method": "B3 always-on agreement",
+      "n": 64,
+      "accepted": 0,
+      "coverage": 0.0,
+      "selective_risk": 0.0,
+      "accepted_accuracy": 0.0,
+      "forced_accuracy": 0.0,
+      "macro_f1_accepted": 0.0,
+      "risk_at_target_coverage": null,
+      "bev_trigger_rate": 1.0,
+      "mean_latency_ms": 214.94837899808772,
+      "p95_latency_ms": 263.3696219418198,
+      "peak_gpu_memory_mb": 7392.35546875
+    },
+    {
+      "method": "B4 conditional verification",
+      "n": 64,
+      "accepted": 47,
+      "coverage": 0.734375,
+      "selective_risk": 0.7446808510638299,
+      "accepted_accuracy": 0.2553191489361702,
+      "forced_accuracy": 0.1875,
+      "macro_f1_accepted": 0.16266666666666668,
+      "risk_at_target_coverage": null,
+      "bev_trigger_rate": 0.265625,
+      "mean_latency_ms": 132.48493774881354,
+      "p95_latency_ms": 241.87707994133234,
+      "peak_gpu_memory_mb": 7392.35546875
+    }
+  ],
+  "interpretation": [
+    "The six-action camera and actor-box BEV branches perform poorly against weak motion-proxy labels.",
+    "Camera blur and front-view loss reduce test accuracy relative to clean camera input in this tiny split.",
+    "The calibration split fits a logistic error-risk gate; candidate-token softmax scores are not intrinsically calibrated probabilities.",
+    "The held-out test has two scenes and repeated camera corruption variants; treat all metrics as exploratory, not safety evidence."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "evidence_type": "exploratory frozen-VLM inference on nuScenes mini; weak trajectory proxy labels; actor-box BEV only",
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "device": "NVIDIA GeForce RTX 4090",
+  "n_keyframes": 80,
+  "n_scenes": 10,
+  "frames_per_scene_max": 8,
+  "split_scene_counts": {
+    "calibration": 6,
+    "validation": 2,
+    "test": 2
+  },
+  "split_frame_counts": {
+    "calibration": 48,
+    "validation": 16,
+    "test": 16
+  },
+  "proxy_label_counts": {
+    "STOP": 22,
+    "SLOW_OR_YIELD": 2,
+    "MAINTAIN": 46,
+    "ACCELERATE": 5,
+    "LEFT": 3,
+    "RIGHT": 2
+  },
+  "conditions": [
+    "clean",
+    "gaussian_blur",
+    "low_light",
+    "front_camera_loss"
+  ],
+  "model_forward_calls": 400,
+  "peak_gpu_memory_mb_including_model": 7392.35546875,
+  "median_camera_forward_ms": 91.43239702098072,
+  "median_bev_forward_ms": 97.64622699003667,
+  "data_limitations": [
+    "10 scenes only",
+    "weak future-trajectory proxy labels, not human intent labels",
+    "no HD map expansion layers",
+    "current annotated object boxes only in BEV",
+    "repeated corruption variants are paired, not independent",
+    "probabilities are restricted candidate-token softmax scores and are not calibrated before evaluator fitting"
+  ],
+  "split_seed": 17,
+  "scores_csv": "nuscenes_bev_pilot_scores.csv"
+}
