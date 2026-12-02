@@ -1,0 +1,19 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Private data, model weights, credentials, and local experiment outputs
+data/
+checkpoints/
+models/
+runs/
+outputs/
+*.pt
+*.pth
+*.safetensors
+.env
+.env.*
+!.env.example

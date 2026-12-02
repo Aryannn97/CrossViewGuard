@@ -1,0 +1,120 @@
+{
+  "evidence_type": "synthetic policy demonstration; not real VLM or driving-data evidence",
+  "seed": 249,
+  "n_scenes": 60,
+  "frames_per_scene": 10,
+  "split_scenes": {
+    "calibration": 12,
+    "validation": 12,
+    "test": 36
+  },
+  "n_test": 360,
+  "risk_threshold_from_validation": 0.424576,
+  "bev_confidence_threshold": 0.6,
+  "confidence_threshold_from_validation": 0.728492,
+  "conditional_trigger_rate": 0.3416666666666667,
+  "methods": [
+    {
+      "method": "B0 camera forced",
+      "n": 360,
+      "accepted": 360,
+      "coverage": 1.0,
+      "selective_risk": 0.32499999999999996,
+      "accepted_accuracy": 0.675,
+      "forced_accuracy": 0.675,
+      "macro_f1_accepted": 0.6727327007069338,
+      "trigger_rate": 0,
+      "risk_at_80pct_coverage": 0.15625
+    },
+    {
+      "method": "B1 confidence abstention",
+      "n": 360,
+      "accepted": 292,
+      "coverage": 0.8111111111111111,
+      "selective_risk": 0.1678082191780822,
+      "accepted_accuracy": 0.8321917808219178,
+      "forced_accuracy": 0.675,
+      "macro_f1_accepted": 0.8305677975815892,
+      "trigger_rate": 0,
+      "risk_at_80pct_coverage": 0.15625
+    },
+    {
+      "method": "B2 BEV only",
+      "n": 360,
+      "accepted": 360,
+      "coverage": 1.0,
+      "selective_risk": 0.20833333333333337,
+      "accepted_accuracy": 0.7916666666666666,
+      "forced_accuracy": 0.7916666666666666,
+      "macro_f1_accepted": 0.7938637055170435,
+      "trigger_rate": 1,
+      "risk_at_80pct_coverage": null
+    },
+    {
+      "method": "B3 always-on agreement",
+      "n": 360,
+      "accepted": 192,
+      "coverage": 0.5333333333333333,
+      "selective_risk": 0.0,
+      "accepted_accuracy": 1.0,
+      "forced_accuracy": 0.5333333333333333,
+      "macro_f1_accepted": 1.0,
+      "trigger_rate": 1,
+      "risk_at_80pct_coverage": null
+    },
+    {
+      "method": "B4 conditional verification",
+      "n": 360,
+      "accepted": 275,
+      "coverage": 0.7638888888888888,
+      "selective_risk": 0.16000000000000003,
+      "accepted_accuracy": 0.84,
+      "forced_accuracy": 0.6416666666666667,
+      "macro_f1_accepted": 0.8375131518560028,
+      "trigger_rate": 0.3416666666666667,
+      "risk_at_80pct_coverage": null
+    }
+  ],
+  "by_corruption": {
+    "clean": {
+      "n": 117,
+      "camera_accuracy": 0.8717948717948718,
+      "bev_accuracy": 0.7863247863247863,
+      "conditional_coverage": 1.0,
+      "conditional_risk": 0.1282051282051282
+    },
+    "blur": {
+      "n": 72,
+      "camera_accuracy": 0.6527777777777778,
+      "bev_accuracy": 0.8055555555555556,
+      "conditional_coverage": 0.8472222222222222,
+      "conditional_risk": 0.22950819672131148
+    },
+    "low_light": {
+      "n": 50,
+      "camera_accuracy": 0.62,
+      "bev_accuracy": 0.7,
+      "conditional_coverage": 0.68,
+      "conditional_risk": 0.23529411764705882
+    },
+    "occlusion": {
+      "n": 49,
+      "camera_accuracy": 0.5714285714285714,
+      "bev_accuracy": 0.8775510204081632,
+      "conditional_coverage": 0.6326530612244898,
+      "conditional_risk": 0.16129032258064516
+    },
+    "camera_loss": {
+      "n": 72,
+      "camera_accuracy": 0.4861111111111111,
+      "bev_accuracy": 0.7916666666666666,
+      "conditional_coverage": 0.4444444444444444,
+      "conditional_risk": 0.0625
+    }
+  },
+  "limitations": [
+    "All labels, camera predictions, BEV predictions, confidence scores, and corruption effects are simulated.",
+    "The risk gate is a predeclared heuristic, not a learned or calibrated probability model.",
+    "No DriveBench/nuScenes data, Qwen inference, GPU latency, memory, or bootstrap intervals are measured."
+  ]
+}

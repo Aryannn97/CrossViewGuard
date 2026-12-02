@@ -6,12 +6,14 @@
 
 | Item | Details |
 |---|---|
-| Team member | Aryan Dandwekar |
-| Repository maintainer | Aryan Dandwekar |
+| Team members | Aryan Dandwekar; Harshit Jangam |
+| Repository maintainers | Aryan Dandwekar; Harshit Jangam |
 | Selected course track | Research Track |
 | Research lane | Safety and Evaluation |
 | Supporting technical area | BEV/Fusion and vision-language models for autonomous driving |
-| Project type | Individual, research-oriented, evidence-driven semester project |
+| Project type | Two-person, research-oriented, evidence-driven semester project |
+
+The original proposal and September 2026 commits were created by Aryan before Harshit joined the project. The proposal files preserve that original context; this README reflects the current team.
 
 ## Abstract
 
@@ -135,14 +137,22 @@ CrossViewGuard/
 |-- docs/
 |   |-- ai_novelty_feasibility_audit.md
 |   |-- literature_survey.md
+|   |-- score_export_schema.md
+|   |-- synthetic_demo.md
 |   `-- assets/
-|       `-- crossviewguard_architecture.png
+|       |-- crossviewguard_architecture.png
+|       `-- crossviewguard_architecture.svg
 |-- proposal/
 |   |-- CrossViewGuard_Project_Proposal.docx
 |   `-- Project_Proposal.md
 |-- src/crossviewguard/
 |   |-- __init__.py
-|   `-- decision.py
+|   |-- decision.py
+|   `-- metrics.py
+|-- scripts/
+|   |-- evaluate_scores.py
+|   |-- generate_architecture.py
+|   `-- run_synthetic_demo.py
 |-- tests/
 |   `-- test_decision.py
 |-- pyproject.toml
@@ -157,10 +167,13 @@ CrossViewGuard/
 - [x] Proposal and experiment specification
 - [x] Decision-policy skeleton and unit tests
 - [x] Device details confirmed
+- [x] Deterministic synthetic policy demonstration and vector output
 - [ ] DriveBench/nuScenes pilot data prepared
 - [ ] Camera-only baseline reproduced
 - [ ] Calibration and conditional verifier implemented
 - [ ] Full ablations and final report completed
+- [ ] Real VLM inference, real-data results, and hardware profiling
+- [ ] Final report PDF and two-minute video demo
 
 ## Proposal-stage verification
 
@@ -172,10 +185,34 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 Install the research dependencies in `requirements.txt` only when beginning dataset and VLM integration; GPU-specific PyTorch and quantization versions should be pinned after the CUDA environment is confirmed.
 
+## Reproducible policy demonstration
+
+The repository includes a deterministic **synthetic** demonstration of the five proposal baselines and the conditional accept/verify/abstain flow. It uses Python's standard library; no model weights or datasets are downloaded.
+
+```bash
+python scripts/run_synthetic_demo.py
+```
+
+The script writes `results/synthetic_demo/metrics.json`, `test_predictions.csv`, and the vector chart `coverage.svg`. These results exercise policy plumbing only: they are **not** measurements from Qwen, DriveBench, nuScenes, or a vehicle. See [Synthetic demo notes](docs/synthetic_demo.md) for assumptions and interpretation.
+
+The existing decision policy is a routing primitive, not an end-to-end driving system. Real VLM inference, dataset alignment, learned/calibrated risk estimation, GPU profiling, and real-data evaluation remain unfinished. Do not use synthetic scores as real-world safety evidence.
+
+## Real score evaluation interface
+
+When camera/BEV predictions and measured runtime data are available, evaluate a precomputed CSV with:
+
+```bash
+python scripts/evaluate_scores.py /path/to/scores.csv --output results/real_evaluation.json
+```
+
+The required columns, split rules, and interpretation limits are documented in [the score export schema](docs/score_export_schema.md). This evaluator does not run or train a VLM; it checks scene leakage and compares B0–B4 on score files prepared by the team.
+
 ## Project documents
 
 - [Literature and SOTA survey](docs/literature_survey.md)
 - [AI novelty and feasibility audit](docs/ai_novelty_feasibility_audit.md)
+- [Synthetic demo notes](docs/synthetic_demo.md)
+- [Real score export schema](docs/score_export_schema.md)
 - [Proposal source](proposal/Project_Proposal.md)
 
 ## Safety limitation

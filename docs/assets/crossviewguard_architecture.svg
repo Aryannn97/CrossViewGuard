@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#526477"/></marker>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#183247}.title{font-size:26px;font-weight:700}.subtitle{font-size:15px;fill:#5b6b79}.node{fill:#f3f7fa;stroke:#55758e;stroke-width:2}.decision{fill:#fff6df;stroke:#d09231;stroke-width:2}.success{fill:#e7f5f0;stroke:#23836e;stroke-width:2}.abstain{fill:#fff0ed;stroke:#c96652;stroke-width:2}.label{font-size:16px;font-weight:600}.small{font-size:13px;fill:#4d6170}.arrow{fill:none;stroke:#526477;stroke-width:2.2;marker-end:url(#arrow)}.dashed{stroke-dasharray:7 6}
+  </style>
+</defs>
+<rect width="1200" height="520" fill="#ffffff"/>
+<text x="600" y="42" text-anchor="middle" class="title">CrossViewGuard: conditional cross-view verification</text>
+<text x="600" y="68" text-anchor="middle" class="subtitle">Offline research prototype — the verifier is called only when camera risk exceeds a validation-selected threshold</text>
+<rect x="34" y="205" width="185" height="90" rx="14" class="node"/>
+<text x="126" y="240" text-anchor="middle" class="label">Surround cameras</text><text x="126" y="265" text-anchor="middle" class="small">prompt + six views</text>
+<rect x="280" y="205" width="190" height="90" rx="14" class="node"/>
+<text x="375" y="240" text-anchor="middle" class="label">Camera VLM</text><text x="375" y="265" text-anchor="middle" class="small">six action scores</text>
+<polygon points="590,182 710,250 590,318 470,250" class="decision"/>
+<text x="590" y="244" text-anchor="middle" class="label">Risk gate</text><text x="590" y="267" text-anchor="middle" class="small">validation threshold</text>
+<rect x="800" y="86" width="205" height="90" rx="14" class="success"/>
+<text x="902" y="121" text-anchor="middle" class="label">Accept camera</text><text x="902" y="146" text-anchor="middle" class="small">low estimated risk</text>
+<rect x="800" y="205" width="205" height="90" rx="14" class="node"/>
+<text x="902" y="240" text-anchor="middle" class="label">Semantic BEV VLM</text><text x="902" y="265" text-anchor="middle" class="small">independent action</text>
+<rect x="800" y="354" width="205" height="90" rx="14" class="decision"/>
+<text x="902" y="389" text-anchor="middle" class="label">Cross-view check</text><text x="902" y="414" text-anchor="middle" class="small">agreement + confidence</text>
+<rect x="1045" y="287" width="135" height="90" rx="14" class="success"/>
+<text x="1112" y="323" text-anchor="middle" class="label">Accept</text><text x="1112" y="348" text-anchor="middle" class="small">verified action</text>
+<rect x="1045" y="398" width="135" height="90" rx="14" class="abstain"/>
+<text x="1112" y="434" text-anchor="middle" class="label">ABSTAIN</text><text x="1112" y="459" text-anchor="middle" class="small">fallback signal</text>
+<path d="M219 250 H280" class="arrow"/><path d="M470 250 H483" class="arrow"/>
+<path d="M647 211 C700 166 742 132 800 132" class="arrow"/><text x="715" y="156" class="small">below threshold</text>
+<path d="M710 250 H800" class="arrow"/><text x="740" y="235" class="small">trigger</text>
+<path d="M902 295 V354" class="arrow"/><path d="M1005 385 C1025 374 1035 346 1045 342" class="arrow"/>
+<path d="M1005 420 C1026 429 1034 443 1045 443" class="arrow"/>
+<path d="M375 295 C475 445 675 438 800 414" class="arrow dashed"/><text x="539" y="450" class="small">camera action supplied to verifier</text>
+<text x="600" y="500" text-anchor="middle" class="subtitle">The BEV branch in the proposal uses annotation-rendered semantic BEV; a real-data implementation is not yet present.</text>
+</svg>
