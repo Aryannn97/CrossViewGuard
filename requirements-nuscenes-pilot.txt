@@ -1,0 +1,7 @@
+# Install a CUDA-matched PyTorch build in the GPU runtime first.
+transformers==4.57.6
+accelerate==1.16.0
+qwen-vl-utils==0.0.14
+Pillow>=10.0
+pyquaternion>=0.9.9
+nuscenes-devkit>=1.1.11

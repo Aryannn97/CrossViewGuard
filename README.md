@@ -143,6 +143,7 @@ CrossViewGuard/
 |   |-- dataset_feasibility.md
 |   |-- paper_memo_drivebench.md
 |   |-- live_demo_card.md
+|   |-- nuscenes_bev_pilot.md
 |   `-- assets/
 |       |-- crossviewguard_architecture.png
 |       `-- crossviewguard_architecture.svg
@@ -157,14 +158,18 @@ CrossViewGuard/
 |   |-- evaluate_scores.py
 |   |-- generate_architecture.py
 |   |-- run_drivelm_vlm_pilot.py
+|   |-- run_nuscenes_bev_pilot.py
 |   |-- run_synthetic_demo.py
 |   `-- run_synthetic_stress_test.py
 |-- results/
 |   |-- drivelm_vlm_pilot/
 |   |-- synthetic_demo/
-|   `-- synthetic_stress_test/
+|   |-- synthetic_stress_test/
+|   `-- nuscenes_bev_pilot/            # generated locally; dataset/model excluded
 |-- tests/
-|   `-- test_decision.py
+|   |-- test_decision.py
+|   `-- test_nuscenes_bev_pilot.py
+|-- requirements-nuscenes-pilot.txt
 |-- pyproject.toml
 `-- requirements.txt
 ```
@@ -191,13 +196,9 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 ## Implemented versus planned model work
 
-The repository currently contains the policy decision primitive, synthetic policy simulations, plots, and an evaluator for **precomputed** camera/BEV scores. The evaluator can use a supplied risk estimate or fit a small logistic error-risk gate on calibration split labels, select the trigger threshold on validation only, and report test calibration metrics. It still does not generate VLM predictions or render BEV. The command is:
+The repository contains the policy primitive, synthetic studies, an evaluator for **precomputed** camera/BEV scores, and an exploratory nuScenes-mini pilot runner. The pilot builds six-view camera mosaics, controlled camera corruptions, weak trajectory-derived labels, and an annotation-derived actor-box BEV; it scores both modalities with frozen Qwen. The mini split has only ten scenes, labels are motion proxies, and no HD map expansion is included. The evaluator can fit a small logistic error-risk gate on calibration rows, select its trigger threshold on validation, and report test metrics. None of this should be treated as safety validation or a well-powered benchmark. See [the pilot protocol and limitations](docs/nuscenes_bev_pilot.md).
 
-```bash
-python scripts/evaluate_scores.py /path/to/scores.csv --output results/evaluation.json
-```
-
-It checks schema and scene leakage, then evaluates the supplied scores; it does **not** generate them. Qwen loading, training/fine-tuning, camera or BEV inference, semantic-BEV rendering, data alignment, latency profiling, and real-data evaluation are not implemented. There are no model checkpoints or driving images in this repository. The proposed model is [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct); using it requires separately setting up and recording a compatible model/runtime environment.
+The score evaluator checks schema and scene leakage; it does not itself generate VLM scores. The pilot runner is separate and writes a paired camera/BEV score CSV. There are no model checkpoints or driving images in this repository. The proposed model is [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct); inference requires a compatible GPU runtime and legally obtained data.
 
 Dataset starting points are the [DriveBench QA annotations](https://huggingface.co/datasets/drive-bench/arena), its [official image/data preparation instructions](https://github.com/worldbench/DriveBench/blob/main/docs/DATA_PREPAER.md), and the [official nuScenes download/tutorial site](https://www.nuscenes.org/tutorials/nuscenes_tutorial.html). These sources have separate image/annotation access and use terms; read [the feasibility note](docs/dataset_feasibility.md) before combining them. No dataset content is vendored here.
 
@@ -212,6 +213,7 @@ Dataset starting points are the [DriveBench QA annotations](https://huggingface.
 - [x] Device details confirmed
 - [x] Deterministic synthetic policy demonstration and vector output
 - [x] Scene-disjoint synthetic sensitivity analysis with a fitted synthetic risk gate and shared-error stress test
+- [x] nuScenes-mini matched camera/actor-BEV pilot pipeline and weak-label audit trail implemented
 - [ ] DriveBench/nuScenes pilot data prepared
 - [ ] Camera-only baseline reproduced
 - [x] Conditional accept/verify/abstain policy primitive implemented and tested
