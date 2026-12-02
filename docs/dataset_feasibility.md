@@ -12,9 +12,27 @@ This is the best conceptual match because it includes driving-VLM questions and 
 
 The official [nuScenes tutorial](https://www.nuscenes.org/tutorials/nuscenes_tutorial.html) documents a direct `v1.0-mini` archive URL and describes the tables needed for annotations and maps. The mini split has 10 scenes and is intended as an operation check; common documentation reports an archive around 4 GB. It is suitable for validating a loader or BEV-rendering prototype, but there is no assurance its scenes overlap DriveBench's 200 sampled frames. It also lacks the DriveBench action questions required by this proposal. nuScenes has noncommercial-use terms that the team must follow.
 
+## DriveLM sample and DriveQA alternatives
+
+The official [DriveLM repository](https://github.com/OpenDriveLab/DriveLM/blob/main/challenge/README.md)
+states that a small `train_sample.json` and sampled images are available for a
+demo; the [DriveLM Hugging Face dataset page](https://huggingface.co/datasets/OpenDriveLab/DriveLM)
+also describes an image subset. This may support a quick image-plus-QA model
+smoke test if downloaded and license terms are accepted. It is not a drop-in
+CrossViewGuard evaluation: the task is graph-based visual QA, not the proposal's
+six-class driving action; camera/BEV paired outputs, DriveBench corruption
+conditions, and action ground truth are not thereby established. The dataset
+page lists CC BY-NC-SA 4.0, and the underlying nuScenes imagery remains subject
+to nuScenes terms.
+
+The [DriveQA dataset page](https://huggingface.co/datasets/DriveQA/DriveQA_Dataset)
+lists a 42.7 GB dataset, with image archives ranging from hundreds of MB to
+tens of GB, and CC BY-NC-SA 4.0. It is not a reliable overnight path to a small,
+matched camera/BEV action benchmark.
+
 ## Recommendation
 
-Do not promise real CrossViewGuard performance numbers tonight based on these sources alone. The fastest path to actual empirical evidence requires all of the following to succeed: obtain the DriveBench image archive and clean images, confirm terms, find exact nuScenes annotation matches, choose and audit a narrow behavior-action subset, start the RunPod GPU, load the VLM, and complete camera plus BEV inference. The annotation JSON is readily obtainable; the image/annotation/model chain is the blocker and cannot be assumed to finish by tonight.
+Do not promise real CrossViewGuard performance numbers tonight based on these sources alone. The fastest path to actual empirical evidence requires all of the following to succeed: obtain the DriveBench image archive and clean images, confirm terms, find exact nuScenes annotation matches, choose and audit a narrow behavior-action subset, start the RunPod GPU, load the VLM, and complete camera plus BEV inference. The annotation JSON is readily obtainable; the image/annotation/model chain is the blocker and cannot be assumed to finish by tonight. The DriveLM demo sample may validate image-QA loading, but it cannot validate the proposed action/BEV experiment.
 
 If the team already has accessible images or a running RunPod environment, begin with a tiny, auditable pilot: 5–10 matched keyframes, one behavior task, deterministic corruptions, exact scene/frame IDs, and cached outputs. Do not combine an unmatched nuScenes-mini subset with DriveBench QA or call generated labels benchmark ground truth. Otherwise, present the synthetic stress test only as a methods/sensitivity demonstration and state plainly that real-data evaluation remains future work.
 
@@ -24,6 +42,8 @@ If the team already has accessible images or a running RunPod environment, begin
 |---|---|---|
 | DriveBench annotations | Small downloadable JSON, 200 keyframe IDs, corruption QA, behavior items | Image assets are separate; no model score cache or paired BEV predictions; mapping and clean imagery need verification |
 | nuScenes mini | Six cameras, sample/scene metadata, map and object annotations for a small pipeline smoke check | 10 scenes; no DriveBench questions; overlap with DriveBench is unestablished; dataset terms apply |
+| DriveLM sample | Small official QA/image sample may support a model-loading smoke test | Different task; paired BEV/action labels are not established; underlying image terms apply |
+| DriveQA | Driving-image QA annotations and image archives | 42.7 GB total; image archives are large; does not remove matched BEV/action label gap |
 | Synthetic stress test | Runs locally in seconds; controlled shared-error sensitivity and reproducible policy logic | Simulated outcomes are not real VLM or driving-data results |
 
 Do not commit licensed images, credentials, gated dataset content, or model weights. Store only permitted code, source citations, and derived summaries allowed by each dataset's terms.

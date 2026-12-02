@@ -189,7 +189,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 ## Implemented versus planned model work
 
-The repository currently contains the policy decision primitive, synthetic policy simulations, plots, and an evaluator for **precomputed** camera/BEV scores. The evaluator command is:
+The repository currently contains the policy decision primitive, synthetic policy simulations, plots, and an evaluator for **precomputed** camera/BEV scores. The evaluator can use a supplied risk estimate or fit a small logistic error-risk gate on calibration split labels, select the trigger threshold on validation only, and report test calibration metrics. It still does not generate VLM predictions or render BEV. The command is:
 
 ```bash
 python scripts/evaluate_scores.py /path/to/scores.csv --output results/evaluation.json
@@ -206,12 +206,14 @@ Dataset starting points are the [DriveBench QA annotations](https://huggingface.
 - [x] AI novelty and feasibility audit
 - [x] Proposal and experiment specification
 - [x] Decision-policy skeleton and unit tests
+- [x] Calibration-split logistic camera-error gate for precomputed score exports; validation-only trigger selection and held-out reliability metrics
 - [x] Device details confirmed
 - [x] Deterministic synthetic policy demonstration and vector output
 - [x] Scene-disjoint synthetic sensitivity analysis with a fitted synthetic risk gate and shared-error stress test
 - [ ] DriveBench/nuScenes pilot data prepared
 - [ ] Camera-only baseline reproduced
-- [ ] Calibration and conditional verifier implemented
+- [x] Conditional accept/verify/abstain policy primitive implemented and tested
+- [ ] Real VLM-driven calibration and semantic-BEV verifier integration
 - [ ] Full ablations and final report completed
 - [ ] Real VLM inference, real-data results, and hardware profiling
 - [ ] Final report PDF and two-minute video demo
@@ -258,7 +260,13 @@ When camera/BEV predictions and measured runtime data are available, evaluate a 
 python scripts/evaluate_scores.py /path/to/scores.csv --output results/real_evaluation.json
 ```
 
-The required columns, split rules, and interpretation limits are documented in [the score export schema](docs/score_export_schema.md). This evaluator does not run or train a VLM; it checks scene leakage and compares B0–B4 on score files prepared by the team.
+Use `--risk-source fit` to fit the error-risk gate from the calibration split:
+
+```bash
+python scripts/evaluate_scores.py /path/to/scores.csv --risk-source fit --output results/real_evaluation.json
+```
+
+The required columns, optional gate features, split rules, and interpretation limits are documented in [the score export schema](docs/score_export_schema.md). This evaluator does not run a VLM or generate camera/BEV scores; it checks scene leakage and compares B0–B4 on score files prepared by the team.
 
 ## Project documents
 
