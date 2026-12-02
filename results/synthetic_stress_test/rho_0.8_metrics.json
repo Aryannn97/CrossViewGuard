@@ -1,0 +1,185 @@
+{
+  "evidence_type": "synthetic Monte Carlo policy stress test; not empirical driving/VLM evidence",
+  "seed": 20261202,
+  "residual_error_correlation_parameter": 0.8,
+  "split": {
+    "scenes_each": 36,
+    "frames_per_scene": 10,
+    "test_frames": 360
+  },
+  "calibration": "logistic camera-error risk model fit on calibration scenes only; features are camera confidence, noisy image-quality score, and their interaction",
+  "validation_thresholds": {
+    "risk_cut_top_30pct_trigger_budget": 0.19419719848038075,
+    "camera_confidence_cut_for_80pct_coverage": 0.6799317659691773,
+    "always_on_bev_confidence_cut_for_nearest_80pct_coverage": 0.626112011861508,
+    "conditional_bev_confidence_cut_for_nearest_80pct_coverage": 0.7932443704659187,
+    "selection_rule": "score thresholds chosen on validation scores to approach 80% coverage; test labels never select thresholds"
+  },
+  "methods": {
+    "B0 camera forced": {
+      "n": 360,
+      "accepted": 360,
+      "coverage": 1.0,
+      "selective_risk": 0.13055555555555556,
+      "accepted_accuracy": 0.8694444444444445,
+      "trigger_rate": 0.0
+    },
+    "B1 confidence-only abstention": {
+      "n": 360,
+      "accepted": 294,
+      "coverage": 0.8166666666666667,
+      "selective_risk": 0.07142857142857142,
+      "accepted_accuracy": 0.9285714285714286,
+      "trigger_rate": 0.0
+    },
+    "B2 BEV forced": {
+      "n": 360,
+      "accepted": 360,
+      "coverage": 1.0,
+      "selective_risk": 0.07222222222222222,
+      "accepted_accuracy": 0.9277777777777778,
+      "trigger_rate": 1.0
+    },
+    "B3 always-on agreement": {
+      "n": 360,
+      "accepted": 306,
+      "coverage": 0.85,
+      "selective_risk": 0.0196078431372549,
+      "accepted_accuracy": 0.9803921568627451,
+      "trigger_rate": 1.0
+    },
+    "B4 learned conditional verification": {
+      "n": 360,
+      "accepted": 303,
+      "coverage": 0.8416666666666667,
+      "selective_risk": 0.0462046204620462,
+      "accepted_accuracy": 0.9537953795379538,
+      "trigger_rate": 0.2916666666666667
+    }
+  },
+  "matched_coverage_comparison": {
+    "coverage": 0.8416666666666667,
+    "B1_confidence_only_risk_at_B4_test_coverage": 0.07260726072607261,
+    "B4_conditional_risk": 0.0462046204620462,
+    "comparison_rule": "B1 selects its top-confidence camera actions on test to match B4's realized coverage; labels are used only to score errors, not choose predictions."
+  },
+  "by_corruption": {
+    "clean": {
+      "n": 123,
+      "camera_accuracy": 0.943089430894309,
+      "bev_accuracy": 0.9512195121951219,
+      "confidence_only": {
+        "n": 123,
+        "accepted": 115,
+        "coverage": 0.9349593495934959,
+        "selective_risk": 0.017391304347826087,
+        "accepted_accuracy": 0.9826086956521739
+      },
+      "conditional": {
+        "n": 123,
+        "accepted": 119,
+        "coverage": 0.967479674796748,
+        "selective_risk": 0.025210084033613446,
+        "accepted_accuracy": 0.9747899159663865
+      }
+    },
+    "blur": {
+      "n": 50,
+      "camera_accuracy": 0.9,
+      "bev_accuracy": 0.96,
+      "confidence_only": {
+        "n": 50,
+        "accepted": 41,
+        "coverage": 0.82,
+        "selective_risk": 0.07317073170731707,
+        "accepted_accuracy": 0.926829268292683
+      },
+      "conditional": {
+        "n": 50,
+        "accepted": 44,
+        "coverage": 0.88,
+        "selective_risk": 0.045454545454545456,
+        "accepted_accuracy": 0.9545454545454546
+      }
+    },
+    "low_light": {
+      "n": 67,
+      "camera_accuracy": 0.8208955223880597,
+      "bev_accuracy": 0.8955223880597015,
+      "confidence_only": {
+        "n": 67,
+        "accepted": 50,
+        "coverage": 0.746268656716418,
+        "selective_risk": 0.1,
+        "accepted_accuracy": 0.9
+      },
+      "conditional": {
+        "n": 67,
+        "accepted": 53,
+        "coverage": 0.7910447761194029,
+        "selective_risk": 0.09433962264150944,
+        "accepted_accuracy": 0.9056603773584906
+      }
+    },
+    "occlusion": {
+      "n": 67,
+      "camera_accuracy": 0.7761194029850746,
+      "bev_accuracy": 0.9104477611940298,
+      "confidence_only": {
+        "n": 67,
+        "accepted": 49,
+        "coverage": 0.7313432835820896,
+        "selective_risk": 0.14285714285714285,
+        "accepted_accuracy": 0.8571428571428572
+      },
+      "conditional": {
+        "n": 67,
+        "accepted": 48,
+        "coverage": 0.7164179104477612,
+        "selective_risk": 0.0625,
+        "accepted_accuracy": 0.9375
+      }
+    },
+    "camera_loss": {
+      "n": 53,
+      "camera_accuracy": 0.8490566037735849,
+      "bev_accuracy": 0.9056603773584906,
+      "confidence_only": {
+        "n": 53,
+        "accepted": 39,
+        "coverage": 0.7358490566037735,
+        "selective_risk": 0.10256410256410256,
+        "accepted_accuracy": 0.8974358974358975
+      },
+      "conditional": {
+        "n": 53,
+        "accepted": 39,
+        "coverage": 0.7358490566037735,
+        "selective_risk": 0.02564102564102564,
+        "accepted_accuracy": 0.9743589743589743
+      }
+    }
+  },
+  "synthetic_failure_detection_ablation": {
+    "confidence_only_gate_auroc": 0.8394398749235266,
+    "confidence_plus_quality_gate_auroc": 0.8121813608864116,
+    "warning": "Both AUROCs are generated from synthetic errors; this is a feature ablation in the simulator, not a measured model result."
+  },
+  "dependence_diagnostic": {
+    "camera_error_rate": 0.13055555555555556,
+    "bev_error_rate": 0.07222222222222222,
+    "joint_error_rate": 0.058333333333333334,
+    "agreement_given_both_wrong": 0.8571428571428571
+  },
+  "scene_bootstrap_95pct_ci_for_matched_coverage_risk_difference_B1_minus_B4": [
+    0.006600660066006601,
+    0.051546391752577324
+  ],
+  "limitations": [
+    "Every label, prediction, confidence, quality score, and failure probability is simulated from declared assumptions.",
+    "The logistic gate is trained on simulated camera errors, not Qwen outputs or sensor data.",
+    "The copula parameter is a sensitivity setting, not an estimate of real camera/BEV error correlation.",
+    "Thresholds are validation-selected; test metrics and scene bootstrap intervals remain synthetic.",
+    "No VLM inference, licensed dataset, actual BEV renderer, latency, GPU memory, or vehicle safety is measured."
+  ]
+}

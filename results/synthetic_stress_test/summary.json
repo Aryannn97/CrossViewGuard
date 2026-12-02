@@ -1,0 +1,186 @@
+{
+  "evidence_type": "synthetic sensitivity analysis, not empirical model or dataset evidence",
+  "shared_error_sensitivity": [
+    {
+      "rho": 0.0,
+      "methods": {
+        "B0 camera forced": {
+          "n": 360,
+          "accepted": 360,
+          "coverage": 1.0,
+          "selective_risk": 0.15,
+          "accepted_accuracy": 0.85,
+          "trigger_rate": 0.0
+        },
+        "B1 confidence-only abstention": {
+          "n": 360,
+          "accepted": 289,
+          "coverage": 0.8027777777777778,
+          "selective_risk": 0.08304498269896193,
+          "accepted_accuracy": 0.9169550173010381,
+          "trigger_rate": 0.0
+        },
+        "B2 BEV forced": {
+          "n": 360,
+          "accepted": 360,
+          "coverage": 1.0,
+          "selective_risk": 0.06111111111111111,
+          "accepted_accuracy": 0.9388888888888889,
+          "trigger_rate": 1.0
+        },
+        "B3 always-on agreement": {
+          "n": 360,
+          "accepted": 289,
+          "coverage": 0.8027777777777778,
+          "selective_risk": 0.0034602076124567475,
+          "accepted_accuracy": 0.9965397923875432,
+          "trigger_rate": 1.0
+        },
+        "B4 learned conditional verification": {
+          "n": 360,
+          "accepted": 276,
+          "coverage": 0.7666666666666667,
+          "selective_risk": 0.06521739130434782,
+          "accepted_accuracy": 0.9347826086956522,
+          "trigger_rate": 0.2972222222222222
+        }
+      },
+      "matched_coverage_comparison": {
+        "coverage": 0.7666666666666667,
+        "B1_confidence_only_risk_at_B4_test_coverage": 0.07971014492753623,
+        "B4_conditional_risk": 0.06521739130434782,
+        "comparison_rule": "B1 selects its top-confidence camera actions on test to match B4's realized coverage; labels are used only to score errors, not choose predictions."
+      },
+      "synthetic_failure_detection_ablation": {
+        "confidence_only_gate_auroc": 0.8137557492132655,
+        "confidence_plus_quality_gate_auroc": 0.8246792544178165,
+        "warning": "Both AUROCs are generated from synthetic errors; this is a feature ablation in the simulator, not a measured model result."
+      },
+      "bootstrap_ci_matched_B1_minus_B4": [
+        0.003496503496503503,
+        0.028880866425992774
+      ]
+    },
+    {
+      "rho": 0.4,
+      "methods": {
+        "B0 camera forced": {
+          "n": 360,
+          "accepted": 360,
+          "coverage": 1.0,
+          "selective_risk": 0.16666666666666666,
+          "accepted_accuracy": 0.8333333333333334,
+          "trigger_rate": 0.0
+        },
+        "B1 confidence-only abstention": {
+          "n": 360,
+          "accepted": 291,
+          "coverage": 0.8083333333333333,
+          "selective_risk": 0.1134020618556701,
+          "accepted_accuracy": 0.8865979381443299,
+          "trigger_rate": 0.0
+        },
+        "B2 BEV forced": {
+          "n": 360,
+          "accepted": 360,
+          "coverage": 1.0,
+          "selective_risk": 0.09444444444444444,
+          "accepted_accuracy": 0.9055555555555556,
+          "trigger_rate": 1.0
+        },
+        "B3 always-on agreement": {
+          "n": 360,
+          "accepted": 287,
+          "coverage": 0.7972222222222223,
+          "selective_risk": 0.020905923344947737,
+          "accepted_accuracy": 0.9790940766550522,
+          "trigger_rate": 1.0
+        },
+        "B4 learned conditional verification": {
+          "n": 360,
+          "accepted": 282,
+          "coverage": 0.7833333333333333,
+          "selective_risk": 0.08156028368794327,
+          "accepted_accuracy": 0.9184397163120568,
+          "trigger_rate": 0.3055555555555556
+        }
+      },
+      "matched_coverage_comparison": {
+        "coverage": 0.7833333333333333,
+        "B1_confidence_only_risk_at_B4_test_coverage": 0.10638297872340426,
+        "B4_conditional_risk": 0.08156028368794327,
+        "comparison_rule": "B1 selects its top-confidence camera actions on test to match B4's realized coverage; labels are used only to score errors, not choose predictions."
+      },
+      "synthetic_failure_detection_ablation": {
+        "confidence_only_gate_auroc": 0.7676111111111111,
+        "confidence_plus_quality_gate_auroc": 0.7871111111111111,
+        "warning": "Both AUROCs are generated from synthetic errors; this is a feature ablation in the simulator, not a measured model result."
+      },
+      "bootstrap_ci_matched_B1_minus_B4": [
+        0.01056338028169014,
+        0.04577464788732395
+      ]
+    },
+    {
+      "rho": 0.8,
+      "methods": {
+        "B0 camera forced": {
+          "n": 360,
+          "accepted": 360,
+          "coverage": 1.0,
+          "selective_risk": 0.13055555555555556,
+          "accepted_accuracy": 0.8694444444444445,
+          "trigger_rate": 0.0
+        },
+        "B1 confidence-only abstention": {
+          "n": 360,
+          "accepted": 294,
+          "coverage": 0.8166666666666667,
+          "selective_risk": 0.07142857142857142,
+          "accepted_accuracy": 0.9285714285714286,
+          "trigger_rate": 0.0
+        },
+        "B2 BEV forced": {
+          "n": 360,
+          "accepted": 360,
+          "coverage": 1.0,
+          "selective_risk": 0.07222222222222222,
+          "accepted_accuracy": 0.9277777777777778,
+          "trigger_rate": 1.0
+        },
+        "B3 always-on agreement": {
+          "n": 360,
+          "accepted": 306,
+          "coverage": 0.85,
+          "selective_risk": 0.0196078431372549,
+          "accepted_accuracy": 0.9803921568627451,
+          "trigger_rate": 1.0
+        },
+        "B4 learned conditional verification": {
+          "n": 360,
+          "accepted": 303,
+          "coverage": 0.8416666666666667,
+          "selective_risk": 0.0462046204620462,
+          "accepted_accuracy": 0.9537953795379538,
+          "trigger_rate": 0.2916666666666667
+        }
+      },
+      "matched_coverage_comparison": {
+        "coverage": 0.8416666666666667,
+        "B1_confidence_only_risk_at_B4_test_coverage": 0.07260726072607261,
+        "B4_conditional_risk": 0.0462046204620462,
+        "comparison_rule": "B1 selects its top-confidence camera actions on test to match B4's realized coverage; labels are used only to score errors, not choose predictions."
+      },
+      "synthetic_failure_detection_ablation": {
+        "confidence_only_gate_auroc": 0.8394398749235266,
+        "confidence_plus_quality_gate_auroc": 0.8121813608864116,
+        "warning": "Both AUROCs are generated from synthetic errors; this is a feature ablation in the simulator, not a measured model result."
+      },
+      "bootstrap_ci_matched_B1_minus_B4": [
+        0.006600660066006601,
+        0.051546391752577324
+      ]
+    }
+  ],
+  "interpretation": "The rho setting is varied by construction to expose sensitivity to cross-view error dependence; it is not learned from data."
+}

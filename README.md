@@ -139,6 +139,9 @@ CrossViewGuard/
 |   |-- literature_survey.md
 |   |-- score_export_schema.md
 |   |-- synthetic_demo.md
+|   |-- synthetic_stress_test.md
+|   |-- dataset_feasibility.md
+|   |-- paper_memo_drivebench.md
 |   `-- assets/
 |       |-- crossviewguard_architecture.png
 |       `-- crossviewguard_architecture.svg
@@ -152,7 +155,11 @@ CrossViewGuard/
 |-- scripts/
 |   |-- evaluate_scores.py
 |   |-- generate_architecture.py
-|   `-- run_synthetic_demo.py
+|   |-- run_synthetic_demo.py
+|   `-- run_synthetic_stress_test.py
+|-- results/
+|   |-- synthetic_demo/
+|   `-- synthetic_stress_test/
 |-- tests/
 |   `-- test_decision.py
 |-- pyproject.toml
@@ -168,6 +175,7 @@ CrossViewGuard/
 - [x] Decision-policy skeleton and unit tests
 - [x] Device details confirmed
 - [x] Deterministic synthetic policy demonstration and vector output
+- [x] Scene-disjoint synthetic sensitivity analysis with a fitted synthetic risk gate and shared-error stress test
 - [ ] DriveBench/nuScenes pilot data prepared
 - [ ] Camera-only baseline reproduced
 - [ ] Calibration and conditional verifier implemented
@@ -197,6 +205,16 @@ The script writes `results/synthetic_demo/metrics.json`, `test_predictions.csv`,
 
 The existing decision policy is a routing primitive, not an end-to-end driving system. Real VLM inference, dataset alignment, learned/calibrated risk estimation, GPU profiling, and real-data evaluation remain unfinished. Do not use synthetic scores as real-world safety evidence.
 
+## Synthetic shared-error stress test
+
+This separate stress test fits a logistic gate on synthetic calibration scenes, selects trigger and abstention thresholds on validation scenes, and evaluates held-out synthetic scenes. A Gaussian copula varies camera/BEV residual error dependence, including cases where both branches agree on the same wrong action. It compares feature ablations, reports matched-coverage scene-bootstrap intervals, and writes vector risk and risk-coverage charts.
+
+```bash
+python scripts/run_synthetic_stress_test.py
+```
+
+Outputs are written to `results/synthetic_stress_test/`. The varied dependence parameter is a sensitivity setting, not an estimate from data. Every input, label, model score, and error is simulated. These outputs support a methods demonstration and an honest discussion of assumptions; they do not show that CrossViewGuard improves a driving VLM. See [stress-test notes](docs/synthetic_stress_test.md) and [dataset feasibility](docs/dataset_feasibility.md).
+
 ## Real score evaluation interface
 
 When camera/BEV predictions and measured runtime data are available, evaluate a precomputed CSV with:
@@ -213,6 +231,8 @@ The required columns, split rules, and interpretation limits are documented in [
 - [AI novelty and feasibility audit](docs/ai_novelty_feasibility_audit.md)
 - [Synthetic demo notes](docs/synthetic_demo.md)
 - [Real score export schema](docs/score_export_schema.md)
+- [DriveBench paper memo](docs/paper_memo_drivebench.md)
+- [Dataset feasibility review](docs/dataset_feasibility.md)
 - [Proposal source](proposal/Project_Proposal.md)
 
 ## Safety limitation
