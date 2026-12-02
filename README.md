@@ -142,6 +142,7 @@ CrossViewGuard/
 |   |-- synthetic_stress_test.md
 |   |-- dataset_feasibility.md
 |   |-- paper_memo_drivebench.md
+|   |-- live_demo_card.md
 |   `-- assets/
 |       |-- crossviewguard_architecture.png
 |       `-- crossviewguard_architecture.svg
@@ -165,6 +166,38 @@ CrossViewGuard/
 |-- pyproject.toml
 `-- requirements.txt
 ```
+
+## Environment and quick start
+
+**Python:** 3.10 or newer. The synthetic demos and score-file evaluator use only the Python standard library; they do not need a GPU, model checkpoint, or dataset.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # macOS/Linux
+python -m pip install -e .
+python scripts/run_synthetic_demo.py
+python scripts/run_synthetic_stress_test.py
+```
+
+On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1` instead of the `source` command. To run the existing decision-policy unit tests:
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+`requirements.txt` lists planned research dependencies, but the PyTorch/CUDA/quantization stack is not pinned to a tested GPU runtime. It is not required for the two synthetic scripts. Do not treat installing it as a working VLM setup.
+
+## Implemented versus planned model work
+
+The repository currently contains the policy decision primitive, synthetic policy simulations, plots, and an evaluator for **precomputed** camera/BEV scores. The evaluator command is:
+
+```bash
+python scripts/evaluate_scores.py /path/to/scores.csv --output results/evaluation.json
+```
+
+It checks schema and scene leakage, then evaluates the supplied scores; it does **not** generate them. Qwen loading, training/fine-tuning, camera or BEV inference, semantic-BEV rendering, data alignment, latency profiling, and real-data evaluation are not implemented. There are no model checkpoints or driving images in this repository. The proposed model is [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct); using it requires separately setting up and recording a compatible model/runtime environment.
+
+Dataset starting points are the [DriveBench QA annotations](https://huggingface.co/datasets/drive-bench/arena), its [official image/data preparation instructions](https://github.com/worldbench/DriveBench/blob/main/docs/DATA_PREPAER.md), and the [official nuScenes download/tutorial site](https://www.nuscenes.org/tutorials/nuscenes_tutorial.html). These sources have separate image/annotation access and use terms; read [the feasibility note](docs/dataset_feasibility.md) before combining them. No dataset content is vendored here.
 
 ## Current status
 
@@ -214,6 +247,8 @@ python scripts/run_synthetic_stress_test.py
 ```
 
 Outputs are written to `results/synthetic_stress_test/`. The varied dependence parameter is a sensitivity setting, not an estimate from data. Every input, label, model score, and error is simulated. These outputs support a methods demonstration and an honest discussion of assumptions; they do not show that CrossViewGuard improves a driving VLM. See [stress-test notes](docs/synthetic_stress_test.md) and [dataset feasibility](docs/dataset_feasibility.md).
+
+The script's concise terminal table is designed for a short live run; it uses the same `evaluate_guard` function as the policy unit tests. See the [live demo run card](docs/live_demo_card.md) for the four-minute speaking flow and limitations to state.
 
 ## Real score evaluation interface
 

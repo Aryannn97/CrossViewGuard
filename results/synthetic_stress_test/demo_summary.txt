@@ -1,0 +1,6 @@
+CrossViewGuard synthetic stress test (simulated labels/predictions; not real VLM results)
+rho | coverage | B1 risk @ B4 coverage | B4 risk | BEV calls | matched-risk-difference 95% CI | AUROC(conf / conf+quality)
+0.0 | 76.7% | 8.0% | 6.5% | 29.7% | [0.3, 2.9] pp | 0.814/0.825
+0.4 | 78.3% | 10.6% | 8.2% | 30.6% | [1.1, 4.6] pp | 0.768/0.787
+0.8 | 84.2% | 7.3% | 4.6% | 29.2% | [0.7, 5.2] pp | 0.839/0.812
+Interpret only as behavior under the stated simulator assumptions; no image/model inference or vehicle data were used.

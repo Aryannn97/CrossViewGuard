@@ -12,6 +12,8 @@ From the repository root:
 python scripts/run_synthetic_stress_test.py
 ```
 
+The conditional branch routes each sample through the same `evaluate_guard` function used by the policy module and its unit tests. The script prints a compact table for live inspection and saves the full metrics, test predictions, and plots.
+
 The default run evaluates three shared-error settings (`rho = 0.0, 0.4, 0.8`), with 36 scenes per split and 10 frames per scene. This setting controls both Gaussian-copula dependence between camera/BEV error events and the chance that jointly wrong branches emit the same wrong action. It is not a pure empirical correlation estimate. Camera and BEV error probabilities vary with scene difficulty and corruption severity; confidence becomes less reliable under degradation; measured quality is a noisy corruption proxy. The exact generation rules are in the script. It fits a logistic camera-error gate using synthetic camera confidence and noisy quality. Validation scenes set the top-risk trigger budget near 30% and operating thresholds near 80% coverage. Test labels are used only for final summaries. Confidence intervals resample whole test scenes, not individual frames.
 
 ## Observed outputs from the default seed

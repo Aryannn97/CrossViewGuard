@@ -15,7 +15,13 @@ import csv
 import json
 import math
 import random
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from crossviewguard import Action, BranchPrediction, evaluate_guard
 
 ACTIONS = ("STOP", "SLOW_OR_YIELD", "MAINTAIN", "ACCELERATE", "LEFT", "RIGHT")
 CORRUPTIONS = ("clean", "blur", "low_light", "occlusion", "camera_loss")
@@ -201,7 +207,14 @@ def make_predictions(rows: list[dict], risk_cut: float, confidence_cut: float, b
         elif method == "always_on":
             predictions.append(camera if agrees else None)
         elif method == "conditional":
-            predictions.append(camera if float(row["risk_score"]) < risk_cut or agrees else None)
+            outcome = evaluate_guard(
+                camera=BranchPrediction(Action(camera), float(row["camera_confidence"])),
+                estimated_camera_error_risk=float(row["risk_score"]),
+                camera_risk_threshold=risk_cut,
+                bev=BranchPrediction(Action(bev), float(row["bev_confidence"])),
+                bev_confidence_threshold=bev_cut,
+            )
+            predictions.append(outcome.action.value if outcome.action is not None else None)
         else:
             raise ValueError(method)
     return predictions
@@ -438,7 +451,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=20261202)
     parser.add_argument("--correlations", type=float, nargs="+", default=[0.0, 0.4, 0.8])
     parser.add_argument("--bootstrap", type=int, default=500)
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "results" / "synthetic_stress_test")
+    parser.add_argument("--output", type=Path, default=ROOT / "results" / "synthetic_stress_test")
     args = parser.parse_args()
     results = [run_one(args.seed, rho, args.output, args.bootstrap) for rho in args.correlations]
     summary = {
@@ -454,7 +467,27 @@ def main() -> None:
     }
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     write_summary_svg(results, args.output / "risk_by_error_dependence.svg")
-    print(json.dumps(summary, indent=2))
+    lines = [
+        "CrossViewGuard synthetic stress test (simulated labels/predictions; not real VLM results)",
+        "rho | coverage | B1 risk @ B4 coverage | B4 risk | BEV calls | matched-risk-difference 95% CI | AUROC(conf / conf+quality)",
+    ]
+    for result in results:
+        comparison = result["matched_coverage_comparison"]
+        ablation = result["synthetic_failure_detection_ablation"]
+        interval = result["scene_bootstrap_95pct_ci_for_matched_coverage_risk_difference_B1_minus_B4"]
+        ci = "n/a" if interval is None else f"[{interval[0]*100:.1f}, {interval[1]*100:.1f}] pp"
+        lines.append(
+            f"{result['residual_error_correlation_parameter']:.1f} | "
+            f"{comparison['coverage']*100:.1f}% | "
+            f"{comparison['B1_confidence_only_risk_at_B4_test_coverage']*100:.1f}% | "
+            f"{comparison['B4_conditional_risk']*100:.1f}% | "
+            f"{result['methods']['B4 learned conditional verification']['trigger_rate']*100:.1f}% | "
+            f"{ci} | {ablation['confidence_only_gate_auroc']:.3f}/{ablation['confidence_plus_quality_gate_auroc']:.3f}"
+        )
+    lines.append("Interpret only as behavior under the stated simulator assumptions; no image/model inference or vehicle data were used.")
+    console_summary = "\n".join(lines) + "\n"
+    (args.output / "demo_summary.txt").write_text(console_summary, encoding="utf-8")
+    print(console_summary, end="")
 
 
 if __name__ == "__main__":
