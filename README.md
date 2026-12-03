@@ -287,9 +287,9 @@ The 364 keyframes do not create 364 independent scenes: only two scenes are held
 
 The six-action test slice contains eight STOP, six MAINTAIN, one LEFT, and one ACCELERATE label; this imbalance and two-scene test make all figures descriptive. The calibration-split logistic error gate reached test Brier 0.204, ECE 0.249, and failure-detection AUROC 0.680. Across the 64 paired test rows (16 keyframes × 4 conditions), B0 camera-forced error was 78.1% at 100% coverage; B4 conditional verification had 73.4% coverage, 74.5% error among accepted actions, 26.6% BEV trigger rate, and 132 ms mean model-forward latency. That small risk change with reduced coverage is not a convincing improvement. Median camera/BEV forward times were 91/98 ms, and peak allocated GPU memory including the model was 7.39 GB on an RTX 4090.
 
-![Held-out test accuracy by input condition](results/nuscenes_bev_pilot/test_accuracy_by_condition.svg)
+![Expanded full-mini held-out test accuracy by input condition](results/nuscenes_bev_pilot_full_mini/test_accuracy_by_condition.svg)
 
-![Held-out test policy coverage and accepted-action error](results/nuscenes_bev_pilot/test_policy_coverage_risk.svg)
+![Expanded full-mini held-out test policy coverage and accepted-action error](results/nuscenes_bev_pilot_full_mini/test_policy_coverage_risk.svg)
 
 Reproduce score generation with the instructions in [`docs/nuscenes_bev_pilot.md`](docs/nuscenes_bev_pilot.md). Aggregate the score outputs with:
 
