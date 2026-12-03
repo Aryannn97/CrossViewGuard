@@ -145,6 +145,8 @@ CrossViewGuard/
 |   |-- dataset_feasibility.md
 |   |-- paper_memo_drivebench.md
 |   |-- live_demo_card.md
+|   |-- LLM_CONTEXT.md
+|   |-- PRESENTATION_PREP_HANDOFF.md
 |   |-- nuscenes_bev_pilot.md
 |   `-- assets/
 |       |-- crossviewguard_architecture.png
@@ -201,6 +203,8 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 ## Implemented versus planned model work
 
 The repository contains the policy primitive, synthetic studies, an evaluator for **precomputed** camera/BEV scores, and an exploratory nuScenes-mini pilot runner. The pilot builds six-view camera mosaics, controlled camera corruptions, weak trajectory-derived labels, and an annotation-derived actor-box BEV; frozen Qwen scores both modalities. The mini split has only ten scenes, labels are motion proxies, and no HD map expansion is included. The evaluator fits a small logistic error-risk gate on calibration rows, selects its trigger threshold on validation, and reports test metrics. In the current pilot the gate is poorly calibrated and conditional verification does not meaningfully reduce error. None of this is safety validation or a well-powered benchmark. See [the protocol and measured results](docs/nuscenes_bev_pilot.md).
+
+For team/agent continuation, use the [authoritative LLM handoff](docs/LLM_CONTEXT.md). For presentation understanding, speaker-note preparation, and likely questions, use the [presentation-preparation handoff](docs/PRESENTATION_PREP_HANDOFF.md).
 
 The score evaluator checks schema and scene leakage; it does not itself generate VLM scores. The pilot runner is separate and writes a paired camera/BEV score CSV. There are no model checkpoints or driving images in this repository. The proposed model is [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct); inference requires a compatible GPU runtime and legally obtained data.
 

@@ -1,0 +1,282 @@
+# CrossViewGuard: authoritative LLM handoff
+
+Use this document when a new coding or writing agent takes over the project. Read it together with `README.md`, `docs/nuscenes_bev_pilot.md`, and the committed result JSON files. This is the current state after the Dec 2 expanded experiment; older planning documents may preserve historical plans that have already been completed.
+
+## Project identity
+
+- **Title:** CrossViewGuard: Conditional BEV Verification and Calibrated Abstention for Driving VLMs Under Camera Failure
+- **Team:** Harshit Jangam and Aryan Dandwekar
+- **Repository:** <https://github.com/Aryannn97/CrossViewGuard>
+- **Course track:** Research Track
+- **Research lane:** Safety and Evaluation, supported by BEV/fusion and driving VLMs
+- **Immediate presentation:** Dec 3, 2026, four minutes for this two-person team
+- **Final deadline:** Dec 15, 2026, according to the team's current course information
+
+## Course deliverables and grading
+
+The final submission totals 100 points:
+
+1. **Conference-style LaTeX report PDF — 50 points.** It needs title/authors/links, a 150–250-word abstract, introduction and contributions, related work, methodology and mathematical/system details, experiments and ablations, resource profiling, failure/negative analysis, conclusion/future work, and references. Architecture diagrams and plots must be vector graphics.
+2. **GitHub repository and individual contribution history — 30 points.** The repository must be public or shared with `kaikai.liu@sjsu.edu`, have a clear README and reproducible setup/inference/evaluation instructions, and show meaningful real commits by both teammates.
+3. **Accessible video demo — 20 points.** Maximum two minutes; YouTube public/unlisted or accessible Google Drive; it must pitch the project and show working or visual results.
+
+The separate Dec 3 presentation is four minutes. It should cover problem/application, landscape/baselines, method, controlled evidence, resource tradeoffs, negative findings, and limitations. Both names must be on slide 1.
+
+## Research question and intended design
+
+The research question is:
+
+> Can conditional BEV verification and calibrated abstention reduce confidently incorrect driving decisions under camera corruption while avoiding the cost of BEV reasoning on every sample?
+
+The proposed system is:
+
+1. A frozen driving VLM scores six actions from surround-view cameras.
+2. A calibrated reliability/error-risk gate decides whether camera evidence is trustworthy.
+3. Low-risk cases accept the camera action without BEV cost.
+4. High-risk cases invoke an independent semantic BEV verifier.
+5. Agreement plus adequate verifier confidence accepts the action; disagreement or uncertainty produces `ABSTAIN` and a safety fallback.
+
+The six action labels are `STOP`, `SLOW_OR_YIELD`, `MAINTAIN`, `ACCELERATE`, `LEFT`, and `RIGHT`.
+
+This complete proposed system is not implemented. Always distinguish the proposal from the pilot described below.
+
+## What is actually implemented
+
+The repository contains:
+
+- A conditional accept/verify/abstain policy primitive in `src/crossviewguard/decision.py`.
+- Metrics utilities in `src/crossviewguard/metrics.py`.
+- A standard-library evaluator in `scripts/evaluate_scores.py` for precomputed camera and BEV score CSV files. It fits a small L2 logistic camera-error gate on calibration rows, selects thresholds on validation rows, and reports held-out test metrics.
+- Deterministic synthetic policy and shared-error sensitivity studies in `scripts/run_synthetic_demo.py` and `scripts/run_synthetic_stress_test.py`.
+- A small DriveLM real-image smoke runner in `scripts/run_drivelm_vlm_pilot.py`.
+- A nuScenes-mini inference runner in `scripts/run_nuscenes_bev_pilot.py`.
+- A result summarizer and SVG generator in `scripts/summarize_nuscenes_bev_pilot.py`.
+- Unit tests for routing policy, data helpers, annotation loading, gate fitting, and prevention of test-label leakage.
+- Proposal, literature survey, novelty/feasibility audit, dataset feasibility analysis, experimental protocol, result CSV/JSON, and vector figures.
+
+## Implemented nuScenes-mini pilot
+
+### Model and inputs
+
+- Frozen model: `Qwen/Qwen2.5-VL-3B-Instruct`.
+- Camera input: six synchronized nuScenes camera views combined into a labeled 3×2 mosaic.
+- Camera conditions: clean, Gaussian blur, low light, and complete loss/blackout of the front camera view.
+- BEV input: an ego-centered raster of current-frame ground-truth 3D actor boxes and coarse categories.
+- The BEV has no HD-map, lane, road-topology, or independent perception output. Because it uses ground-truth actor annotations, it is oracle-like and asymmetric with the camera branch.
+- Action scores are softmax-normalized logits over six restricted candidate tokens. They are not naturally calibrated probabilities.
+
+### Weak target labels
+
+nuScenes-mini does not provide the intended human driving-action labels. The runner derives weak six-way proxy labels from changes in future ego speed and course over consecutive time windows. These labels are useful for pipeline testing but are noisy and must not be described as human intent, driving commands, or ground-truth policy actions.
+
+### Data split
+
+- Dataset: official nuScenes `v1.0-mini`.
+- Ten scenes total.
+- Deterministic seed: 17.
+- Scene-disjoint split: 6 calibration scenes, 2 validation scenes, and 2 test scenes.
+- Expanded run: 364 eligible keyframes; 218 calibration, 73 validation, 73 test.
+- Four camera conditions per keyframe create 1,456 CSV rows. These are paired repeated conditions, not 1,456 independent frames.
+- One actor-box BEV forward pass is run per keyframe and reused across its four camera-condition rows.
+- Total model forwards: 364 × 5 = 1,820.
+
+### Full-dataset label distribution
+
+| Proxy label | Count |
+|---|---:|
+| STOP | 97 |
+| SLOW_OR_YIELD | 11 |
+| MAINTAIN | 208 |
+| ACCELERATE | 34 |
+| LEFT | 7 |
+| RIGHT | 7 |
+
+This is severely imbalanced. The test split contains STOP 36, MAINTAIN 29, ACCELERATE 7, and LEFT 1; SLOW_OR_YIELD and RIGHT are absent.
+
+## Experiment process and operational history
+
+The project initially had proposal-stage material and no completed backend experiment. Under the short recovery timeline, the work was narrowed to a reproducible exploratory pilot rather than attempting to train a new model.
+
+1. Existing literature, proposal claims, data feasibility, and repository state were audited.
+2. A policy/evaluator interface and deterministic synthetic study were built so all baselines and abstention behavior could be tested without a GPU.
+3. A nine-frame DriveLM sample smoke study confirmed real frozen-Qwen image inference but was too small and had no BEV branch.
+4. A nuScenes-mini runner was built to align six camera views, generate controlled corruptions, derive weak motion labels, render actor-box BEV, and export paired score rows.
+5. An annotation category lookup bug was found and fixed before the measured run.
+6. An initial 80-keyframe pilot was executed and preserved in `results/nuscenes_bev_pilot/`.
+7. A RunPod RTX 4090 environment was started. Official nuScenes-mini data and Qwen weights were downloaded only to ephemeral pod storage/cache.
+8. A 10-keyframe smoke run completed 50 forwards and confirmed schema, GPU memory, camera paths, BEV rendering, and evaluator compatibility.
+9. The all-eligible run completed 364 keyframes and 1,820 forwards.
+10. The evaluator fitted the risk gate on calibration rows, selected thresholds on validation rows, and evaluated the frozen choices on test rows.
+11. Only derived CSV/JSON/SVG artifacts were retrieved. Raw images, annotation archives, and model weights were not committed.
+12. The SVG summarizer was found to contain old hard-coded 16-frame plot labels. It was fixed to derive test frame/scene counts and B4 risk dynamically, and the expanded plots were regenerated.
+13. CSV counts, split disjointness, JSON parsing, SVG XML, Git paths, authorship, and tests were checked before pushing to `main`.
+14. The GPU pod was stopped and verified at $0/hour. Its ephemeral dataset and model cache no longer exist.
+
+## Verified expanded results
+
+### Input accuracy on 73 keyframes from two held-out scenes
+
+| Input | Correct | Accuracy |
+|---|---:|---:|
+| Clean camera mosaic | 28/73 | 38.4% |
+| Gaussian blur | 6/73 | 8.2% |
+| Low light | 22/73 | 30.1% |
+| Front-camera loss | 17/73 | 23.3% |
+| Actor-box BEV | 7/73 | 9.6% |
+| Test majority baseline | 36/73 | 49.3% |
+
+The clean camera branch does not beat the majority baseline. Blur causes the largest observed drop. The actor-box BEV is not a useful standalone action predictor in this setup.
+
+### Error-gate diagnostics on test
+
+- Brier score: 0.2068.
+- Expected calibration error: 0.2134.
+- Failure-detection AUROC: 0.7216.
+
+The AUROC indicates modest discrimination between camera success and failure. The Brier/ECE values and restricted token scores do not support calling the system well calibrated.
+
+### Policy comparison on 292 paired test rows
+
+| Method | Coverage | Accepted-action error | BEV trigger | Mean forward latency | p95 forward latency |
+|---|---:|---:|---:|---:|---:|
+| B0 camera forced | 100.0% | 75.0% | 0.0% | 107.2 ms | 161.5 ms |
+| B1 confidence abstention | 88.0% | 75.5% | 0.0% | 107.2 ms | 161.5 ms |
+| B2 BEV only | 100.0% | 90.4% | 100.0% | 110.2 ms | 169.9 ms |
+| B3 always-on agreement | 0.0% | N/A: accepted nothing | 100.0% | 217.4 ms | 312.7 ms |
+| B4 conditional verification | 78.1% | 71.5% | 21.9% | 131.5 ms | 255.6 ms |
+
+B4 has a 3.5 percentage-point lower descriptive accepted-action error than B0, but it also abstains on about 21.9% of rows. The test contains 73 source frames from only two scenes and four repeated conditions per frame. This is not convincing evidence of reliable risk reduction and does not meet the proposal-level success claim.
+
+### Hardware profile
+
+- GPU: NVIDIA RTX 4090 24 GB.
+- Peak allocated GPU memory including model: 7,392 MB.
+- Median camera forward: 89.6 ms.
+- Median actor-BEV forward: 94.8 ms.
+- Reported latency measures model forwards only. It excludes model loading, image decoding, preprocessing, rendering, file I/O, network, and complete application response time.
+
+## Main research finding
+
+The useful result is negative and diagnostic:
+
+1. Camera failure sensitivity is visible, especially under blur and front-view loss.
+2. Candidate-token confidence is not a reliable calibrated probability.
+3. Actor-only BEV lacks road topology and goal context and performs poorly as an action verifier.
+4. The conditional gate avoids most BEV calls, but the measured risk difference is small and coupled to lower coverage.
+5. Weak labels, severe imbalance, VLM modality mismatch, oracle-like BEV annotations, and only two test scenes limit conclusions.
+
+Likely causes must be presented as hypotheses, not proven causal diagnoses.
+
+## Claims that are allowed
+
+- A real frozen VLM was run end to end on official nuScenes-mini camera data and an annotation-derived BEV representation.
+- The implementation generates camera failures, scores both views, fits a small error gate without test-label fitting, and evaluates five routing baselines.
+- Blur and front-view loss reduced descriptive camera accuracy relative to clean input in this test split.
+- The actor-box BEV verifier and calibration approach were inadequate in this pilot.
+- Conditional routing reduced BEV calls to 21.9% and increased mean forward latency from 107.2 ms to 131.5 ms in the measured score rows.
+- Negative results reveal concrete requirements for a stronger semantic/map-aware verifier and better target labels.
+
+## Claims that are prohibited
+
+- Do not say CrossViewGuard proved or improved vehicle safety.
+- Do not say B4 reliably reduced risk or met the proposal success threshold.
+- Do not say the probabilities are successfully calibrated.
+- Do not say the BEV is independent perception, map-aware, or deployable.
+- Do not call proxy labels human intent or ground-truth driving commands.
+- Do not treat 1,456 condition rows as independent examples.
+- Do not imply that ten mini scenes constitute a full nuScenes or DriveBench benchmark.
+- Do not say clean accuracy beats the majority baseline.
+
+## Repository map for the next agent
+
+- `README.md`: public project summary, implemented/planned distinction, setup, results and limitations.
+- `proposal/Project_Proposal.md`: proposal claims and original scope.
+- `docs/literature_survey.md`: recent related work.
+- `docs/ai_novelty_feasibility_audit.md`: novelty and feasibility critique.
+- `docs/dataset_feasibility.md`: dataset/access analysis.
+- `docs/nuscenes_bev_pilot.md`: protocol and both measured pilot runs.
+- `docs/PRESENTATION_PREP_HANDOFF.md`: presentation understanding and speaking preparation.
+- `docs/dec02_work_plan_and_aryan_handoff.md`: historical plan plus completed-run addendum.
+- `results/nuscenes_bev_pilot_full_mini/nuscenes_bev_pilot_summary.json`: run counts, hardware and limitations.
+- `results/nuscenes_bev_pilot_full_mini/pilot_results.json`: concise test metrics.
+- `results/nuscenes_bev_pilot_full_mini/evaluation.json`: complete B0–B4 metrics and fitted gate.
+- `results/nuscenes_bev_pilot_full_mini/condition_metrics.csv`: split/condition accuracy.
+- `results/nuscenes_bev_pilot_full_mini/nuscenes_bev_pilot_scores.csv`: 1,456 paired score rows.
+- `results/nuscenes_bev_pilot_full_mini/*.svg`: presentation/report vector plots.
+- `scripts/run_nuscenes_bev_pilot.py`: model/data inference runner.
+- `scripts/evaluate_scores.py`: fitted gate and baseline evaluator.
+- `scripts/summarize_nuscenes_bev_pilot.py`: dynamic result aggregation and SVG generation.
+- `tests/`: 15 unit tests at the Dec 2 verification point.
+
+## Verification commands
+
+From the repository root:
+
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+git diff --check
+python3 scripts/summarize_nuscenes_bev_pilot.py \
+  --results-dir results/nuscenes_bev_pilot_full_mini
+```
+
+The synthetic studies require only Python's standard library:
+
+```bash
+python3 scripts/run_synthetic_demo.py
+python3 scripts/run_synthetic_stress_test.py
+```
+
+A complete VLM rerun requires the official nuScenes-mini archive, a CUDA-compatible PyTorch environment, packages in `requirements-nuscenes-pilot.txt`, and model download access. Raw data and weights are intentionally absent from Git.
+
+## Current completion status
+
+- Technical/backend package: approximately 85% complete.
+- Complete final-submission rubric: approximately 40% complete because the 50-point report and 20-point video artifacts are not yet delivered.
+- Presentation evidence: ready.
+- Presentation deck/rehearsal: separate remaining work.
+
+The technical gaps are temperature-scaled action probabilities, semantic/map-aware BEV, an independent BEV perception source, stronger labels, more held-out scenes, broader ablations, and a convincing risk improvement. These should be written as limitations/future work unless a carefully scoped additional experiment can be completed without jeopardizing final deliverables.
+
+## Remaining division of work
+
+### Harshit
+
+- Audit presentation numbers and own method/results/limitations speaking segment.
+- Lead report methodology, experiment setup, results, tables, latency/memory and reproducibility sections.
+- Run a fresh-environment test/setup audit and finish README/report links.
+- Review final PDF, citations, vector figures and technical video segment.
+
+### Aryan
+
+- Own the presentation deck and opening/conclusion speaking segments.
+- Independently write `docs/pilot_failure_analysis.md` from the expanded CSV and commit it under Aryan's actual Git identity.
+- Lead report introduction, related work and conclusion/future work.
+- Own the <=2-minute video storyboard, recording/editing, upload and permissions.
+
+### Joint
+
+- Rehearse the four-minute presentation and incorporate instructor feedback.
+- Compile and inspect the LaTeX PDF.
+- Confirm repository visibility or instructor access, video permissions and final links.
+- Audit every claim against committed artifacts.
+
+## Git and authorship rules
+
+- Never attribute work to an LLM or add an LLM as author/co-author/co-committer.
+- Never commit in the other teammate's name. Each teammate commits work they actually performed under their own GitHub identity.
+- Do not fabricate, backdate or rewrite contribution history.
+- Do not commit raw nuScenes/DriveLM media, annotation archives, model weights, caches, secrets, API keys, temporary logs or credentials.
+- Before every commit, inspect `git status`, staged paths, `git diff --cached`, author and committer.
+
+## Recommended final schedule
+
+- Dec 2 evening: five-slide presentation, numerical audit and rehearsal.
+- Dec 3: present and capture instructor feedback.
+- Dec 4–6: first complete LaTeX report draft and Aryan failure analysis.
+- Dec 7–8: reproducibility audit, failure examples and revisions.
+- Dec 9–10: record/edit/upload video.
+- Dec 11–12: joint paper, repository and claim review.
+- Dec 13–14: buffer, final PDF render and logged-out link checks.
+- Dec 15: submit early and verify all artifacts.
+
+Expected remaining effort is five to seven focused team workdays. No broad new GPU run is needed for the presentation or baseline final submission.
