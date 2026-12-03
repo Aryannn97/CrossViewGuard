@@ -63,3 +63,19 @@ Committed derived artifacts include the score CSV, run summary, fitted-gate eval
 ## Interpretation checklist
 
 Before citing results, inspect the summary, label/split counts, error examples, and evaluator JSON. The current run does contain both correct and incorrect predictions in calibration, but its held-out reliability metrics are poor. Do not describe the fitted logistic error gate as successfully calibrated. Do not present selective risk or calibration metrics as reliable estimates with two test scenes. State exact model, data, prompt, proxy-label rule, split seed, corruption severity, hardware, and limitations. Keep failed or uninformative comparisons as negative results.
+
+## Expanded full-mini run (2026-12-02)
+
+A second, separate run scored all 364 eligible keyframes across the same 10 nuScenes-mini scenes (`--frames-per-scene 100 --seed 17`). It produced 1,820 model forwards: four camera variants and one actor-box BEV pass per frame. Scene-disjoint calibration/validation/test counts are 218/73/73 keyframes from 6/2/2 scenes. Derived artifacts are saved separately at `results/nuscenes_bev_pilot_full_mini/`; the original 80-keyframe run above is preserved as a separate pilot.
+
+| Held-out test input | Correct / 73 | Accuracy |
+|---|---:|---:|
+| Camera clean | 28/73 | 38.4% |
+| Camera blur | 6/73 | 8.2% |
+| Camera low light | 22/73 | 30.1% |
+| Camera front view lost | 17/73 | 23.3% |
+| Actor-box BEV | 7/73 | 9.6% |
+
+The test majority baseline is 49.3%. The fitted camera-error gate has Brier 0.207, ECE 0.213, and failure AUROC 0.722 on test. Across 292 paired test condition rows, B0 forced camera has 75.0% error at full coverage; B4 conditional verification has 71.5% accepted-action error at 78.1% coverage and a 21.9% BEV trigger rate. This is a modest descriptive difference with reduced coverage, from only two test scenes; it is not evidence of reliable risk reduction. The label, BEV, calibration and generalization caveats above apply without change. Median forward latency was 89.6 ms camera and 94.8 ms BEV, with 7.39 GB peak allocated memory on an RTX 4090. These exclude end-to-end overhead.
+
+The summarizer regenerates these run-specific figures dynamically. The expanded pilot remains exploratory and does not validate a safety system.

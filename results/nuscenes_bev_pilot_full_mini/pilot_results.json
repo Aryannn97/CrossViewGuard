@@ -1,0 +1,127 @@
+{
+  "evidence_type": "exploratory frozen-VLM inference on nuScenes mini",
+  "test_scene_count": 2,
+  "test_keyframes": 73,
+  "test_majority_baseline": 0.4931506849315068,
+  "test_accuracy": {
+    "clean": {
+      "correct": 28,
+      "n": 73,
+      "accuracy": 0.3835616438356164
+    },
+    "gaussian_blur": {
+      "correct": 6,
+      "n": 73,
+      "accuracy": 0.0821917808219178
+    },
+    "low_light": {
+      "correct": 22,
+      "n": 73,
+      "accuracy": 0.3013698630136986
+    },
+    "front_camera_loss": {
+      "correct": 17,
+      "n": 73,
+      "accuracy": 0.2328767123287671
+    },
+    "bev_actor_boxes": {
+      "correct": 7,
+      "n": 73,
+      "accuracy": 0.0958904109589041
+    }
+  },
+  "test_action_label_counts": {
+    "LEFT": 1,
+    "ACCELERATE": 7,
+    "MAINTAIN": 29,
+    "STOP": 36
+  },
+  "risk_gate_test_metrics": {
+    "brier_score": 0.20683439576530468,
+    "expected_calibration_error": 0.2133768642407381,
+    "failure_detection_auroc": 0.7216175642709701
+  },
+  "policy_methods_test": [
+    {
+      "method": "B0 camera forced",
+      "n": 292,
+      "accepted": 292,
+      "coverage": 1.0,
+      "selective_risk": 0.75,
+      "accepted_accuracy": 0.25,
+      "forced_accuracy": 0.25,
+      "macro_f1_accepted": 0.1545416723056815,
+      "risk_at_target_coverage": 0.7350427350427351,
+      "bev_trigger_rate": 0.0,
+      "mean_latency_ms": 107.1901130099296,
+      "p95_latency_ms": 161.46706603467464,
+      "peak_gpu_memory_mb": 7392.35546875
+    },
+    {
+      "method": "B1 confidence-only abstention",
+      "n": 292,
+      "accepted": 257,
+      "coverage": 0.8801369863013698,
+      "selective_risk": 0.754863813229572,
+      "accepted_accuracy": 0.245136186770428,
+      "forced_accuracy": 0.21575342465753425,
+      "macro_f1_accepted": 0.14007641026902545,
+      "risk_at_target_coverage": 0.7350427350427351,
+      "bev_trigger_rate": 0.0,
+      "mean_latency_ms": 107.1901130099296,
+      "p95_latency_ms": 161.46706603467464,
+      "peak_gpu_memory_mb": 7392.35546875
+    },
+    {
+      "method": "B2 BEV-only",
+      "n": 292,
+      "accepted": 292,
+      "coverage": 1.0,
+      "selective_risk": 0.904109589041096,
+      "accepted_accuracy": 0.0958904109589041,
+      "forced_accuracy": 0.0958904109589041,
+      "macro_f1_accepted": 0.035443037974683546,
+      "risk_at_target_coverage": null,
+      "bev_trigger_rate": 1.0,
+      "mean_latency_ms": 110.23653948947481,
+      "p95_latency_ms": 169.92982290685177,
+      "peak_gpu_memory_mb": 7392.35546875
+    },
+    {
+      "method": "B3 always-on agreement",
+      "n": 292,
+      "accepted": 0,
+      "coverage": 0.0,
+      "selective_risk": 0.0,
+      "accepted_accuracy": 0.0,
+      "forced_accuracy": 0.0,
+      "macro_f1_accepted": 0.0,
+      "risk_at_target_coverage": null,
+      "bev_trigger_rate": 1.0,
+      "mean_latency_ms": 217.4266524994044,
+      "p95_latency_ms": 312.72622593678534,
+      "peak_gpu_memory_mb": 7392.35546875
+    },
+    {
+      "method": "B4 conditional verification",
+      "n": 292,
+      "accepted": 228,
+      "coverage": 0.7808219178082192,
+      "selective_risk": 0.7149122807017544,
+      "accepted_accuracy": 0.2850877192982456,
+      "forced_accuracy": 0.2226027397260274,
+      "macro_f1_accepted": 0.1725100474972598,
+      "risk_at_target_coverage": null,
+      "bev_trigger_rate": 0.2191780821917808,
+      "mean_latency_ms": 131.50644048008658,
+      "p95_latency_ms": 255.59611688368022,
+      "peak_gpu_memory_mb": 7392.35546875
+    }
+  ],
+  "interpretation": [
+    "The six-action camera and actor-box BEV branches perform poorly against weak motion-proxy labels.",
+    "Camera blur and front-view loss reduce test accuracy relative to clean camera input in this tiny split.",
+    "The calibration split fits a logistic error-risk gate; candidate-token softmax scores are not intrinsically calibrated probabilities.",
+    "The held-out test has two scenes and repeated camera corruption variants; treat all metrics as exploratory, not safety evidence."
+  ]
+}

@@ -54,7 +54,7 @@ def accuracy_rows(rows: list[dict[str, str]]) -> list[dict]:
     return output
 
 
-def write_accuracy_svg(rows: list[dict], path: Path) -> None:
+def write_accuracy_svg(rows: list[dict], path: Path, scene_count: int) -> None:
     selected = [r for r in rows if r["split"] == "test"]
     values = [next(r for r in selected if r["condition"] == key)
               for key in (*CONDITIONS, "bev_actor_boxes")]
@@ -65,7 +65,7 @@ def write_accuracy_svg(rows: list[dict], path: Path) -> None:
              '<rect width="100%" height="100%" fill="#ffffff"/>',
              '<style>text{font-family:Arial,sans-serif;fill:#172033}.small{font-size:15px}.axis{font-size:16px}.title{font-size:27px;font-weight:700}.subtitle{font-size:17px;fill:#536174}</style>',
              '<text x="60" y="48" class="title">Held-out action accuracy by input</text>',
-             '<text x="60" y="78" class="subtitle">Qwen2.5-VL-3B-Instruct · nuScenes mini · 16 keyframes from 2 test scenes</text>']
+             f'<text x="60" y="78" class="subtitle">Qwen2.5-VL-3B-Instruct · nuScenes mini · {values[0]["n"]} keyframes from {scene_count} test scenes</text>']
     for tick in (0, .2, .4, .6, .8, 1.0):
         yy = y(tick)
         parts.append(f'<line x1="{x0}" y1="{yy:.1f}" x2="{x0+plot_w}" y2="{yy:.1f}" stroke="#e5eaf0"/>')
@@ -85,7 +85,7 @@ def write_accuracy_svg(rows: list[dict], path: Path) -> None:
     path.write_text("\n".join(parts) + "\n", encoding="utf-8")
 
 
-def write_policy_svg(evaluation: dict, path: Path) -> None:
+def write_policy_svg(evaluation: dict, path: Path, test_keyframes: int, scene_count: int) -> None:
     methods = evaluation["methods"]
     shown = [m for m in methods if m["method"] in {
         "B0 camera forced", "B1 confidence-only abstention", "B2 BEV-only", "B4 conditional verification"}]
@@ -97,7 +97,7 @@ def write_policy_svg(evaluation: dict, path: Path) -> None:
              '<rect width="100%" height="100%" fill="#ffffff"/>',
              '<style>text{font-family:Arial,sans-serif;fill:#172033}.small{font-size:15px}.axis{font-size:16px}.title{font-size:27px;font-weight:700}.subtitle{font-size:17px;fill:#536174}</style>',
              '<text x="60" y="48" class="title">Test coverage versus accepted-action error</text>',
-             '<text x="60" y="78" class="subtitle">64 paired test rows = 16 keyframes × 4 camera conditions; only 2 test scenes</text>']
+             f'<text x="60" y="78" class="subtitle">{evaluation["n_test"]} paired test rows = {test_keyframes} keyframes × 4 camera conditions; only {scene_count} test scenes</text>']
     for tick in (0, .2, .4, .6, .8, 1.0):
         yy = y(tick)
         parts.append(f'<line x1="{x0}" y1="{yy:.1f}" x2="{x0+pw}" y2="{yy:.1f}" stroke="#e5eaf0"/>')
@@ -119,7 +119,7 @@ def write_policy_svg(evaluation: dict, path: Path) -> None:
         parts.append(f'<text x="98" y="{yy}" class="small">{method_id} {name}: {method["coverage"]:.1%} coverage, {method["selective_risk"]:.1%} accepted-action error</text>')
     b4 = next(m for m in shown if m["method"] == "B4 conditional verification")
     parts.extend([f'<text x="75" y="612" class="small" fill="#0f766e">B4 calls={b4["bev_trigger_rate"]:.1%}; mean forward latency={b4["mean_latency_ms"]:.0f} ms.</text>',
-                  '<text x="75" y="635" class="subtitle">B4 accepted-action error remains 74.5%; only two test scenes, so this is exploratory.</text>', '</svg>'])
+                  f'<text x="75" y="635" class="subtitle">B4 accepted-action error={b4["selective_risk"]:.1%}; only {scene_count} test scenes, so this is exploratory.</text>', '</svg>'])
     path.write_text("\n".join(parts) + "\n", encoding="utf-8")
 
 
@@ -136,12 +136,13 @@ def main() -> None:
         writer = csv.DictWriter(stream, fieldnames=list(metrics[0]))
         writer.writeheader()
         writer.writerows(metrics)
-    write_accuracy_svg(metrics, args.results_dir / "test_accuracy_by_condition.svg")
-    write_policy_svg(evaluation, args.results_dir / "test_policy_coverage_risk.svg")
     test_clean = next(r for r in metrics if r["split"] == "test" and r["condition"] == "clean")
+    test_scenes = len({r["scene_id"] for r in rows if r["split"] == "test"})
+    write_accuracy_svg(metrics, args.results_dir / "test_accuracy_by_condition.svg", test_scenes)
+    write_policy_svg(evaluation, args.results_dir / "test_policy_coverage_risk.svg", test_clean["n"], test_scenes)
     result = {
         "evidence_type": "exploratory frozen-VLM inference on nuScenes mini",
-        "test_scene_count": 2,
+        "test_scene_count": test_scenes,
         "test_keyframes": test_clean["n"],
         "test_majority_baseline": test_clean["majority_baseline"],
         "test_accuracy": {r["condition"]: {"correct": r["correct"], "n": r["n"], "accuracy": r["accuracy"]}

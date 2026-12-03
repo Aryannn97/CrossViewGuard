@@ -1,0 +1,131 @@
+{
+  "evidence_type": "precomputed score evaluation; verify and record input provenance before reporting as real-data evidence",
+  "n_calibration": 872,
+  "n_validation": 292,
+  "n_test": 292,
+  "target_coverage": 0.8,
+  "target_trigger_rate": 0.3,
+  "validation_camera_confidence_threshold": 0.19832800328731537,
+  "validation_camera_risk_threshold": 0.6604721300744837,
+  "bev_min_confidence": 0.6,
+  "risk_source": "fit",
+  "risk_gate": {
+    "features": [
+      "camera_confidence",
+      "camera_margin",
+      "quality_score",
+      "missing_view_fraction"
+    ],
+    "means": [
+      0.21281491565184857,
+      0.019039518567263533,
+      0.25,
+      0.041666666666666664
+    ],
+    "scales": [
+      0.017555895730727192,
+      0.019372183909323486,
+      0.4330127018922193,
+      0.07216878364870323
+    ],
+    "weights": [
+      0.4219953314869547,
+      -0.5066246372444468,
+      0.5369015666114287,
+      -0.1630886172863808,
+      -0.06486534490968157
+    ],
+    "fit_rows": 872,
+    "fit_split": "calibration",
+    "l2": 0.02
+  },
+  "camera_error_calibration_metrics_test": {
+    "brier_score": 0.20683439576530468,
+    "expected_calibration_error": 0.2133768642407381,
+    "failure_detection_auroc": 0.7216175642709701
+  },
+  "methods": [
+    {
+      "method": "B0 camera forced",
+      "n": 292,
+      "accepted": 292,
+      "coverage": 1.0,
+      "selective_risk": 0.75,
+      "accepted_accuracy": 0.25,
+      "forced_accuracy": 0.25,
+      "macro_f1_accepted": 0.1545416723056815,
+      "risk_at_target_coverage": 0.7350427350427351,
+      "bev_trigger_rate": 0.0,
+      "mean_latency_ms": 107.1901130099296,
+      "p95_latency_ms": 161.46706603467464,
+      "peak_gpu_memory_mb": 7392.35546875
+    },
+    {
+      "method": "B1 confidence-only abstention",
+      "n": 292,
+      "accepted": 257,
+      "coverage": 0.8801369863013698,
+      "selective_risk": 0.754863813229572,
+      "accepted_accuracy": 0.245136186770428,
+      "forced_accuracy": 0.21575342465753425,
+      "macro_f1_accepted": 0.14007641026902545,
+      "risk_at_target_coverage": 0.7350427350427351,
+      "bev_trigger_rate": 0.0,
+      "mean_latency_ms": 107.1901130099296,
+      "p95_latency_ms": 161.46706603467464,
+      "peak_gpu_memory_mb": 7392.35546875
+    },
+    {
+      "method": "B2 BEV-only",
+      "n": 292,
+      "accepted": 292,
+      "coverage": 1.0,
+      "selective_risk": 0.904109589041096,
+      "accepted_accuracy": 0.0958904109589041,
+      "forced_accuracy": 0.0958904109589041,
+      "macro_f1_accepted": 0.035443037974683546,
+      "risk_at_target_coverage": null,
+      "bev_trigger_rate": 1.0,
+      "mean_latency_ms": 110.23653948947481,
+      "p95_latency_ms": 169.92982290685177,
+      "peak_gpu_memory_mb": 7392.35546875
+    },
+    {
+      "method": "B3 always-on agreement",
+      "n": 292,
+      "accepted": 0,
+      "coverage": 0.0,
+      "selective_risk": 0.0,
+      "accepted_accuracy": 0.0,
+      "forced_accuracy": 0.0,
+      "macro_f1_accepted": 0.0,
+      "risk_at_target_coverage": null,
+      "bev_trigger_rate": 1.0,
+      "mean_latency_ms": 217.4266524994044,
+      "p95_latency_ms": 312.72622593678534,
+      "peak_gpu_memory_mb": 7392.35546875
+    },
+    {
+      "method": "B4 conditional verification",
+      "n": 292,
+      "accepted": 228,
+      "coverage": 0.7808219178082192,
+      "selective_risk": 0.7149122807017544,
+      "accepted_accuracy": 0.2850877192982456,
+      "forced_accuracy": 0.2226027397260274,
+      "macro_f1_accepted": 0.1725100474972598,
+      "risk_at_target_coverage": null,
+      "bev_trigger_rate": 0.2191780821917808,
+      "mean_latency_ms": 131.50644048008658,
+      "p95_latency_ms": 255.59611688368022,
+      "peak_gpu_memory_mb": 7392.35546875
+    }
+  ],
+  "caveats": [
+    "This evaluator does not run a VLM, render BEV, or fit temperature scaling.",
+    "With --risk-source fit, a small L2 logistic error gate is fit on calibration rows only; optional quality features are included only when present for every row.",
+    "estimated_camera_error_risk must be generated without test labels and its method must be documented.",
+    "Thresholds are selected on validation rows; calibration rows are reserved for upstream model fitting.",
+    "Do not combine corruptions of the same scene across splits."
+  ]
+}

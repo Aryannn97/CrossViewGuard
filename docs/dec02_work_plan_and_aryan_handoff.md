@@ -103,3 +103,38 @@ Keep text sparse, show team names on slide 1, cite the repo and sources, and reh
 - The larger mini run is the best short-term improvement available because data/model assets are obtainable and inference is already implemented. Success means more descriptive evidence and stronger reproducibility, not a validated driving safety method.
 - The final submission has 70/100 points assigned to the report and video, both still outstanding; repo points depend on README/reproducibility and real contributions from both people. Do not claim an overall 80% completion unless the actual rubric artifacts support it.
 - If downloads/setup consume the first 40 minutes, or smoke fails, fall back to the existing measured pilot. A failed/negative run is reportable if logged and analyzed; unfinished inference is not a reason to overstate results.
+
+## Dec 2 full-mini run outcome and updated handoff
+
+The GPU/results block completed. This section supersedes the earlier planned run/checklist above where they describe the full run as pending.
+
+### Verified compute and data
+
+- RunPod `detaudit-recovery-4090` (`b8ehx3jz1dqhn8`), RTX 4090 24 GB, listed at $0.90/hour while running. Installed the pilot requirements; PyTorch 2.8.0+cu128 and Transformers 4.57.6. Official nuScenes-mini and Qwen weights were stored only on ephemeral pod storage/cache.
+- A 10-keyframe smoke completed 50 forwards. The expanded run covered all 364 eligible keyframes in all 10 scenes and made 1,820 forwards (four camera conditions plus one actor-box BEV each). Scene-disjoint calibration/validation/test partitions contain 218/73/73 keyframes from 6/2/2 scenes.
+- Full run median forward latency: camera 89.6 ms, BEV 94.8 ms; peak allocated GPU memory: 7.39 GB. These are forward-only timings, excluding initialization and decoding.
+- Local derived outputs are in `results/nuscenes_bev_pilot_full_mini/`: score CSV, summary/evaluation JSON, condition metrics, concise pilot results, and two vector SVG plots. No raw dataset or model weights are included. Score CSV has 1,456 rows (364 keyframes × 4 camera conditions) across 10 unique scenes; split scene assignments are disjoint.
+
+### Exploratory held-out results
+
+| Input | Correct / 73 test keyframes | Accuracy |
+|---|---:|---:|
+| Clean camera | 28/73 | 38.4% |
+| Gaussian blur | 6/73 | 8.2% |
+| Low light | 22/73 | 30.1% |
+| Front-camera loss | 17/73 | 23.3% |
+| Actor-box BEV | 7/73 | 9.6% |
+
+The test majority baseline is 36/73 (49.3%). Fitted camera-error gate test metrics: Brier 0.207, ECE 0.213, failure AUROC 0.722; this is not good evidence of calibrated probabilities. On 292 paired test rows (73 frames × 4 conditions), B0 forced-camera error is 75.0% at 100% coverage. B4 has 71.5% accepted-action error at 78.1% coverage and triggers BEV 21.9% of the time. This small descriptive difference comes with reduced coverage and only two test scenes; it does not establish a reliable risk reduction. Treat repeated conditions as paired observations, not independent scenes.
+
+The six-way labels are weak future-motion proxies, not human intent or driving commands. The actor-box BEV uses current ground-truth boxes without lane/map layers and is not an independent perception system. No safety claim is supported. The figure generator now derives frame/scene counts and error labels dynamically; the expanded SVG subtitles have been regenerated and verified.
+
+### Immediate division of work
+
+**Aryan — presentation and independent analysis:** finish a sparse four-minute deck using the full-mini plots and the exact results above. Slide 1 names both team members. Distinguish proposed architecture from implemented actor-box pilot. Include the 73-frame/two-scene test size and proxy-label limitation. Add one slide/note on the negative result. Then independently produce a tracked failure-analysis memo from the CSV, grounded in observed disagreements and clearly labeling causes as hypotheses. Commit using Aryan's own account only for work he actually performs.
+
+**Harshit — backend/reproducibility:** keep the full-mini artifacts separate from the earlier 80-keyframe pilot; finish README/protocol reproducibility instructions, rerun the repo checks, and later lead methodology/results in the LaTeX paper. Practice explaining why B4 is exploratory and why the model/label/BEV setup is not the proposed complete system.
+
+**Joint:** audit deck claims against JSON/CSV and SVGs, rehearse to four minutes, and agree on how to explain limitations. Do not rerun the same ten-scene pilot just to seek a more favorable number. Final report, <=2-minute demo video, and final repository cleanup remain for Dec 15 per current team understanding.
+
+The RunPod was stopped after artifact retrieval; the dashboard showed Not running and $0.00/hour. Its temporary dataset/model cache is gone, so a rerun requires setup and downloads again.

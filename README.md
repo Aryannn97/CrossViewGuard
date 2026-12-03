@@ -168,7 +168,8 @@ CrossViewGuard/
 |   |-- drivelm_vlm_pilot/
 |   |-- synthetic_demo/
 |   |-- synthetic_stress_test/
-|   `-- nuscenes_bev_pilot/            # derived scores, evaluation, vector figures; dataset/model excluded
+|   |-- nuscenes_bev_pilot/            # original 80-keyframe results
+|   `-- nuscenes_bev_pilot_full_mini/  # expanded 364-keyframe results; dataset/model excluded
 |-- tests/
 |   |-- test_decision.py
 |   `-- test_nuscenes_bev_pilot.py
@@ -217,7 +218,7 @@ Dataset starting points are the [DriveBench QA annotations](https://huggingface.
 - [x] Deterministic synthetic policy demonstration and vector output
 - [x] Scene-disjoint synthetic sensitivity analysis with a fitted synthetic risk gate and shared-error stress test
 - [x] nuScenes-mini matched camera/actor-BEV pilot pipeline and weak-label audit trail implemented
-- [x] nuScenes-mini subset prepared and 80-keyframe frozen-VLM camera/actor-BEV pilot run
+- [x] nuScenes-mini subset prepared and 80-keyframe pilot plus 364-keyframe all-eligible frozen-VLM camera/actor-BEV study
 - [x] Exploratory camera-only baseline and controlled corruption measurements
 - [x] Conditional accept/verify/abstain policy primitive implemented and tested
 - [x] Exploratory calibration-split logistic error gate and actor-box BEV score integration; calibration quality is poor
@@ -277,6 +278,12 @@ The frozen Qwen model was run on 80 keyframes from all ten scenes, with scene-di
 | Camera, low light | 5 / 16 | 31.3% | 50.0% |
 | Camera, front view lost | 3 / 16 | 18.8% | 50.0% |
 | Actor-box BEV | 1 / 16 | 6.3% | 50.0% |
+
+### Expanded all-eligible mini run
+
+A separate run covered 364 keyframes from the same ten scenes (218/73/73 calibration/validation/test frames; 6/2/2 scenes). Its held-out test has 73 frames but still only two scenes. Clean camera accuracy was 28/73 (38.4%) vs a 49.3% majority baseline; blur 6/73 (8.2%), low light 22/73 (30.1%), front-view loss 17/73 (23.3%), and actor-box BEV 7/73 (9.6%). The fitted error gate had Brier 0.207, ECE 0.213, and failure AUROC 0.722. On 292 paired test rows, B0 error was 75.0% at 100% coverage; B4 error was 71.5% at 78.1% coverage with a 21.9% BEV trigger rate. This is an exploratory, modest difference with lower coverage, not established risk reduction. Forward latency medians were 89.6 ms (camera) and 94.8 ms (BEV); peak allocated memory was 7.39 GB on an RTX 4090.
+
+The 364 keyframes do not create 364 independent scenes: only two scenes are held out. Labels remain weak future-motion proxies, BEV remains current-frame ground-truth actor boxes without map layers, and candidate-token scores are not inherently calibrated. See [`results/nuscenes_bev_pilot_full_mini/`](results/nuscenes_bev_pilot_full_mini/) for the separate score export, metrics, JSON and vector plots, and [the expanded protocol/results](docs/nuscenes_bev_pilot.md#expanded-full-mini-run-2026-12-02).
 
 The six-action test slice contains eight STOP, six MAINTAIN, one LEFT, and one ACCELERATE label; this imbalance and two-scene test make all figures descriptive. The calibration-split logistic error gate reached test Brier 0.204, ECE 0.249, and failure-detection AUROC 0.680. Across the 64 paired test rows (16 keyframes × 4 conditions), B0 camera-forced error was 78.1% at 100% coverage; B4 conditional verification had 73.4% coverage, 74.5% error among accepted actions, 26.6% BEV trigger rate, and 132 ms mean model-forward latency. That small risk change with reduced coverage is not a convincing improvement. Median camera/BEV forward times were 91/98 ms, and peak allocated GPU memory including the model was 7.39 GB on an RTX 4090.
 
