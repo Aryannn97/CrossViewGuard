@@ -148,6 +148,7 @@ CrossViewGuard/
 |   |-- LLM_CONTEXT.md
 |   |-- PRESENTATION_PREP_HANDOFF.md
 |   |-- nuscenes_bev_pilot.md
+|   |-- nuscenes_ablation.md
 |   `-- assets/
 |       |-- crossviewguard_architecture.png
 |       `-- crossviewguard_architecture.svg
@@ -164,6 +165,7 @@ CrossViewGuard/
 |   |-- run_drivelm_vlm_pilot.py
 |   |-- run_nuscenes_bev_pilot.py
 |   |-- summarize_nuscenes_bev_pilot.py
+|   |-- analyze_nuscenes_ablation.py
 |   |-- run_synthetic_demo.py
 |   `-- run_synthetic_stress_test.py
 |-- results/
@@ -226,6 +228,7 @@ Dataset starting points are the [DriveBench QA annotations](https://huggingface.
 - [x] Exploratory camera-only baseline and controlled corruption measurements
 - [x] Conditional accept/verify/abstain policy primitive implemented and tested
 - [x] Exploratory calibration-split logistic error gate and actor-box BEV score integration; calibration quality is poor
+- [x] Reproducible post-hoc feature, condition, matched-coverage, verifier and trigger-rate ablations
 - [ ] Temperature-scaled action probabilities, mapped semantic BEV, and robust conditional verification
 - [ ] Full ablations and final report completed
 - [x] Exploratory real VLM inference, real-data pilot metrics, and RTX 4090 profiling
@@ -289,6 +292,14 @@ A separate run covered 364 keyframes from the same ten scenes (218/73/73 calibra
 
 The 364 keyframes do not create 364 independent scenes: only two scenes are held out. Labels remain weak future-motion proxies, BEV remains current-frame ground-truth actor boxes without map layers, and candidate-token scores are not inherently calibrated. See [`results/nuscenes_bev_pilot_full_mini/`](results/nuscenes_bev_pilot_full_mini/) for the separate score export, metrics, JSON and vector plots, and [the expanded protocol/results](docs/nuscenes_bev_pilot.md#expanded-full-mini-run-2026-12-02).
 
+The reproducible post-hoc analysis shows that the top-two action margin carries most of the gate's failure-ranking signal: confidence plus margin reaches 0.718 test AUROC versus 0.722 for the full pilot gate. B4 triggers 64 test rows but approves none; camera and BEV agree on 45 triggered rows and 41 of those agreements are wrong. At matched 78.1% coverage, camera confidence alone has 73.2% accepted-action error versus 71.5% for the pilot gate. These are descriptive results from two test scenes, not evidence of generalizable improvement. Reproduce the analysis with:
+
+```bash
+python scripts/analyze_nuscenes_ablation.py
+```
+
+See [the ablation protocol and interpretation](docs/nuscenes_ablation.md) and the committed `ablation.json`, CSV and SVG outputs in the expanded results directory.
+
 The six-action test slice contains eight STOP, six MAINTAIN, one LEFT, and one ACCELERATE label; this imbalance and two-scene test make all figures descriptive. The calibration-split logistic error gate reached test Brier 0.204, ECE 0.249, and failure-detection AUROC 0.680. Across the 64 paired test rows (16 keyframes × 4 conditions), B0 camera-forced error was 78.1% at 100% coverage; B4 conditional verification had 73.4% coverage, 74.5% error among accepted actions, 26.6% BEV trigger rate, and 132 ms mean model-forward latency. That small risk change with reduced coverage is not a convincing improvement. Median camera/BEV forward times were 91/98 ms, and peak allocated GPU memory including the model was 7.39 GB on an RTX 4090.
 
 ![Expanded full-mini held-out test accuracy by input condition](results/nuscenes_bev_pilot_full_mini/test_accuracy_by_condition.svg)
@@ -339,6 +350,7 @@ The required columns, optional gate features, split rules, and interpretation li
 - [Real score export schema](docs/score_export_schema.md)
 - [DriveBench paper memo](docs/paper_memo_drivebench.md)
 - [Dataset feasibility review](docs/dataset_feasibility.md)
+- [Expanded nuScenes-mini ablation analysis](docs/nuscenes_ablation.md)
 - [Proposal source](proposal/Project_Proposal.md)
 
 ## Safety limitation

@@ -1,0 +1,26 @@
+The verifier produces the project's central negative result. At the chosen
+risk threshold, 64 test rows trigger BEV. None is approved because triggered
+test BEV confidence peaks at 0.309, below the fixed 0.6 threshold. Camera and
+BEV nevertheless predict the same action on 45 triggered rows, and 41 of
+those agreements are wrong against the proxy label. Lowering the confidence
+threshold would therefore admit many shared errors rather than rescue camera
+failures.
+
+Prediction distributions expose a collapse toward ACCELERATE: Gaussian-blur
+camera input and actor-box BEV each predict ACCELERATE on 72 of 73 test
+keyframes. This behavior makes agreement a poor reliability signal. The BEV
+representation has privileged object boxes but omits the context needed to
+infer driving behavior, including lane topology, signals, ego route, actor
+velocity, and temporal history.
+
+The experiment also has severe external-validity limits. Only two scenes form
+the held-out test split, and four corruption rows repeat each source frame.
+Proxy labels describe observed ego motion rather than the correct or safe
+action. Synthetic corruptions do not cover physical sensor failure, and the
+annotation-derived BEV bypasses perception errors. The measured differences
+therefore support method diagnosis, not deployment, collision avoidance, or
+a general safety claim.
+
+% ARYAN: Add an independently written interpretation of why this negative
+% result matters, connect it to prior work, and state the most defensible next
+% experiments. Preserve all limitations above.

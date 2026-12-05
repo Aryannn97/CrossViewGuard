@@ -1,0 +1,208 @@
+{
+  "evidence_type": "post-hoc analysis of committed frozen-VLM scores; no new inference",
+  "source_csv": "results/nuscenes_bev_pilot_full_mini/nuscenes_bev_pilot_scores.csv",
+  "calibration_rows": 872,
+  "validation_rows": 292,
+  "test_rows": 292,
+  "test_keyframes": 73,
+  "test_scenes": 2,
+  "validation_risk_threshold": 0.6604721300744837,
+  "feature_ablation": [
+    {
+      "name": "confidence_only",
+      "features": [
+        "camera_confidence"
+      ],
+      "test_failure_auroc": 0.5631763307687496
+    },
+    {
+      "name": "condition_flags_only",
+      "features": [
+        "quality_score",
+        "missing_view_fraction"
+      ],
+      "test_failure_auroc": 0.6027397260273972
+    },
+    {
+      "name": "confidence_plus_flags",
+      "features": [
+        "camera_confidence",
+        "quality_score",
+        "missing_view_fraction"
+      ],
+      "test_failure_auroc": 0.6193469694126478
+    },
+    {
+      "name": "confidence_plus_margin",
+      "features": [
+        "camera_confidence",
+        "camera_margin"
+      ],
+      "test_failure_auroc": 0.7179896165634578
+    },
+    {
+      "name": "all_four_pilot_gate",
+      "features": [
+        "camera_confidence",
+        "camera_margin",
+        "quality_score",
+        "missing_view_fraction"
+      ],
+      "test_failure_auroc": 0.7216175642709701
+    }
+  ],
+  "condition_ablation": [
+    {
+      "condition": "clean",
+      "n": 73,
+      "b0_coverage": 1.0,
+      "b0_error": 0.6164383561643836,
+      "b4_coverage": 1.0,
+      "b4_error": 0.6164383561643836,
+      "b4_trigger_rate": 0.0
+    },
+    {
+      "condition": "gaussian_blur",
+      "n": 73,
+      "b0_coverage": 1.0,
+      "b0_error": 0.9178082191780822,
+      "b4_coverage": 0.410958904109589,
+      "b4_error": 0.9333333333333333,
+      "b4_trigger_rate": 0.589041095890411
+    },
+    {
+      "condition": "low_light",
+      "n": 73,
+      "b0_coverage": 1.0,
+      "b0_error": 0.6986301369863014,
+      "b4_coverage": 0.8082191780821918,
+      "b4_error": 0.6440677966101694,
+      "b4_trigger_rate": 0.1917808219178082
+    },
+    {
+      "condition": "front_camera_loss",
+      "n": 73,
+      "b0_coverage": 1.0,
+      "b0_error": 0.7671232876712328,
+      "b4_coverage": 0.9041095890410958,
+      "b4_error": 0.7878787878787878,
+      "b4_trigger_rate": 0.0958904109589041
+    }
+  ],
+  "verifier_diagnostics": {
+    "triggered_test_rows": 64,
+    "camera_bev_agreements_on_triggered_rows": 45,
+    "wrong_agreements_on_triggered_rows": 41,
+    "approved_triggered_rows": 0,
+    "max_bev_confidence_triggered_test": 0.3085887134075165,
+    "max_bev_confidence_all_test": 0.32611531019210815,
+    "max_bev_confidence_validation": 0.48548299074172974,
+    "max_bev_confidence_all_splits": 0.48548299074172974,
+    "bev_acceptance_threshold": 0.6
+  },
+  "matched_coverage": {
+    "accepted_rows": 228,
+    "coverage": 0.7808219178082192,
+    "random_abstention_expected_error": 0.75,
+    "confidence_only_error": 0.7324561403508771,
+    "pilot_gate_error": 0.7149122807017544,
+    "note": "Random abstention has the same expected error as the forced-camera population; no random test draw was optimized or selected."
+  },
+  "trigger_sweep": [
+    {
+      "validation_target_trigger_rate": 0.0,
+      "risk_threshold": null,
+      "test_trigger_rate": 0.0,
+      "test_coverage": 1.0,
+      "test_accepted_error": 0.75,
+      "mean_forward_latency_ms": 107.1901130099296
+    },
+    {
+      "validation_target_trigger_rate": 0.1,
+      "risk_threshold": 0.7058228933530378,
+      "test_trigger_rate": 0.07876712328767123,
+      "test_coverage": 0.9212328767123288,
+      "test_accepted_error": 0.7397769516728625,
+      "mean_forward_latency_ms": 116.21298419219148
+    },
+    {
+      "validation_target_trigger_rate": 0.2,
+      "risk_threshold": 0.6816065681543169,
+      "test_trigger_rate": 0.1541095890410959,
+      "test_coverage": 0.8458904109589042,
+      "test_accepted_error": 0.7246963562753036,
+      "mean_forward_latency_ms": 124.5092166418669
+    },
+    {
+      "validation_target_trigger_rate": 0.3,
+      "risk_threshold": 0.6604721300744837,
+      "test_trigger_rate": 0.2191780821917808,
+      "test_coverage": 0.7808219178082192,
+      "test_accepted_error": 0.7149122807017544,
+      "mean_forward_latency_ms": 131.50644048008658
+    },
+    {
+      "validation_target_trigger_rate": 0.4,
+      "risk_threshold": 0.6460038142909791,
+      "test_trigger_rate": 0.2602739726027397,
+      "test_coverage": 0.7397260273972602,
+      "test_accepted_error": 0.6990740740740741,
+      "mean_forward_latency_ms": 135.574999654487
+    },
+    {
+      "validation_target_trigger_rate": 0.5,
+      "risk_threshold": 0.6094114555164801,
+      "test_trigger_rate": 0.3561643835616438,
+      "test_coverage": 0.6438356164383562,
+      "test_accepted_error": 0.6808510638297872,
+      "mean_forward_latency_ms": 146.7897158047529
+    },
+    {
+      "validation_target_trigger_rate": 0.6,
+      "risk_threshold": 0.5860328951197986,
+      "test_trigger_rate": 0.4383561643835616,
+      "test_coverage": 0.5616438356164384,
+      "test_accepted_error": 0.6524390243902439,
+      "mean_forward_latency_ms": 155.58238115164846
+    },
+    {
+      "validation_target_trigger_rate": 0.7,
+      "risk_threshold": 0.54675153570051,
+      "test_trigger_rate": 0.565068493150685,
+      "test_coverage": 0.4349315068493151,
+      "test_accepted_error": 0.6141732283464567,
+      "mean_forward_latency_ms": 169.84844178101685
+    },
+    {
+      "validation_target_trigger_rate": 0.8,
+      "risk_threshold": 0.5023297644600624,
+      "test_trigger_rate": 0.6917808219178082,
+      "test_coverage": 0.3082191780821918,
+      "test_accepted_error": 0.5222222222222223,
+      "mean_forward_latency_ms": 183.34283357269246
+    },
+    {
+      "validation_target_trigger_rate": 0.9,
+      "risk_threshold": 0.4425779982598983,
+      "test_trigger_rate": 0.773972602739726,
+      "test_coverage": 0.22602739726027396,
+      "test_accepted_error": 0.45454545454545453,
+      "mean_forward_latency_ms": 192.82030304798167
+    },
+    {
+      "validation_target_trigger_rate": 1.0,
+      "risk_threshold": null,
+      "test_trigger_rate": 1.0,
+      "test_coverage": 0.0,
+      "test_accepted_error": null,
+      "mean_forward_latency_ms": 217.4266524994044
+    }
+  ],
+  "caveats": [
+    "Only two scenes contribute held-out test rows, so these descriptive ablations do not establish generalization.",
+    "Four camera conditions repeat each source keyframe; 292 test rows are not 292 independent scenes or frames.",
+    "The action labels are weak future-motion proxies and the BEV uses privileged annotation-derived actor boxes.",
+    "The feature study re-fits gates on calibration labels and evaluates test ranking; it does not tune on test labels.",
+    "No temperature scaling, map-aware BEV, route context, or independent BEV perception model is included."
+  ]
+}

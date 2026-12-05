@@ -1,0 +1,20 @@
+Driving vision-language models (VLMs) can produce plausible actions even when
+camera evidence is degraded. We study whether a bird's-eye-view (BEV)
+representation can act as an on-demand second opinion, with abstention when
+the camera branch appears unreliable. CrossViewGuard combines a frozen
+Qwen2.5-VL-3B action scorer, a calibration-split logistic error-risk gate, and
+an independently scored actor-box BEV. We evaluate five routing policies on
+364 nuScenes-mini keyframes partitioned by scene into calibration, validation,
+and test subsets. On 73 held-out keyframes, clean camera accuracy is 38.4\%,
+falling to 8.2\% under Gaussian blur; the actor-box BEV reaches 9.6\% against
+weak future-motion proxy labels. Conditional routing invokes BEV on 21.9\% of
+paired test conditions and produces 71.5\% accepted-action error at 78.1\%
+coverage, compared with 75.0\% error for forced camera prediction at full
+coverage. Ablations show that the top-two action margin supplies most of the
+gate's ranking signal. The BEV verifier approves none of 64 triggered cases,
+so the apparent error difference comes from gate-based abstention rather than
+successful cross-view correction. These exploratory results do not establish
+safety or generalization: the test contains two scenes, labels are weak motion
+proxies, and the BEV omits map, signal, route, and temporal context. The study
+provides a reproducible evaluation harness and a concrete diagnosis of why an
+actor-only BEV is insufficient as a driving-VLM verifier.

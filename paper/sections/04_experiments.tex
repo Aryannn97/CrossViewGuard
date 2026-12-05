@@ -1,0 +1,42 @@
+\subsection{Data and split protocol}
+
+We use all 364 eligible keyframes from the ten-scene nuScenes mini split.
+Scenes are shuffled with seed 17 and partitioned without leakage into six
+calibration scenes, two validation scenes, and two test scenes. These contain
+218, 73, and 73 keyframes, respectively. Each keyframe produces four paired
+camera inputs: clean, Gaussian blur with radius 3.5, brightness scaled to
+0.35, and a blacked-out front camera. One actor-box BEV is scored per
+keyframe. The run therefore makes 1,820 VLM forward calls. The score export
+contains 1,456 camera-condition rows, with the corresponding BEV score
+repeated across the four conditions for policy evaluation.
+
+\subsection{Model and hardware}
+
+Qwen2.5-VL-3B-Instruct remains frozen and runs in bfloat16 on a cloud NVIDIA
+GeForce RTX 4090. We use the model's SDPA attention implementation and one
+image forward pass per mosaic or BEV. Reported latency measures the model
+forward pass after preprocessing and model initialization; it excludes data
+download, image decoding, and startup. Peak allocated GPU memory includes the
+loaded model.
+
+\subsection{Metrics}
+
+For predictions $\hat{y}_i\in\mathcal{A}\cup\{\textsc{Abstain}\}$, coverage is
+the fraction that do not abstain. Accepted-action error, or selective risk, is
+\begin{equation}
+R=\frac{\sum_i \mathbb{1}[\hat{y}_i\ne y_i]\mathbb{1}[\hat{y}_i\ne\textsc{Abstain}]}
+{\sum_i\mathbb{1}[\hat{y}_i\ne\textsc{Abstain}]}.
+\end{equation}
+We also report macro-F1 on accepted cases, failure-detection AUROC, Brier
+score, expected calibration error (ECE), BEV trigger rate, mean and 95th
+percentile forward latency, and peak GPU memory. Four corruptions of the same
+keyframe are paired observations rather than independent examples.
+
+\subsection{Ablation protocol}
+
+Post-hoc ablations refit logistic gates on calibration rows for five feature
+sets: confidence; known condition features; confidence plus condition
+features; confidence plus margin; and all four pilot features. AUROC is
+measured once on held-out test rows. We also compare condition-specific B0 and
+B4 behavior, match confidence-only selection to B4's accepted-row count, and
+sweep thresholds selected from validation risk. No new VLM inference is used.

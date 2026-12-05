@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:26px;font-weight:700}.sub{font-size:15px;fill:#536174}.label{font-size:17px}.value{font-size:17px;font-weight:700}</style>
+<text x="45" y="42" class="title">Risk-gate feature ablation</text>
+<text x="45" y="70" class="sub">Test failure-detection AUROC; every gate fitted on calibration rows only</text>
+<line x1="560.0" y1="88" x2="560.0" y2="470" stroke="#334155" stroke-dasharray="6 5"/>
+<text x="560.0" y="492" class="sub" text-anchor="middle">0.5 chance</text>
+<text x="292" y="129" class="label" text-anchor="end">Confidence only</text>
+<rect x="310" y="105" width="281.6" height="34" rx="4" fill="#2563a6"/>
+<text x="601.6" y="129" class="value">0.563</text>
+<text x="292" y="201" class="label" text-anchor="end">Condition flags only</text>
+<rect x="310" y="177" width="301.4" height="34" rx="4" fill="#2563a6"/>
+<text x="621.4" y="201" class="value">0.603</text>
+<text x="292" y="273" class="label" text-anchor="end">Confidence + flags</text>
+<rect x="310" y="249" width="309.7" height="34" rx="4" fill="#2563a6"/>
+<text x="629.7" y="273" class="value">0.619</text>
+<text x="292" y="345" class="label" text-anchor="end">Confidence + margin</text>
+<rect x="310" y="321" width="359.0" height="34" rx="4" fill="#2563a6"/>
+<text x="679.0" y="345" class="value">0.718</text>
+<text x="292" y="417" class="label" text-anchor="end">All four (pilot gate)</text>
+<rect x="310" y="393" width="360.8" height="34" rx="4" fill="#d97706"/>
+<text x="680.8" y="417" class="value">0.722</text>
+</svg>
