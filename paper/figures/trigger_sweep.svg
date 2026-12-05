@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252pt" height="184pt" viewBox="0 0 252 184">
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="12" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="start">Validation-selected routing sweep</text>
+<line x1="30" y1="137" x2="240" y2="137" stroke="#e2e8f0" stroke-width="0.5"/>
+<text x="24" y="140" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">0%</text>
+<line x1="30" y1="114.60000000000001" x2="240" y2="114.60000000000001" stroke="#e2e8f0" stroke-width="0.5"/>
+<text x="24" y="117.60000000000001" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">20%</text>
+<line x1="30" y1="92.2" x2="240" y2="92.2" stroke="#e2e8f0" stroke-width="0.5"/>
+<text x="24" y="95.2" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">40%</text>
+<line x1="30" y1="69.80000000000001" x2="240" y2="69.80000000000001" stroke="#e2e8f0" stroke-width="0.5"/>
+<text x="24" y="72.80000000000001" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">60%</text>
+<line x1="30" y1="47.39999999999999" x2="240" y2="47.39999999999999" stroke="#e2e8f0" stroke-width="0.5"/>
+<text x="24" y="50.39999999999999" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">80%</text>
+<line x1="30" y1="25" x2="240" y2="25" stroke="#e2e8f0" stroke-width="0.5"/>
+<text x="24" y="28" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">100%</text>
+<line x1="30.0" y1="25.0" x2="46.54109589041096" y2="33.821917808219176" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="46.54109589041096" y1="33.821917808219176" x2="62.36301369863014" y2="42.26027397260273" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="62.36301369863014" y1="42.26027397260273" x2="76.02739726027397" y2="49.54794520547945" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="76.02739726027397" y1="49.54794520547945" x2="84.65753424657534" y2="54.15068493150685" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="84.65753424657534" y1="54.15068493150685" x2="104.7945205479452" y2="64.89041095890411" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="104.7945205479452" y1="64.89041095890411" x2="122.05479452054794" y2="74.0958904109589" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="122.05479452054794" y1="74.0958904109589" x2="148.66438356164383" y2="88.2876712328767" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="148.66438356164383" y1="88.2876712328767" x2="175.27397260273972" y2="102.47945205479452" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="175.27397260273972" y1="102.47945205479452" x2="192.53424657534245" y2="111.68493150684931" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="192.53424657534245" y1="111.68493150684931" x2="240.0" y2="137.0" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="30.0" y1="53.0" x2="46.54109589041096" y2="54.144981412639396" stroke="#b45309" stroke-width="1.8"/>
+<line x1="46.54109589041096" y1="54.144981412639396" x2="62.36301369863014" y2="55.834008097166" stroke="#b45309" stroke-width="1.8"/>
+<line x1="62.36301369863014" y1="55.834008097166" x2="76.02739726027397" y2="56.92982456140351" stroke="#b45309" stroke-width="1.8"/>
+<line x1="76.02739726027397" y1="56.92982456140351" x2="84.65753424657534" y2="58.7037037037037" stroke="#b45309" stroke-width="1.8"/>
+<line x1="84.65753424657534" y1="58.7037037037037" x2="104.7945205479452" y2="60.74468085106383" stroke="#b45309" stroke-width="1.8"/>
+<line x1="104.7945205479452" y1="60.74468085106383" x2="122.05479452054794" y2="63.92682926829268" stroke="#b45309" stroke-width="1.8"/>
+<line x1="122.05479452054794" y1="63.92682926829268" x2="148.66438356164383" y2="68.21259842519684" stroke="#b45309" stroke-width="1.8"/>
+<line x1="148.66438356164383" y1="68.21259842519684" x2="175.27397260273972" y2="78.5111111111111" stroke="#b45309" stroke-width="1.8"/>
+<line x1="175.27397260273972" y1="78.5111111111111" x2="192.53424657534245" y2="86.0909090909091" stroke="#b45309" stroke-width="1.8"/>
+<text x="30" y="150" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">0%</text>
+<text x="82.5" y="150" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">25%</text>
+<text x="135.0" y="150" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">50%</text>
+<text x="187.5" y="150" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">75%</text>
+<text x="240" y="150" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">100%</text>
+<text x="135" y="164" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8.5" font-weight="normal" text-anchor="middle">Observed test BEV trigger rate</text>
+<line x1="32" y1="177" x2="47" y2="177" stroke="#2563eb" stroke-width="2"/>
+<text x="51" y="180" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="start">Coverage</text>
+<line x1="125" y1="177" x2="140" y2="177" stroke="#b45309" stroke-width="2"/>
+<text x="144" y="180" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="start">Accepted error</text>
+</svg>

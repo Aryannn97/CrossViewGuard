@@ -1,0 +1,95 @@
+# Final submission acceptance checklist
+
+Source: the final-project rubric supplied by Aryan in this chat on December 5,
+2026. Deliver exactly three submission items: compiled LaTeX report PDF (50
+points), GitHub repository link (30 points), and accessible video link, at most
+120 seconds (20 points). Put repository and video links at the top of the
+report and/or in the Canvas submission text. This is a readiness checklist,
+not a claim that incomplete items have been delivered.
+
+## Report PDF - 50 points
+
+- [x] Standard conference LaTeX source: IEEEtran and separate section files.
+- [x] Both authors and clickable GitHub link in the report header.
+- [ ] Final video link in the report header and submission text.
+- [x] Abstract draft within the 150-250-word requirement.
+- [x] Introduction: application context, problem, challenge, prior limitations
+  and an explicit bulleted list of contributions actually supported by the pilot.
+- [x] Related work: literature, SOTA/open-source comparisons and bounded novelty.
+- [x] Methodology draft, equations, data preparation and design choices.
+- [x] Correct the speed-change label description and align the architecture
+  illustration with the implemented actor-box pilot.
+- [x] Experimental setup, baseline, latency and memory results drafted.
+- [x] Reproducible feature/condition/coverage/verifier/trigger-rate ablations.
+- [x] Traceable score-level qualitative examples and independent interpretation;
+  raw images are unavailable, so visual scene descriptions are not invented.
+- [x] Quantitative plots and architecture figure available as vector PDFs.
+- [x] Refresh the architecture figure and check label readability at paper size.
+- [x] Complete conclusion, concrete future work and formatted references.
+- [x] Enable bibliography, resolve citations/cross-references, remove prose handoff
+  placeholders, and compile the complete six-page review draft. The real video
+  URL is still pending and is explicitly marked in the header.
+- [x] Inspect every review PDF page for clipping, missing glyphs and layout errors.
+- [x] Confirm source claims distinguish proposal, implementation, measurements
+  and future work. State two test scenes, weak labels, annotation-derived BEV,
+  uncalibrated candidate scores and zero verifier approvals.
+
+Aryan leads introduction, related work, references, failure interpretation and
+conclusion. Harshit leads methodology, experiment details and result correctness.
+Abstract, contributions, final figures and PDF review are joint work.
+
+## GitHub repository and contributions - 30 points
+
+- [x] Public access verified without authentication in the December 5 review.
+- [x] Downloaded and refreshed all three current remote branches.
+- [x] Working local branch based on `harshit/report-method-results`.
+- [x] CPU replay command documented: `python scripts/run_local_demo.py`.
+- [x] Original core tests pass in an isolated environment.
+- [x] Dataset/model links and separate fresh-inference instructions exist.
+- [x] CPU replay reproduces the expanded pilot and zero-acceptance error is
+  represented as undefined; evaluator regression check added.
+- [x] Record known GPU software values and explicitly mark missing original
+  driver/Python/model revision; label the proposal config as historical.
+- [x] Explain prompt/render, category, label-rule and timing inconsistencies;
+  retain the measured inference code/results as recorded.
+- [ ] Add final report and video links to README.
+- [ ] Both teammates review and make meaningful commits for work actually done.
+- [ ] Review staged changes and merge without erasing substantive authorship.
+- [ ] Verify the final default-branch README, artifact links and public access.
+
+The pilot keeps the VLM frozen, so there is no full-model training command or
+trained checkpoint to submit. The logistic gate is refitted by evaluation.
+Never describe recorded-score replay as fresh image inference.
+
+## Video - 20 points
+
+- [x] Choose narration/visual style and write a timed script/storyboard (1:55).
+- [x] Script opens with a clear visual hook and explains the reliability problem.
+- [x] Storyboard includes pipeline, working local replay and quantitative results.
+- [x] Script includes the negative result and main limitations.
+- [x] Title/end-card assets name the project, GitHub and both teammates.
+- [ ] Record/edit/export; measure duration and ensure it is at most 120 seconds.
+- [ ] Upload to YouTube Public/Unlisted or accessible Google Drive.
+- [ ] Check viewing permissions from a logged-out or permitted SJSU session.
+- [ ] Place the final accessible link in the report/README/submission text.
+
+Aryan leads script, storyboard, recording/editing and upload. Harshit reviews
+technical accuracy. No live cloud session is required for the demonstration.
+
+## Agreed constraints and remaining verification
+
+- Finish the existing negative-results pilot; no new VLM inference or semantic BEV.
+- Internal completion target December 14, 2026 Pacific Time, with December 15
+  as buffer. Exact official Canvas deadline/timezone and page limit need checking.
+- IEEE conference format, with no invented page cap.
+- Narrated screen recording, target <=115 seconds; both teammates if practical.
+  Final host: unlisted YouTube or accessible Google Drive; real URL pending.
+
+## Working order
+
+1. Run the local replay and freeze the evidence used by the paper.
+2. Complete Aryan's failure memo, introduction, related work and references;
+   resolve technical inconsistencies with Harshit.
+3. Finish conclusion, revise the vector diagram, compile and review all pages.
+4. Record the two-minute demo using the same frozen numbers and figures.
+5. Publish reviewed artifacts, verify access and submit all three items.

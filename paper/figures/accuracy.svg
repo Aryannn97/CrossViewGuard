@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252pt" height="183pt" viewBox="0 0 252 183">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="30" y1="140" x2="244" y2="140" stroke="#e2e8f0" stroke-width="0.5"/>
+<text x="24" y="143" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">0%</text>
+<line x1="30" y1="116.60000000000001" x2="244" y2="116.60000000000001" stroke="#e2e8f0" stroke-width="0.5"/>
+<text x="24" y="119.60000000000001" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">20%</text>
+<line x1="30" y1="93.2" x2="244" y2="93.2" stroke="#e2e8f0" stroke-width="0.5"/>
+<text x="24" y="96.2" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">40%</text>
+<line x1="30" y1="69.80000000000001" x2="244" y2="69.80000000000001" stroke="#e2e8f0" stroke-width="0.5"/>
+<text x="24" y="72.80000000000001" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">60%</text>
+<line x1="30" y1="46.39999999999999" x2="244" y2="46.39999999999999" stroke="#e2e8f0" stroke-width="0.5"/>
+<text x="24" y="49.39999999999999" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">80%</text>
+<line x1="30" y1="23" x2="244" y2="23" stroke="#e2e8f0" stroke-width="0.5"/>
+<text x="24" y="26" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">100%</text>
+<text x="30" y="12" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="start">73 test keyframes; two scenes</text>
+<line x1="30" y1="82.3013698630137" x2="244" y2="82.3013698630137" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="242" y="77.3013698630137" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="end">majority 49.3%</text>
+<rect x="38" y="95.12328767123287" width="25" height="44.87671232876713" fill="#2563eb" stroke="none"/>
+<text x="50.5" y="89.12328767123287" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="bold" text-anchor="middle">38.4%</text>
+<text x="50.5" y="153" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">Clean</text>
+<rect x="81" y="130.3835616438356" width="25" height="9.616438356164394" fill="#d97706" stroke="none"/>
+<text x="93.5" y="124.3835616438356" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="bold" text-anchor="middle">8.2%</text>
+<text x="93.5" y="153" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">Blur</text>
+<rect x="124" y="104.73972602739727" width="25" height="35.26027397260273" fill="#e11d48" stroke="none"/>
+<text x="136.5" y="98.73972602739727" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="bold" text-anchor="middle">30.1%</text>
+<text x="136.5" y="153" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">Low</text>
+<text x="136.5" y="163" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">light</text>
+<rect x="167" y="112.75342465753424" width="25" height="27.24657534246576" fill="#7c3aed" stroke="none"/>
+<text x="179.5" y="106.75342465753424" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="bold" text-anchor="middle">23.3%</text>
+<text x="179.5" y="153" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">Front</text>
+<text x="179.5" y="163" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">lost</text>
+<rect x="210" y="128.78082191780823" width="25" height="11.219178082191775" fill="#0f766e" stroke="none"/>
+<text x="222.5" y="122.78082191780823" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="bold" text-anchor="middle">9.6%</text>
+<text x="222.5" y="153" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">Actor</text>
+<text x="222.5" y="163" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">BEV</text>
+<text x="30" y="178" fill="#64748b" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="start">Accuracy against weak motion-proxy labels</text>
+</svg>

@@ -19,9 +19,9 @@ Actor-box BEV & 7/73 & 9.6\% \\
 \end{table}
 
 The test majority-class baseline is 49.3\%, exceeding every input condition.
-Blur causes the largest camera degradation. The actor-box BEV is also weak,
-indicating that actors without road geometry, signals, route, or temporal
-context do not support this six-way behavior proxy.
+Blur causes the largest camera degradation. The actor-box BEV is also weak
+under this prompt/rendering configuration. Missing road geometry, signals,
+route, or temporal context may contribute, but their effects were not isolated.
 
 \begin{figure}[t]
   \centering
@@ -38,15 +38,15 @@ context do not support this six-way behavior proxy.
 \caption{Held-out routing results over 292 paired rows. Error is computed only
 over accepted predictions.}
 \label{tab:policies}
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrrrr}
 \toprule
-Policy & Coverage & Accepted error & BEV calls & Mean latency & P95 latency \\
+Policy & Coverage & Accepted error & Macro-F1 & BEV calls & Mean latency & P95 latency \\
 \midrule
-B0 forced camera & 100.0\% & 75.0\% & 0.0\% & 107.2 ms & 161.5 ms \\
-B1 confidence only & 88.0\% & 75.5\% & 0.0\% & 107.2 ms & 161.5 ms \\
-B2 BEV only & 100.0\% & 90.4\% & 100.0\% & 110.2 ms & 169.9 ms \\
-B3 always-on agreement & 0.0\% & --- & 100.0\% & 217.4 ms & 312.7 ms \\
-B4 conditional verification & 78.1\% & 71.5\% & 21.9\% & 131.5 ms & 255.6 ms \\
+B0 forced camera & 100.0\% & 75.0\% & .155 & 0.0\% & 107.2 ms & 161.5 ms \\
+B1 confidence only & 88.0\% & 75.5\% & .140 & 0.0\% & 107.2 ms & 161.5 ms \\
+B2 BEV only & 100.0\% & 90.4\% & .035 & 100.0\% & 110.2 ms & 169.9 ms \\
+B3 always-on agreement & 0.0\% & --- & --- & 100.0\% & 217.4 ms & 312.7 ms \\
+B4 conditional verification & 78.1\% & 71.5\% & .173 & 21.9\% & 131.5 ms & 255.6 ms \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -55,8 +55,32 @@ B4 shows 3.5 percentage points lower accepted-action error than B0 while
 answering fewer cases. This is not a controlled claim of improvement because
 the policies operate at different coverage. At B4's 78.1\% coverage,
 confidence-only ranking gives 73.2\% error versus 71.5\% for the pilot gate.
-The difference is small and comes from only two test scenes. Peak allocated
-GPU memory is 7.39 GB for all policies because the model remains loaded.
+This corresponds to 167 versus 163 errors among 228 accepted rows: four fewer
+errors. The difference is small and comes from only two test scenes. Peak
+allocated GPU memory is 7,392 MiB (7.22 GiB) for all policies because the model
+remains loaded. These resource values do not measure full application latency.
+
+\subsection{Condition-wise selection effects}
+\begin{table}[t]
+\centering
+\caption{Condition-wise selection on 73 rows per condition. B0 has full
+coverage; B4 error is conditional on its accepted subset.}
+\label{tab:conditions}
+\begin{tabular}{lrrr}
+\toprule
+Condition & B0 error & B4 coverage & B4 error\\
+\midrule
+Clean & 61.6\% & 100.0\% & 61.6\%\\
+Blur & 91.8\% & 41.1\% & 93.3\%\\
+Low light & 69.9\% & 80.8\% & 64.4\%\\
+Front lost & 76.7\% & 90.4\% & 78.8\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+The gate triggers no clean rows and removes 58.9\% of blur rows. Its aggregate
+error decrease is therefore partly a change in condition mix; accepted error
+actually increases within blur and front loss. Table~\ref{tab:conditions}
+prevents interpreting an aggregate selection effect as uniform robustness.
 
 \subsection{Risk-gate ablation}
 

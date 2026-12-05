@@ -1,0 +1,49 @@
+{
+  "evidence_type": "recorded test-score examples; raw images not inspected",
+  "selection_rule": "First sample_id in lexical order matching each declared predicate.",
+  "risk_threshold": 0.6604721300744837,
+  "cases": [
+    {
+      "case": "triggered_wrong_agreement",
+      "sample_id": "050b2d9c4bb647b7ab4ee94bdb538e1d:gaussian_blur",
+      "scene_id": "e233467e827140efa4b42d2b4c435855",
+      "corruption": "gaussian_blur",
+      "label": "STOP",
+      "camera_action": "ACCELERATE",
+      "camera_confidence": 0.21447035670280457,
+      "bev_action": "ACCELERATE",
+      "bev_confidence": 0.2359706312417984,
+      "fitted_risk": 0.6629786032029054,
+      "trigger": true,
+      "b4_outcome": "ABSTAIN"
+    },
+    {
+      "case": "untriggered_wrong_camera",
+      "sample_id": "050b2d9c4bb647b7ab4ee94bdb538e1d:clean",
+      "scene_id": "e233467e827140efa4b42d2b4c435855",
+      "corruption": "clean",
+      "label": "STOP",
+      "camera_action": "MAINTAIN",
+      "camera_confidence": 0.20855222642421722,
+      "bev_action": "ACCELERATE",
+      "bev_confidence": 0.2359706312417984,
+      "fitted_risk": 0.6109887435279451,
+      "trigger": false,
+      "b4_outcome": "ACCEPT"
+    },
+    {
+      "case": "triggered_correct_camera",
+      "sample_id": "1ddf7a48af3d43be8763f154974f09ce:gaussian_blur",
+      "scene_id": "d25718445d89453381c659b9c8734939",
+      "corruption": "gaussian_blur",
+      "label": "ACCELERATE",
+      "camera_action": "ACCELERATE",
+      "camera_confidence": 0.26780396699905396,
+      "bev_action": "ACCELERATE",
+      "bev_confidence": 0.3085887134075165,
+      "fitted_risk": 0.6813674629433442,
+      "trigger": true,
+      "b4_outcome": "ABSTAIN"
+    }
+  ]
+}

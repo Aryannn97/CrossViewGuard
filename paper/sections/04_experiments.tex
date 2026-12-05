@@ -1,6 +1,7 @@
 \subsection{Data and split protocol}
 
-We use all 364 eligible keyframes from the ten-scene nuScenes mini split.
+We use all 364 eligible keyframes from the ten-scene nuScenes mini split
+\cite{caesar2020nuscenes}.
 Scenes are shuffled with seed 17 and partitioned without leakage into six
 calibration scenes, two validation scenes, and two test scenes. These contain
 218, 73, and 73 keyframes, respectively. Each keyframe produces four paired
@@ -19,18 +20,35 @@ forward pass after preprocessing and model initialization; it excludes data
 download, image decoding, and startup. Peak allocated GPU memory includes the
 loaded model.
 
+The recorded environment notes specify PyTorch 2.8.0+cu128, Transformers
+4.57.6, Accelerate 1.16.0, and qwen-vl-utils 0.0.14. The exact original Python,
+driver, and model-revision identifiers were not retained. Those omissions limit
+bitwise inference reproduction. The later CPU replay uses Python 3.12.16 and
+the standard library. All VLM scores are precomputed: policy mean/p95 times
+sum the corresponding stored forward times under sequential routing. They
+exclude gating, preprocessing, rendering, I/O and application overhead.
+
 \subsection{Metrics}
 
 For predictions $\hat{y}_i\in\mathcal{A}\cup\{\textsc{Abstain}\}$, coverage is
 the fraction that do not abstain. Accepted-action error, or selective risk, is
 \begin{equation}
-R=\frac{\sum_i \mathbb{1}[\hat{y}_i\ne y_i]\mathbb{1}[\hat{y}_i\ne\textsc{Abstain}]}
-{\sum_i\mathbb{1}[\hat{y}_i\ne\textsc{Abstain}]}.
+R=\frac{\sum_i \mathbf{1}[\hat{y}_i\ne y_i]\mathbf{1}[\hat{y}_i\ne\textsc{Abstain}]}
+{\sum_i\mathbf{1}[\hat{y}_i\ne\textsc{Abstain}]}.
 \end{equation}
 We also report macro-F1 on accepted cases, failure-detection AUROC, Brier
 score, expected calibration error (ECE), BEV trigger rate, mean and 95th
 percentile forward latency, and peak GPU memory. Four corruptions of the same
 keyframe are paired observations rather than independent examples.
+Macro-F1 averages over classes appearing in accepted targets or predictions;
+absent classes are not included, and an empty accepted subset is shown as a dash.
+
+When no predictions are accepted, selective risk is undefined. The paper
+reports a dash and the current evaluator emits JSON null; historical pilot
+JSON encoded this case as zero and must be interpreted with its acceptance
+count. We report descriptive estimates without confidence intervals: two test
+scenes are insufficient for stable scene-level uncertainty estimates. No
+synthetic bootstrap interval is transferred to the real-data study.
 
 \subsection{Ablation protocol}
 
@@ -40,3 +58,16 @@ features; confidence plus margin; and all four pilot features. AUROC is
 measured once on held-out test rows. We also compare condition-specific B0 and
 B4 behavior, match confidence-only selection to B4's accepted-row count, and
 sweep thresholds selected from validation risk. No new VLM inference is used.
+
+\subsection{Reproducible local demonstration}
+The CPU entrypoint from the repository root is
+\begin{quote}\small\ttfamily
+python scripts/run\_local\_demo.py
+\end{quote}
+It refits the gate, evaluates B0--B4, and regenerates ablations and vector plots from the
+committed expanded CSV. It needs neither model weights nor a GPU. Its separate
+output directory includes source-score hashes, logs, and a summary. Synthetic
+policy demonstrations remain separately labeled examples of assumed behavior;
+their numbers are not evidence for the results below. Future raw-image reruns
+would require obtaining nuScenes under its terms and restoring a suitable
+CUDA/model environment.

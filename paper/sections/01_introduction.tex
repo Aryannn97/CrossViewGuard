@@ -1,4 +1,41 @@
-% ARYAN: Draft the motivation, research question, limitations of forced
-% answers, and a concise contribution list. Keep the claims consistent with
-% the negative pilot result and distinguish the proposed system from the
-% implemented actor-box pilot.
+Driving vision-language models (VLMs) can describe a traffic scene and suggest
+an action, but an answer can remain plausible when the visual evidence is
+inadequate. DriveBench identifies reliance on language priors, corruption
+sensitivity, and evaluation imbalances as reliability concerns
+\cite{xie2025drivebench}. A driving reasoning interface should therefore expose
+when it cannot support a decision. An offline action label is still only a
+proxy: reducing classification error does not establish collision avoidance.
+
+An additional view may help assess a camera decision, but only if it supplies
+useful evidence. A bird's-eye view (BEV) can represent spatial relationships
+without the perspective layout of a camera mosaic. Prior work injects BEV
+features into multimodal models or uses a map-aligned BEV for trajectory
+planning \cite{ding2024bevinmllm,chen2026bevvlm}. CrossViewGuard asks a narrower
+question: \emph{can a separately scored BEV support conditional acceptance or
+abstention on camera cases ranked as high risk, while avoiding always-on dual
+inference?} Agreement between two outputs is a hypothesis to test, rather
+than evidence of correctness by itself.
+
+Our original design called for semantic/map-aware BEV, calibrated action
+probabilities, and a richer failure detector. The implementation evaluated
+here is deliberately narrower: a frozen Qwen2.5-VL-3B model, annotation-derived
+actor boxes, a logistic camera-error gate, and weak future-motion labels from
+nuScenes-mini. We report that pilot as a negative-results study. It does not
+evaluate the complete proposed semantic-BEV system, and no new model inference
+was performed for the post-hoc analyses in this report.
+
+The contributions are:
+\begin{itemize}
+  \item A reproducible, scene-disjoint evaluation connecting four camera
+  conditions, independently scored actor-box BEV, five routing baselines, and
+  forward-time cost accounting on 364 keyframes.
+  \item A calibration-fit feature analysis showing that confidence plus the
+  top-two margin reaches 0.718 test failure AUROC, close to 0.722 for all four
+  gate features; reliable probability calibration is not achieved.
+  \item A concrete verifier diagnosis: zero approvals among 64 triggered test
+  rows, with 41 wrong predictions among 45 camera--BEV agreements. The observed
+  B4 selection benefit is attributable to abstention, not BEV correction.
+  \item A CPU-only replay and traceable failure records that separate measured
+  VLM scores from synthetic demonstrations, and distinguish observed mechanisms
+  from explanations requiring further experiments.
+\end{itemize}
