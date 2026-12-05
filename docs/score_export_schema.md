@@ -46,4 +46,10 @@ provided predictions and labels; the evaluator does not itself run a VLM.
 
 Thresholds are chosen from validation records only. The evaluator rejects duplicate samples, unknown action labels, malformed scores, and scene leakage. The calibration partition fits the gate only when `--risk-source fit` is selected. The output compares B0–B4 and includes accepted coverage/risk, verifier trigger rate, test calibration/failure-detection metrics, and latency/memory fields.
 
+When a policy accepts zero rows, `selective_risk` and `accepted_accuracy` are
+undefined and newly generated JSON encodes them as `null`. Display them as a
+dash or `undefined`, alongside zero coverage. The historical committed pilot
+JSON used `0.0` for these fields; check `accepted` before interpreting that
+archive. The local replay writes corrected outputs separately.
+
 Before treating the output as evidence, document how labels were derived, how risk scores were fit, exact model/quantization versions, dataset release and terms, scene split, hardware, batch size, and whether latencies include preprocessing and BEV rendering.

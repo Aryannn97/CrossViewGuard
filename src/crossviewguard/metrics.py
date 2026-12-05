@@ -27,8 +27,8 @@ def macro_f1(labels: Sequence[str], predictions: Sequence[str]) -> float:
 
 def selective_metrics(
     labels: Sequence[str], predictions: Sequence[str | None]
-) -> dict[str, float | int]:
-    """Summarize accepted predictions; ``None`` denotes abstention."""
+) -> dict[str, float | int | None]:
+    """Summarize acceptance; conditional error/accuracy are undefined if none pass."""
     _check_lengths(labels, predictions)
     accepted = [(y, p) for y, p in zip(labels, predictions) if p is not None]
     n = len(labels)
@@ -37,8 +37,8 @@ def selective_metrics(
         "n": n,
         "accepted": len(accepted),
         "coverage": len(accepted) / n if n else 0.0,
-        "selective_risk": 1.0 - correct / len(accepted) if accepted else 0.0,
-        "accepted_accuracy": correct / len(accepted) if accepted else 0.0,
+        "selective_risk": 1.0 - correct / len(accepted) if accepted else None,
+        "accepted_accuracy": correct / len(accepted) if accepted else None,
         "forced_accuracy": accuracy(
             labels,
             [p if p is not None else "__ABSTAIN__" for p in predictions],

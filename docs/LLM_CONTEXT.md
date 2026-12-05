@@ -1,5 +1,10 @@
 # CrossViewGuard: authoritative LLM handoff
 
+**Latest final-submission scope:** see `docs/final_delivery_plan.md` and
+`docs/final_submission_checklist.md`. The December 5 Aryan work completes the
+report review draft and CPU demo; earlier completion estimates and pending
+prose lists in this historical handoff are superseded by those checklists.
+
 Use this document when a new coding or writing agent takes over the project. Read it together with `README.md`, `docs/nuscenes_bev_pilot.md`, and the committed result JSON files. This is the current state after the Dec 2 expanded experiment; older planning documents may preserve historical plans that have already been completed.
 
 ## Project identity

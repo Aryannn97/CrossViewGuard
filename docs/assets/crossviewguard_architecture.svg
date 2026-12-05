@@ -1,34 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
-<defs>
-  <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#526477"/></marker>
-  <style>
-    text{font-family:Arial,sans-serif;fill:#183247}.title{font-size:26px;font-weight:700}.subtitle{font-size:15px;fill:#5b6b79}.node{fill:#f3f7fa;stroke:#55758e;stroke-width:2}.decision{fill:#fff6df;stroke:#d09231;stroke-width:2}.success{fill:#e7f5f0;stroke:#23836e;stroke-width:2}.abstain{fill:#fff0ed;stroke:#c96652;stroke-width:2}.label{font-size:16px;font-weight:600}.small{font-size:13px;fill:#4d6170}.arrow{fill:none;stroke:#526477;stroke-width:2.2;marker-end:url(#arrow)}.dashed{stroke-dasharray:7 6}
-  </style>
-</defs>
-<rect width="1200" height="520" fill="#ffffff"/>
-<text x="600" y="42" text-anchor="middle" class="title">CrossViewGuard: conditional cross-view verification</text>
-<text x="600" y="68" text-anchor="middle" class="subtitle">Offline research prototype — the verifier is called only when camera risk exceeds a validation-selected threshold</text>
-<rect x="34" y="205" width="185" height="90" rx="14" class="node"/>
-<text x="126" y="240" text-anchor="middle" class="label">Surround cameras</text><text x="126" y="265" text-anchor="middle" class="small">prompt + six views</text>
-<rect x="280" y="205" width="190" height="90" rx="14" class="node"/>
-<text x="375" y="240" text-anchor="middle" class="label">Camera VLM</text><text x="375" y="265" text-anchor="middle" class="small">six action scores</text>
-<polygon points="590,182 710,250 590,318 470,250" class="decision"/>
-<text x="590" y="244" text-anchor="middle" class="label">Risk gate</text><text x="590" y="267" text-anchor="middle" class="small">validation threshold</text>
-<rect x="800" y="86" width="205" height="90" rx="14" class="success"/>
-<text x="902" y="121" text-anchor="middle" class="label">Accept camera</text><text x="902" y="146" text-anchor="middle" class="small">low estimated risk</text>
-<rect x="800" y="205" width="205" height="90" rx="14" class="node"/>
-<text x="902" y="240" text-anchor="middle" class="label">Semantic BEV VLM</text><text x="902" y="265" text-anchor="middle" class="small">independent action</text>
-<rect x="800" y="354" width="205" height="90" rx="14" class="decision"/>
-<text x="902" y="389" text-anchor="middle" class="label">Cross-view check</text><text x="902" y="414" text-anchor="middle" class="small">agreement + confidence</text>
-<rect x="1045" y="287" width="135" height="90" rx="14" class="success"/>
-<text x="1112" y="323" text-anchor="middle" class="label">Accept</text><text x="1112" y="348" text-anchor="middle" class="small">verified action</text>
-<rect x="1045" y="398" width="135" height="90" rx="14" class="abstain"/>
-<text x="1112" y="434" text-anchor="middle" class="label">ABSTAIN</text><text x="1112" y="459" text-anchor="middle" class="small">fallback signal</text>
-<path d="M219 250 H280" class="arrow"/><path d="M470 250 H483" class="arrow"/>
-<path d="M647 211 C700 166 742 132 800 132" class="arrow"/><text x="715" y="156" class="small">below threshold</text>
-<path d="M710 250 H800" class="arrow"/><text x="740" y="235" class="small">trigger</text>
-<path d="M902 295 V354" class="arrow"/><path d="M1005 385 C1025 374 1035 346 1045 342" class="arrow"/>
-<path d="M1005 420 C1026 429 1034 443 1045 443" class="arrow"/>
-<path d="M375 295 C475 445 675 438 800 414" class="arrow dashed"/><text x="539" y="450" class="small">camera action supplied to verifier</text>
-<text x="600" y="500" text-anchor="middle" class="subtitle">The BEV branch in the proposal uses annotation-rendered semantic BEV; a real-data implementation is not yet present.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="600pt" height="330pt" viewBox="0 0 600 330">
+<rect width="100%" height="100%" fill="white"/>
+<text x="12" y="17" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" text-anchor="start">A. Recorded inference: camera and BEV scored in separate passes</text>
+<rect x="12" y="39" width="145" height="32" fill="#eff6ff" stroke="#17324d"/>
+<text x="84.5" y="58.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle">Six-view camera mosaic</text>
+<rect x="193" y="39" width="132" height="32" fill="#eff6ff" stroke="#17324d"/>
+<text x="259.0" y="58.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle">Frozen Qwen2.5-VL-3B</text>
+<rect x="358" y="39" width="104" height="32" fill="#e6f5f1" stroke="#17324d"/>
+<text x="410.0" y="58.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle">Camera scores</text>
+<line x1="157" y1="55" x2="193" y2="55" stroke="#64748b" stroke-width="1"/>
+<line x1="193" y1="55" x2="188.4977644882366" y2="57.17482767055615" stroke="#64748b" stroke-width="1"/>
+<line x1="193" y1="55" x2="188.4977644882366" y2="52.82517232944385" stroke="#64748b" stroke-width="1"/>
+<line x1="325" y1="55" x2="358" y2="55" stroke="#64748b" stroke-width="1"/>
+<line x1="358" y1="55" x2="353.4977644882366" y2="57.17482767055615" stroke="#64748b" stroke-width="1"/>
+<line x1="358" y1="55" x2="353.4977644882366" y2="52.82517232944385" stroke="#64748b" stroke-width="1"/>
+<line x1="462" y1="55" x2="503" y2="75" stroke="#64748b" stroke-width="1"/>
+<line x1="503" y1="75" x2="498.00003694082375" y2="74.980780039726" stroke="#64748b" stroke-width="1"/>
+<line x1="503" y1="75" x2="499.90702863351555" y2="71.07144706970782" stroke="#64748b" stroke-width="1"/>
+<rect x="12" y="88" width="145" height="32" fill="#eff6ff" stroke="#17324d"/>
+<text x="84.5" y="107.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle">Current actor-box BEV</text>
+<rect x="193" y="88" width="132" height="32" fill="#eff6ff" stroke="#17324d"/>
+<text x="259.0" y="107.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle">Frozen Qwen2.5-VL-3B</text>
+<rect x="358" y="88" width="104" height="32" fill="#e6f5f1" stroke="#17324d"/>
+<text x="410.0" y="107.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle">BEV scores</text>
+<line x1="157" y1="104" x2="193" y2="104" stroke="#64748b" stroke-width="1"/>
+<line x1="193" y1="104" x2="188.4977644882366" y2="106.17482767055616" stroke="#64748b" stroke-width="1"/>
+<line x1="193" y1="104" x2="188.4977644882366" y2="101.82517232944384" stroke="#64748b" stroke-width="1"/>
+<line x1="325" y1="104" x2="358" y2="104" stroke="#64748b" stroke-width="1"/>
+<line x1="358" y1="104" x2="353.4977644882366" y2="106.17482767055616" stroke="#64748b" stroke-width="1"/>
+<line x1="358" y1="104" x2="353.4977644882366" y2="101.82517232944384" stroke="#64748b" stroke-width="1"/>
+<line x1="462" y1="104" x2="503" y2="75" stroke="#64748b" stroke-width="1"/>
+<line x1="503" y1="75" x2="500.58019076864235" y2="79.37544549547086" stroke="#64748b" stroke-width="1"/>
+<line x1="503" y1="75" x2="498.068418262264" y2="75.82431884852221" stroke="#64748b" stroke-width="1"/>
+<rect x="503" y="56" width="85" height="38" fill="#f1f5f9" stroke="#17324d"/>
+<text x="545.5" y="72.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle">Recorded</text>
+<text x="545.5" y="84.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle">score archive</text>
+<text x="12" y="136" fill="#64748b" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="normal" text-anchor="start">Actor annotations are privileged inputs; the BEV has no map, route, velocity or history.</text>
+<line x1="12" y1="146" x2="588" y2="146" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="12" y="166" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" text-anchor="start">B. CPU policy replay: reuse recorded scores; no new model calls</text>
+<text x="12" y="183" fill="#64748b" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="normal" text-anchor="start">Fit gate on calibration labels. Select risk threshold on validation scores. Evaluate fixed policy on test.</text>
+<rect x="12" y="202" width="180" height="42" fill="#eff6ff" stroke="#17324d"/>
+<text x="102.0" y="226.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle">Camera scores + fitted risk gate</text>
+<rect x="249" y="202" width="144" height="35" fill="#e6f5f1" stroke="#17324d"/>
+<text x="321.0" y="222.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle">Accept camera</text>
+<line x1="192" y1="216" x2="249" y2="216" stroke="#64748b" stroke-width="1"/>
+<line x1="249" y1="216" x2="244.4977644882366" y2="218.17482767055614" stroke="#64748b" stroke-width="1"/>
+<line x1="249" y1="216" x2="244.4977644882366" y2="213.82517232944386" stroke="#64748b" stroke-width="1"/>
+<text x="221" y="205" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">low risk</text>
+<line x1="192" y1="232" x2="220" y2="232" stroke="#64748b" stroke-width="0.8"/>
+<line x1="220" y1="232" x2="220" y2="280" stroke="#64748b" stroke-width="0.8"/>
+<line x1="220" y1="280" x2="249" y2="280" stroke="#64748b" stroke-width="1"/>
+<line x1="249" y1="280" x2="244.4977644882366" y2="282.17482767055617" stroke="#64748b" stroke-width="1"/>
+<line x1="249" y1="280" x2="244.4977644882366" y2="277.82517232944383" stroke="#64748b" stroke-width="1"/>
+<text x="222" y="254" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="start">high risk</text>
+<rect x="12" y="270" width="180" height="32" fill="#f1f5f9" stroke="#17324d"/>
+<text x="102.0" y="289.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle">Stored actor-BEV action + score</text>
+<line x1="192" y1="289" x2="249" y2="289" stroke="#64748b" stroke-width="1"/>
+<line x1="249" y1="289" x2="244.4977644882366" y2="291.17482767055617" stroke="#64748b" stroke-width="1"/>
+<line x1="249" y1="289" x2="244.4977644882366" y2="286.82517232944383" stroke="#64748b" stroke-width="1"/>
+<rect x="249" y="265" width="144" height="42" fill="#fff7ed" stroke="#17324d"/>
+<text x="321.0" y="283.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle">Actions agree AND</text>
+<text x="321.0" y="295.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle">BEV confidence &gt;= 0.6?</text>
+<rect x="460" y="246" width="128" height="28" fill="#e6f5f1" stroke="#17324d"/>
+<text x="524.0" y="263.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle">Accept verified</text>
+<rect x="460" y="285" width="128" height="28" fill="#fef2f2" stroke="#17324d"/>
+<text x="524.0" y="302.0" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle">ABSTAIN</text>
+<line x1="393" y1="275" x2="460" y2="260" stroke="#64748b" stroke-width="1"/>
+<line x1="460" y1="260" x2="456.0816640605137" y2="263.1059046130443" stroke="#64748b" stroke-width="1"/>
+<line x1="460" y1="260" x2="455.1313846588484" y2="258.86132328560603" stroke="#64748b" stroke-width="1"/>
+<text x="424" y="261" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">yes</text>
+<line x1="393" y1="297" x2="460" y2="299" stroke="#64748b" stroke-width="1"/>
+<line x1="460" y1="299" x2="455.4348777214051" y2="301.0395241066181" stroke="#64748b" stroke-width="1"/>
+<line x1="460" y1="299" x2="455.564660369703" y2="296.69180538863884" stroke="#64748b" stroke-width="1"/>
+<text x="424" y="289" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">no</text>
+<text x="12" y="323" fill="#64748b" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="normal" text-anchor="start">The 0.6 BEV threshold is fixed; conditional latency is reconstructed from saved branch-forward times.</text>
 </svg>

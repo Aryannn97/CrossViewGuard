@@ -38,6 +38,17 @@ def score_rows() -> list[dict]:
 
 
 class ScoreEvaluatorTests(unittest.TestCase):
+    def test_no_accepted_actions_has_undefined_risk_in_report(self) -> None:
+        rows = score_rows()
+        for row in rows:
+            row["bev_confidence"] = .5
+        report = run(rows, .8, .3, .6, "fit")
+        always_on = next(m for m in report["methods"] if m["method"] == "B3 always-on agreement")
+        self.assertEqual(always_on["accepted"], 0)
+        self.assertEqual(always_on["coverage"], 0.0)
+        self.assertIsNone(always_on["selective_risk"])
+        self.assertIsNone(always_on["accepted_accuracy"])
+
     def test_optional_features_load_as_numeric_values(self) -> None:
         rows = score_rows()
         with tempfile.TemporaryDirectory() as temp_dir:

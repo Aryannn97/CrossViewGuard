@@ -1,3 +1,6 @@
+# Historical proposal specification, not the measured-run configuration.
+# The recorded pilot uses seed 17, bfloat16 and actor-box BEV without temperature scaling.
+# See configs/measured_pilot_manifest.json for known values and provenance gaps.
 project:
   name: CrossViewGuard
   seed: 249
