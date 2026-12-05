@@ -280,3 +280,48 @@ The technical gaps are temperature-scaled action probabilities, semantic/map-awa
 - Dec 15: submit early and verify all artifacts.
 
 Expected remaining effort is five to seven focused team workdays. No broad new GPU run is needed for the presentation or baseline final submission.
+
+## December 5 technical/report progress
+
+Harshit's first final-submission block is complete on branch
+`harshit/report-method-results`, commit `a374b79`.
+
+Added and verified:
+
+- `scripts/analyze_nuscenes_ablation.py`: reproducible post-hoc analysis of
+  the committed expanded score CSV. It refits gates on calibration rows,
+  keeps threshold selection on validation, and scores test once.
+- `results/nuscenes_bev_pilot_full_mini/ablation.json`, condition and trigger
+  CSVs, and two new report-ready SVGs.
+- `tests/test_nuscenes_ablation.py`: regression checks for the key AUROCs,
+  64 triggers, zero approvals, 41/45 wrong agreements, and matched-coverage
+  errors. The full suite now has 16 passing tests.
+- `docs/nuscenes_ablation.md`: protocol, exact findings and interpretation
+  boundaries.
+- `paper/`: IEEE conference LaTeX scaffold, preliminary 202-word abstract,
+  Harshit's complete methodology/experimental setup/results draft, technical
+  failure evidence, and vector-PDF figures. Tectonic compiled it successfully
+  to a four-page working draft. Introduction, Related Work, final failure
+  interpretation, Conclusion and bibliography remain explicit Aryan handoff
+  sections; the current fourth page is intentionally sparse until those are
+  written.
+
+Exact newly reproduced findings:
+
+- Feature AUROC: confidence 0.563; condition flags 0.603; confidence plus
+  flags 0.619; confidence plus margin 0.718; full pilot gate 0.722.
+- At the selected threshold, 64/292 test rows trigger BEV and zero are
+  approved. Camera and BEV agree on 45 triggered rows; 41 agreements are
+  wrong against the proxy label.
+- BEV confidence max is 0.309 among triggered test rows, 0.326 across all test
+  rows, and 0.485 on validation/all splits. Do not say triggered test BEV
+  confidence reached 0.49.
+- At matched 78.1% coverage, confidence-only accepted error is 73.2% and the
+  pilot gate is 71.5%; random abstention's expected error is the 75.0% forced
+  population error.
+
+The branch was pushed to GitHub. Aryan should branch from it (or wait until it
+is merged) and author his assigned files under his own Git identity. Do not
+squash away either teammate's substantive commits. The next Harshit task is a
+fresh-environment reproducibility/README audit after Aryan's prose lands, then
+joint numerical and visual review of the complete paper.
