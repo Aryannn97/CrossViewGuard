@@ -1,5 +1,24 @@
 # CrossViewGuard: authoritative LLM handoff
 
+## December 9 final-integration status
+
+- Aryan's report/demo commit `aa736fd` was reviewed and merged without
+  squashing, so both teammates' real authorship remains visible.
+- Harshit's follow-up commit `79c2193` corrects the recorded-score provenance,
+  identifies the original score-archive commit, refreshes the repository map,
+  and adds a regression test for the evidence SHA-256.
+- `PYTHONPATH=src python3 -m unittest discover -s tests -v` passes all 20 tests.
+- `python3 scripts/run_local_demo.py` reproduces the 364-keyframe results and
+  central negative finding without a GPU or fresh VLM inference.
+- The six-page IEEE report builds from source with Tectonic; its quantitative
+  plots and architecture diagram are vector graphics. The committed PDF remains
+  a review draft only because the final hosted video URL is not yet available.
+- Remaining human-dependent work: confirm the exact Canvas deadline/timezone
+  and any page limit; record and upload the <=2-minute narrated demo; verify its
+  public/SJSU viewing permission; insert that URL into the report and README;
+  rebuild/inspect the final PDF; then submit the PDF, repository URL and video
+  URL. No new model experiment is required for the agreed final scope.
+
 **Latest final-submission scope:** see `docs/final_delivery_plan.md` and
 `docs/final_submission_checklist.md`. The December 5 Aryan work completes the
 report review draft and CPU demo; earlier completion estimates and pending
