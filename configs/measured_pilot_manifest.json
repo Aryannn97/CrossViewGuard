@@ -26,7 +26,7 @@
   "replay_python": "3.12.16",
   "gpu": "NVIDIA GeForce RTX 4090",
   "peak_allocated_memory_MiB": 7392.35546875,
-  "scores_sha256": "bcf53cd4a55b289e648b61e6ebd1517f2041946ec45ccea65a8346d9d27d5a44",
+  "scores_sha256": "78b9cb59edfddd4ab21ef3806a6840bca6ca9e65024aa2bbc10bea99ac990833",
   "bev": "current ground-truth actor boxes; no map/route/history",
   "action_temperature_scaling": false,
   "timing": "saved model forwards; policy costs reconstructed by additive sequential routing",

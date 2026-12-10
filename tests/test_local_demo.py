@@ -32,6 +32,7 @@ class LocalDemoTests(unittest.TestCase):
             self.assertEqual(cases[0]["sample_id"].split(":")[0], cases[1]["sample_id"].split(":")[0])
             provenance = json.loads((output / "demo_provenance.json").read_text())
             self.assertEqual(provenance["score_sha256"], digest)
+            self.assertTrue(provenance["manifest_verified"])
             for name in ("test_accuracy_by_condition.svg", "test_policy_coverage_risk.svg",
                          "gate_feature_ablation.svg", "trigger_sweep.svg"):
                 ET.parse(output / name)
