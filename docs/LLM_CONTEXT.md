@@ -7,7 +7,8 @@
 - Harshit's follow-up commit `79c2193` corrects the recorded-score provenance,
   identifies the original score-archive commit, refreshes the repository map,
   and adds a regression test for the evidence SHA-256.
-- `PYTHONPATH=src python3 -m unittest discover -s tests -v` passes all 20 tests.
+- `PYTHONPATH=src python3 -m unittest discover -s tests -v` passes all 23 tests,
+  including independent archive-tampering and split/accounting regressions.
 - `python3 scripts/run_local_demo.py` reproduces the 364-keyframe results and
   central negative finding without a GPU or fresh VLM inference.
 - The six-page IEEE report builds from source with Tectonic; its quantitative
