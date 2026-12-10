@@ -96,7 +96,8 @@ technical accuracy. No live cloud session is required for the demonstration.
 
 ## December 9 repository acceptance record
 
-- Default branch: public `main` at commit `6381d50` after validated integration.
+- Default branch: public `main` at commit `9245fd8` after validated integration
+  and repository acceptance documentation.
 - Authorship preserved: Aryan's report/demo commit `aa736fd`; Harshit's method,
   results, provenance and integration commits remain separate in history.
 - Verification: 20 unit/integration tests pass; CPU replay succeeds; all 38
