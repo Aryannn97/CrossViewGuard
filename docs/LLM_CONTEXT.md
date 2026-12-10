@@ -13,8 +13,9 @@
 - The six-page IEEE report builds from source with Tectonic; its quantitative
   plots and architecture diagram are vector graphics. The committed PDF remains
   a review draft only because the final hosted video URL is not yet available.
-- The integrated history is on public default branch `main` at `9245fd8`; PR #1
-  is recorded by GitHub as merged. All 38 relative links in the main README
+- The integrated history is on public default branch `main`, including
+  acceptance record `9245fd8`; PR #1 is recorded by GitHub as merged. All 38
+  relative links in the main README
   resolve to committed files.
 - Remaining human-dependent work: confirm the exact Canvas deadline/timezone
   and any page limit; record and upload the <=2-minute narrated demo; verify its
