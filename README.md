@@ -2,6 +2,26 @@
 
 **Conditional BEV Verification and Calibrated Abstention for Driving VLMs Under Camera Failure**
 
+## Final study and deliverables
+
+The final study is the existing **364-keyframe negative-results pilot**. The
+original subtitle above records the proposal; calibration and a semantic/map-aware
+verifier were not achieved. The current report is titled *CrossViewGuard: A
+Negative-Results Study of Conditional BEV Verification for Driving VLMs*.
+
+- [IEEE report review draft](paper/CrossViewGuard-report-review.pdf): complete
+  sections, references and vector figures; team review and video URL are pending.
+- [LaTeX source and build instructions](paper/README.md).
+- [Independent failure analysis](docs/pilot_failure_analysis.md) and
+  [traceable score records](results/nuscenes_bev_pilot_full_mini/failure_cases.json).
+- [Narration script/storyboard](video/script_and_storyboard.md): target 1:55;
+  recording and accessible YouTube/Google Drive link are pending.
+- [Agreed scope and dates](docs/final_delivery_plan.md): internal target December
+  14, 2026 Pacific Time; exact official Canvas deadline/page limit unverified.
+
+The CPU demo below replays recorded model scores. No fresh VLM inference or
+semantic-BEV expansion is planned for this final submission.
+
 ## Project information
 
 | Item | Details |
@@ -185,6 +205,41 @@ CrossViewGuard/
 ## Environment and quick start
 
 **Python:** 3.10 or newer. The synthetic demos and score-file evaluator use only the Python standard library; they do not need a GPU, model checkpoint, or dataset.
+
+### Run the recorded-score demo on your laptop
+
+From the repository root, one command refits the error gate, evaluates the
+recorded expanded nuScenes scores, and regenerates the ablations and vector plots:
+
+```bash
+python scripts/run_local_demo.py
+```
+
+This is an **offline replay of recorded Qwen scores**, using CPU only. It writes
+JSON/CSV/SVG outputs, logs, provenance and a terminal summary to
+`outputs/local_demo/`. On Windows, a virtual environment can be used without
+changing PowerShell's activation policy:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe scripts\run_local_demo.py
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+The demo exposes the central negative result: BEV approves 0/64 triggered test
+rows, including 41 wrong predictions among 45 camera-BEV agreements. A policy
+that accepts no predictions has undefined accepted error, displayed as
+`undefined` in the terminal and `null` in newly generated JSON. Historical result
+files retain their original zero-acceptance encoding; interpret it using their
+accepted count and coverage.
+
+For fresh image/model inference, follow [the nuScenes pilot instructions](docs/nuscenes_bev_pilot.md).
+That path needs the official dataset, model weights and a suitable GPU runtime.
+The [final submission checklist](docs/final_submission_checklist.md) maps the
+report, repository and video to the course rubric.
+
+### Optional editable installation and synthetic studies
 
 ```bash
 python -m venv .venv

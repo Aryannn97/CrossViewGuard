@@ -3,6 +3,11 @@
 The report uses an IEEE conference layout and separate section files so both
 team members can work without editing the same prose file.
 
+The completed prose is a **review draft** of the existing negative-results
+study. Its remaining publication blocker is the real narrated video URL and
+team review. The old proposal title's calibrated-abstention goal is not
+presented as an achieved result in the current title.
+
 Build from the repository root:
 
 ```bash
@@ -12,6 +17,25 @@ tectonic -X compile paper/main.tex --outdir paper/build
 
 If `tectonic` is not on `PATH`, use any standard LaTeX installation that
 provides `IEEEtran`, `amsmath`, `booktabs`, `graphicx`, `hyperref` and `xcolor`.
+
+To regenerate the four report-sized vector PDF/SVG figures from the recorded
+JSON, install the optional report dependency and run:
+
+```bash
+python -m pip install -r requirements-report.txt
+python scripts/generate_report_figures.py
+```
+
+This does not run a model. The main demo and tests require no reportlab/GPU
+packages. `figures/architecture.svg` and the PDF share the same drawing code.
+`docs/assets/crossviewguard_architecture.svg` mirrors the current architecture;
+the older PNG and its legacy generator preserve proposal artwork and are not
+used in the report or video plan.
+
+Failure records can be regenerated with
+`python scripts/extract_failure_cases.py`; their full IDs and declared selection
+rule are in the expanded results directory. All numbers in the report refer to
+the original stored VLM outputs. No corrected-prompt inference is substituted.
 
 Source ownership for the first draft:
 

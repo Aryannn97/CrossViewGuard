@@ -1,0 +1,4 @@
+# Keep vector PDFs intact on Windows, including ASCII-heavy generated PDFs.
+*.pdf binary
+*.png binary
+*.docx binary

@@ -21,6 +21,69 @@ annotation-derived BEV bypasses perception errors. The measured differences
 therefore support method diagnosis, not deployment, collision avoidance, or
 a general safety claim.
 
-% ARYAN: Add an independently written interpretation of why this negative
-% result matters, connect it to prior work, and state the most defensible next
-% experiments. Preserve all limitations above.
+\subsection{Traceable failure records}
+Table~\ref{tab:cases} shows exported-score examples chosen by a declared rule:
+sort test sample identifiers and select the first row satisfying each of
+three predicates (triggered wrong agreement, untriggered wrong camera, and
+triggered correct camera). The first two records are the same frame under
+different conditions. A low-risk decision can still be wrong, while a correct
+camera decision can be rejected because the verifier is unconfident. These are
+score-level qualitative examples; the raw scene images are not in the
+repository, so no visual scene narrative or causal label audit is inferred.
+
+\begin{table}[t]
+\centering
+\caption{Deterministically selected score records. Frame IDs use six leading
+characters; full records are in the failure-case JSON/CSV. ACC means
+ACCELERATE, MNT means MAINTAIN; C/B denote camera/BEV.}
+\label{tab:cases}
+\begin{tabular}{llll}
+\toprule
+Frame / input & Proxy & C / B & B4\\
+\midrule
+050b2d / blur & STOP & ACC / ACC & Abstain\\
+050b2d / clean & STOP & MNT / ACC & Accept\\
+1ddf7a / blur & ACC & ACC / ACC & Abstain\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the first record, camera/BEV confidences are .214/.236 and fitted risk is
+.663, just above the .660 routing threshold. The clean version has risk .611
+and is accepted despite its error. In the third record the camera is correct,
+but BEV confidence .309 still fails the .6 requirement. These values can be
+regenerated without accessing the unavailable source images.
+
+\subsection{Observed mechanisms and causal limits}
+At the selected threshold B4 is algebraically equivalent, on every test row,
+to accepting the camera below the gate threshold and abstaining otherwise.
+Removing the BEV check would leave the same predictions on this export. Under
+the evaluator's additive timing model it would also remove the 24.3 ms mean
+BEV contribution. This is a diagnostic consequence of zero approvals, not a
+new measured online-system benchmark. Both branches share a frozen backbone;
+separate image passes do not establish statistical error independence.
+
+The fixed 0.6 verifier threshold exceeds even the 0.485 maximum observed across
+all splits. It was a policy constant, not a successfully validated BEV
+operating point. Simply lowering it is not a supported repair: 41/45 triggered
+agreements are wrong. Any new threshold study would need its own validation
+protocol rather than tuning on the known test failures.
+
+Code inspection identifies an additional representation inconsistency: the
+prompt describes the ego vehicle at the bottom center, whereas the renderer
+places it at the image center. Category precedence also merges bicycles and
+motorcycles into vehicles. These facts help bound what the recorded pilot
+tested, but no controlled rerun isolates their effect. Missing map/route/history,
+target ambiguity, rendering/prompt mismatch and model-domain mismatch remain
+candidate explanations, not proven root causes. In particular, the BEV result
+does not establish that actor information is inherently insufficient or that
+the semantic-BEV approaches of prior work fail \cite{ding2024bevinmllm,chen2026bevvlm}.
+
+This diagnosis is consistent with the need to test visual grounding and label
+alignment rather than accept plausible outputs at face value
+\cite{xie2025drivebench}. A defensible next study would first audit targets and
+input conventions, then test complementary context with more held-out scenes.
+Those experiments, temperature scaling, noisy-BEV perturbations and a predicted
+BEV front end remain future work. The present report neither redefines the
+targets after seeing test results nor replaces the failed experiment with a
+more favorable run.

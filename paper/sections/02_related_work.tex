@@ -1,3 +1,39 @@
-% ARYAN: Cover driving VLM evaluation, corruption robustness, BEV-enhanced
-% multimodal models, uncertainty/selective prediction, and the exact novelty
-% boundary. Add and verify every citation in references.bib.
+\subsection{Driving VLMs and evaluation}
+DriveLM structures driving reasoning as graph-based perception, prediction,
+and planning questions \cite{sima2023drivelm}. DriveBench instead examines
+reliability under clean, corrupted, and text-only inputs, highlighting the
+difference between answering a question and grounding an answer in the image
+\cite{xie2025drivebench}. These works motivate our diagnostic setting, but our
+mini-split action proxy is not a reproduction of either benchmark. A separate
+nine-frame DriveLM smoke experiment in the repository verifies image-input
+plumbing; it is not pooled with the present six-action evaluation.
+
+Qwen2.5-VL is a general multimodal model family with recognition, localization,
+and dynamic-resolution capabilities \cite{bai2025qwen}. We use its released 3B
+instruction model as a frozen scorer. General visual capability does not imply
+competence at our six-way motion proxy or calibration of a softmax restricted
+to six numeric tokens. B0--B4 are matched policy baselines around this same
+scorer, rather than retrained driving agents or a leaderboard comparison.
+
+\subsection{BEV-grounded multimodal reasoning}
+BEV-InMLLM incorporates instruction-aware BEV features to improve spatial,
+multi-view, and temporal driving understanding \cite{ding2024bevinmllm}.
+BEV-VLM combines camera/LiDAR BEV with HD-map alignment for trajectory planning
+\cite{chen2026bevvlm}. Consequently, neither BEV input nor BEV-assisted language
+reasoning is a novelty claim here. Our actor raster contains substantially less
+context than those representations and is scored separately rather than
+fused with the camera input. Its failure cannot refute the usefulness of richer
+BEV representations or directly compare their task performance.
+
+\subsection{Calibration and selective prediction}
+Selective classification trades coverage for conditional error by rejecting
+some predictions \cite{geifman2017selective}. This distinction requires
+reporting acceptance alongside error and comparing methods at matched
+coverage. Confidence calibration concerns whether probability estimates track
+empirical correctness; temperature scaling is a standard post-processing
+approach \cite{guo2017calibration}. We do not implement temperature scaling or
+a formal risk guarantee. A calibration-split logistic fit is a training
+protocol, not proof of calibrated outputs. The report therefore separates
+failure ranking, probability quality, verifier approvals, and inferred compute
+cost. The contribution is the diagnosis of one implemented verifier, not a
+claim to introduce selective prediction or a general driving safety method.

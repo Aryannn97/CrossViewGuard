@@ -1,3 +1,18 @@
-% ARYAN: Summarize the working evaluation harness, the gate-ranking result,
-% the failed BEV verifier, and concrete future work: stronger labels, more
-% scenes, map-aware/temporal BEV, probability calibration, and noisy-BEV tests.
+CrossViewGuard provides a reproducible negative result for conditional
+actor-box BEV verification around a frozen driving-scene VLM. Camera accuracy
+falls from 38.4\% clean to 8.2\% under blur, while the BEV reaches only 9.6\%
+against weak motion-proxy labels. The gate ranks some failures, but no
+triggered prediction passes verification. B4's 71.5\% accepted error at 78.1\%
+coverage therefore measures gate-based abstention, with no demonstrated
+decision benefit from the additional view. Four fewer errors than
+confidence-only selection at matched coverage do not establish generalization
+from two test scenes.
+
+The immediate methodological priorities are to validate action targets,
+align the prompt and rendered coordinate convention, and expand the number
+of independent evaluation scenes. Subsequent work can test map, route, and
+temporal context, genuinely predicted or perturbed BEV, and probability
+calibration on suitable held-out data. Those changes require new experiments
+and are outside this report. The present evidence supports a bounded lesson:
+a second representation must demonstrate task-relevant, complementary
+information before its agreement can justify accepting a camera action.

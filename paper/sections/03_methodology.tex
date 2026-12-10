@@ -15,7 +15,7 @@ classification proxy, not a collision or closed-loop driving metric.
 \subsection{Frozen camera action scorer}
 
 The six RGB views are resized to $320\times180$ pixels and placed in a fixed
-$3\times2$ labeled mosaic. A frozen Qwen2.5-VL-3B-Instruct model receives this
+$3\times2$ labeled mosaic. A frozen Qwen2.5-VL-3B-Instruct model \cite{bai2025qwen} receives this
 mosaic and a restricted six-choice prompt. Instead of free-form generation,
 we extract the next-token logits for six single-token numeric codes and apply
 a softmax over only those candidates. Let $p_i^C(a)$ denote the resulting
@@ -27,9 +27,14 @@ temperature calibrated probabilities.
 \subsection{Weak future-motion labels}
 
 Labels are derived from the ego trajectory surrounding each sampled
-keyframe. Future speed below $0.8$ m/s yields STOP. A course change larger than
-$0.32$ radians yields LEFT or RIGHT, while speed changes above $0.75$ m/s$^2$
-yield ACCELERATE or SLOW/YIELD. Remaining frames receive MAINTAIN. The previous
+keyframe, using two preceding and two future keyframes to form approximately
+one-second displacement windows. Let $v_-$ and $v_+$ be the displacement speeds
+before and after the current frame. First, $v_+<0.8$ m/s yields STOP. Otherwise,
+if future displacement is at least 1.5 m, a signed course change beyond
+$\pm0.32$ radians yields LEFT or RIGHT. Next, $v_+-v_->0.75$ m/s yields
+ACCELERATE and $v_+-v_-<-0.75$ m/s yields SLOW/YIELD. Remaining frames receive
+MAINTAIN. This is a speed-change rule, not an acceleration normalized by a
+second time interval. The previous
 and future poses are used only for the target and are never rendered into
 either model input. The rule is reproducible but cannot represent intent,
 traffic-law compliance, or multimodal future behavior.
@@ -41,23 +46,37 @@ standardized feature vector is
 \begin{equation}
 \mathbf{x}_i=[c_i,m_i,q_i,f_i],
 \end{equation}
-where $q_i$ is a known pilot condition indicator and $f_i$ is the missing-view
-fraction. The estimated camera-error risk is
+where $q_i=1$ for clean and $0$ for corrupted inputs; $f_i=1/6$ for front-view
+loss and $0$ otherwise. The estimated camera-error risk is
 \begin{equation}
 r_i=\sigma\!\left(w_0+\mathbf{w}^{\top}\tilde{\mathbf{x}}_i\right).
 \end{equation}
 The gate is trained to predict
-$\mathbb{1}[\hat{a}_i^C\ne y_i]$. A threshold $\tau_r$ is chosen from
+$\mathbf{1}[\hat{a}_i^C\ne y_i]$. A threshold $\tau_r$ is chosen from
 validation risk scores to target a 30\% verifier trigger rate. Test labels do
 not affect fitting or threshold selection. The known condition feature is
 experimental metadata and should not be interpreted as a deployable failure
 detector.
 
+For error indicator $e_i=\mathbf{1}[\hat{a}_i^C\ne y_i]$, the fitted objective is
+\begin{equation}
+\begin{split}
+\mathcal{L}={}&-\frac{1}{N}\sum_{i=1}^{N}
+\left[e_i\log r_i+(1-e_i)\log(1-r_i)\right]\\
+&+\frac{0.02}{2}\lVert\mathbf{w}\rVert_2^2.
+\end{split}
+\end{equation}
+The intercept is unpenalized. Feature means/scales use calibration rows only;
+full-batch gradient descent uses 2,500 steps with learning rate 0.12. A named
+calibration split does not imply a probability-calibrated gate.
+
 \subsection{Actor-box BEV verifier}
 
 The pilot renders current-frame nuScenes actor annotations in ego coordinates
-over a 40 m square. It shows oriented boxes for vehicles, pedestrians,
-bicycles, and other actors, plus the ego heading. It contains no lane map,
+over a 40 m square. It shows oriented actor boxes and the ego heading, with
+vehicle, pedestrian, and other category colors. Although the renderer defines
+a bicycle color, the recorded category-mapping order assigns bicycles and
+motorcycles to the general vehicle category. It contains no lane map,
 traffic signals, route, velocity, camera-derived perception uncertainty, or
 history. Qwen scores the same six actions independently from this image,
 producing $p_i^B(a)$, action $\hat{a}_i^B$, and confidence $c_i^B$.
@@ -75,11 +94,13 @@ The implemented B4 policy is
 We compare it with forced camera prediction (B0), confidence-only abstention
 (B1), BEV-only prediction (B2), and always-on camera--BEV agreement (B3).
 
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=\columnwidth]{architecture.pdf}
-  \caption{CrossViewGuard decision flow. The implemented pilot uses an
-  annotation-derived actor-box BEV rather than the proposed semantic,
-  map-aware verifier.}
+  \includegraphics[width=\textwidth]{architecture.pdf}
+  \caption{Recorded inference and CPU policy replay. Camera and actor-box BEV
+  are scored in separate frozen-model passes before evaluation. Conditional
+  BEV use is replayed from those scores; policy latency is reconstructed from
+  branch-forward measurements. The complete proposed semantic/map-aware system
+  is outside this pilot.}
   \label{fig:architecture}
-\end{figure}
+\end{figure*}
