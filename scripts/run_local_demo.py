@@ -7,13 +7,14 @@ is needed. Generated files go to an ignored output directory by default.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import platform
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+from verify_recorded_provenance import verify
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "results" / "nuscenes_bev_pilot_full_mini"
@@ -26,6 +27,10 @@ def main() -> None:
     output = args.output_dir.resolve()
     if output.is_relative_to((ROOT / "results").resolve()):
         parser.error("choose an output directory outside the recorded results/ archive")
+    try:
+        verified_digest = verify()
+    except ValueError as exc:
+        parser.error(str(exc))
     output.mkdir(parents=True, exist_ok=True)
     source_csv = SOURCE / "nuscenes_bev_pilot_scores.csv"
     for name in (source_csv.name, "nuscenes_bev_pilot_summary.json"):
@@ -85,7 +90,8 @@ def main() -> None:
         "run_mode": "CPU replay of committed scores; no new model inference",
         "python": platform.python_version(),
         "score_source": "results/nuscenes_bev_pilot_full_mini/nuscenes_bev_pilot_scores.csv",
-        "score_sha256": hashlib.sha256(source_csv.read_bytes()).hexdigest(),
+        "score_sha256": verified_digest,
+        "manifest_verified": True,
         "steps": [script for _, script, _ in commands],
         "risk_convention": "No accepted predictions => selective_risk and accepted_accuracy are null.",
         "historical_artifacts": "Recorded results are retained; the replay writes separate outputs.",
