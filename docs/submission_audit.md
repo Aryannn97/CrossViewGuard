@@ -4,15 +4,14 @@
 
 The experiment, analyses, CPU demonstration and six-page report review draft
 exist. The project is **not yet fully submitted or publication-ready**. This
-audit does not certify a video, team approval, a completed merge or Canvas delivery.
+audit does not certify a video, final team approval or Canvas delivery.
 
 ## Repository state
 
-PR #1 (https://github.com/Aryannn97/CrossViewGuard/pull/1) has been merged into
-`harshit/report-method-results`, and the report/demo work is on `main`. These
-fixes were first prepared against `aryan/report-video` at `aa736fd` and then
-reapplied on `main` at `ce58c2b`. The checks below describe the original audit
-at `aa736fd` unless stated otherwise.
+PR #1 (https://github.com/Aryannn97/CrossViewGuard/pull/1) and the report/demo
+work are on `main`. These audit fixes were first prepared on branch
+`audit/submission-fixes` and then reapplied to current `main` as Aryan commit
+`2655e18`. The checks below describe that current-main version.
 
 ## Checks performed
 
@@ -21,8 +20,8 @@ at `aa736fd` unless stated otherwise.
 - Replayed the committed scores on CPU. Confirmed B4 accepts 228/292 rows,
   with 163 errors, 64 BEV calls and zero BEV approvals. Matched-coverage
   confidence ranking has 167 errors. Historical results were not rewritten.
-- Original 19 unit/integration tests passed. With the provenance regressions,
-  all 22 tests passed. Scene splits and four paired conditions match the manifest.
+- Original 20 unit/integration tests passed. With the provenance regressions,
+  all 23 tests passed. Scene splits and four paired conditions match the manifest.
 - Regenerated the four report figures successfully; their SVG content was
   unchanged. Discarded PDF timestamp-only changes from this validation run.
 - Inspected all six pages of the committed review PDF. Sections, equations,
@@ -56,16 +55,15 @@ No hosted video or Canvas submission was changed.
 
 ## Remaining acceptance steps
 
-1. Review these fixes, rerun the checks below and merge them into `main`.
-2. Aryan and Harshit review the paper and technical claims. Preserve the actual
+1. Aryan and Harshit review the paper and technical claims. Preserve the actual
    contribution history; do not silently replace it.
-3. Record genuine narration and the working CPU replay. Export at most 120
+2. Record genuine narration and the working CPU replay. Export at most 120
    seconds (internal target 115), upload to an accessible host, and test playback
    permissions separately. The storyboard and SVG cards are not a finished video.
-4. Replace pending-video text in `paper/main.tex`; link the real video in README
+3. Replace pending-video text in `paper/main.tex`; link the real video in README
    and Canvas; rebuild the final PDF. Review the rebuilt pages and publish/link
    that exact final artifact. The existing review PDF is not automatically final.
-5. Verify the public default-branch README/report links, the exact official
+4. Verify the public default-branch README/report links, the exact official
    Canvas deadline/timezone/page rules, then submit report PDF + repo URL +
    accessible video URL. Verify the Canvas submission receipt.
 
