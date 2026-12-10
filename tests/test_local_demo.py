@@ -10,9 +10,19 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "results/nuscenes_bev_pilot_full_mini/nuscenes_bev_pilot_scores.csv"
+MANIFEST = ROOT / "configs/measured_pilot_manifest.json"
 
 
 class LocalDemoTests(unittest.TestCase):
+    def test_recorded_score_hash_matches_provenance_manifest(self):
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        digest = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
+        self.assertEqual(manifest["scores_sha256"], digest)
+        self.assertEqual(
+            manifest["score_archive_commit"],
+            "88fde33694a8583a2e5682ae73f49ba61ade217f",
+        )
+
     def test_recorded_score_replay_preserves_source_and_exposes_negative_result(self):
         digest = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
         with tempfile.TemporaryDirectory() as directory:

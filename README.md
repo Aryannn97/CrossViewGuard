@@ -153,54 +153,26 @@ The storage plan uses nuScenes mini and a carefully selected DriveBench subset r
 
 ```text
 CrossViewGuard/
-|-- README.md
-|-- configs/
-|   `-- experiment.yaml
-|-- docs/
-|   |-- ai_novelty_feasibility_audit.md
-|   |-- literature_survey.md
-|   |-- score_export_schema.md
-|   |-- synthetic_demo.md
-|   |-- synthetic_stress_test.md
-|   |-- dataset_feasibility.md
-|   |-- paper_memo_drivebench.md
-|   |-- live_demo_card.md
-|   |-- LLM_CONTEXT.md
-|   |-- PRESENTATION_PREP_HANDOFF.md
-|   |-- nuscenes_bev_pilot.md
-|   |-- nuscenes_ablation.md
-|   `-- assets/
-|       |-- crossviewguard_architecture.png
-|       `-- crossviewguard_architecture.svg
-|-- proposal/
-|   |-- CrossViewGuard_Project_Proposal.docx
-|   `-- Project_Proposal.md
-|-- src/crossviewguard/
-|   |-- __init__.py
-|   |-- decision.py
-|   `-- metrics.py
-|-- scripts/
-|   |-- evaluate_scores.py
-|   |-- generate_architecture.py
-|   |-- run_drivelm_vlm_pilot.py
-|   |-- run_nuscenes_bev_pilot.py
-|   |-- summarize_nuscenes_bev_pilot.py
-|   |-- analyze_nuscenes_ablation.py
-|   |-- run_synthetic_demo.py
-|   `-- run_synthetic_stress_test.py
-|-- results/
-|   |-- drivelm_vlm_pilot/
-|   |-- synthetic_demo/
-|   |-- synthetic_stress_test/
-|   |-- nuscenes_bev_pilot/            # original 80-keyframe results
-|   `-- nuscenes_bev_pilot_full_mini/  # expanded 364-keyframe results; dataset/model excluded
-|-- tests/
-|   |-- test_decision.py
-|   `-- test_nuscenes_bev_pilot.py
-|-- requirements-nuscenes-pilot.txt
+|-- configs/       # historical proposal config and measured-pilot provenance
+|-- docs/          # protocol, literature, limitations, handoffs and checklists
+|-- paper/         # IEEE LaTeX source, bibliography, vector figures and review PDF
+|-- proposal/      # original proposal source and submitted document
+|-- results/       # committed score exports, metrics, ablations and vector plots
+|-- scripts/       # inference, CPU replay, evaluation, analysis and figure generation
+|-- src/           # reusable routing policy and metric primitives
+|-- tests/         # policy, data, evaluator, provenance and end-to-end replay tests
+|-- video/         # <=2-minute storyboard and vector recording cards
 |-- pyproject.toml
-`-- requirements.txt
+|-- requirements*.txt
+`-- README.md
 ```
+
+The measured pilot is described by
+`configs/measured_pilot_manifest.json`. Its recorded score archive is
+`results/nuscenes_bev_pilot_full_mini/nuscenes_bev_pilot_scores.csv`; the
+manifest pins that file's SHA-256. `scripts/run_local_demo.py` reads the
+archive and writes all regenerated outputs under ignored `outputs/`, leaving
+the committed evidence unchanged.
 
 ## Environment and quick start
 
