@@ -53,9 +53,9 @@ Abstract, contributions, final figures and PDF review are joint work.
 - [x] Explain prompt/render, category, label-rule and timing inconsistencies;
   retain the measured inference code/results as recorded.
 - [ ] Add final report and video links to README.
-- [ ] Both teammates review and make meaningful commits for work actually done.
-- [ ] Review staged changes and merge without erasing substantive authorship.
-- [ ] Verify the final default-branch README, artifact links and public access.
+- [x] Both teammates review and make meaningful commits for work actually done.
+- [x] Review staged changes and merge without erasing substantive authorship.
+- [x] Verify the default-branch README, local artifact links and public access.
 
 The pilot keeps the VLM frozen, so there is no full-model training command or
 trained checkpoint to submit. The logistic gate is refitted by evaluation.
@@ -93,3 +93,14 @@ technical accuracy. No live cloud session is required for the demonstration.
 3. Finish conclusion, revise the vector diagram, compile and review all pages.
 4. Record the two-minute demo using the same frozen numbers and figures.
 5. Publish reviewed artifacts, verify access and submit all three items.
+
+## December 9 repository acceptance record
+
+- Default branch: public `main` at commit `6381d50` after validated integration.
+- Authorship preserved: Aryan's report/demo commit `aa736fd`; Harshit's method,
+  results, provenance and integration commits remain separate in history.
+- Verification: 20 unit/integration tests pass; CPU replay succeeds; all 38
+  relative README links resolve; report source builds to a six-page PDF.
+- Still open: final video recording/upload/permission check, real video URL in
+  report and README, final PDF rebuild, exact Canvas deadline confirmation and
+  submission. These items must not be marked complete until performed.
