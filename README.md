@@ -18,6 +18,8 @@ Negative-Results Study of Conditional BEV Verification for Driving VLMs*.
   recording and accessible YouTube/Google Drive link are pending.
 - [Agreed scope and dates](docs/final_delivery_plan.md): internal target December
   14, 2026 Pacific Time; exact official Canvas deadline/page limit unverified.
+- [Submission audit](docs/submission_audit.md): verified checks,
+  provenance correction, and remaining human/publication steps.
 
 The CPU demo below replays recorded model scores. No fresh VLM inference or
 semantic-BEV expansion is planned for this final submission.
@@ -189,7 +191,10 @@ python scripts/run_local_demo.py
 
 This is an **offline replay of recorded Qwen scores**, using CPU only. It writes
 JSON/CSV/SVG outputs, logs, provenance and a terminal summary to
-`outputs/local_demo/`. On Windows, a virtual environment can be used without
+`outputs/local_demo/`. Before writing outputs it checks the frozen score archive
+against the SHA-256 in the measured-pilot manifest and stops on a mismatch.
+Check provenance independently with `python scripts/verify_recorded_provenance.py`.
+On Windows, a virtual environment can be used without
 changing PowerShell's activation policy:
 
 ```powershell
@@ -256,10 +261,14 @@ Dataset starting points are the [DriveBench QA annotations](https://huggingface.
 - [x] Conditional accept/verify/abstain policy primitive implemented and tested
 - [x] Exploratory calibration-split logistic error gate and actor-box BEV score integration; calibration quality is poor
 - [x] Reproducible post-hoc feature, condition, matched-coverage, verifier and trigger-rate ablations
-- [ ] Temperature-scaled action probabilities, mapped semantic BEV, and robust conditional verification
-- [ ] Full ablations and final report completed
+- [x] Final-scope ablations and complete IEEE report review draft (team approval pending)
 - [x] Exploratory real VLM inference, real-data pilot metrics, and RTX 4090 profiling
-- [ ] Final report PDF and two-minute video demo
+- [ ] Reviewed report with real video URL, and final narrated video of at most two minutes
+- [x] Report/demo branch merged into `main`; public default-branch links checked
+
+Temperature scaling, semantic/map-aware BEV, and a reliably calibrated verifier
+remain **unachieved proposal goals**, outside the agreed final negative-results
+scope. They are not silently marked complete.
 
 ## Proposal-stage verification
 
@@ -327,7 +336,11 @@ python scripts/analyze_nuscenes_ablation.py
 
 See [the ablation protocol and interpretation](docs/nuscenes_ablation.md) and the committed `ablation.json`, CSV and SVG outputs in the expanded results directory.
 
-The six-action test slice contains eight STOP, six MAINTAIN, one LEFT, and one ACCELERATE label; this imbalance and two-scene test make all figures descriptive. The calibration-split logistic error gate reached test Brier 0.204, ECE 0.249, and failure-detection AUROC 0.680. Across the 64 paired test rows (16 keyframes × 4 conditions), B0 camera-forced error was 78.1% at 100% coverage; B4 conditional verification had 73.4% coverage, 74.5% error among accepted actions, 26.6% BEV trigger rate, and 132 ms mean model-forward latency. That small risk change with reduced coverage is not a convincing improvement. Median camera/BEV forward times were 91/98 ms, and peak allocated GPU memory including the model was 7.39 GB on an RTX 4090.
+**Historical 80-keyframe run (not the expanded final study):** its 16-frame test
+slice contains eight STOP, six MAINTAIN, one LEFT, and one ACCELERATE label.
+That earlier gate reached Brier 0.204, ECE 0.249 and AUROC 0.680. Across its
+64 paired rows, B0 error was 78.1%; B4 accepted 73.4% with 74.5% error and
+26.6% BEV use. Do not pool these numbers with the 364-keyframe study above.
 
 ![Expanded full-mini held-out test accuracy by input condition](results/nuscenes_bev_pilot_full_mini/test_accuracy_by_condition.svg)
 

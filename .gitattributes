@@ -2,3 +2,5 @@
 *.pdf binary
 *.png binary
 *.docx binary
+# Preserve the measured archive's exact bytes for the SHA-256 provenance check.
+results/nuscenes_bev_pilot_full_mini/nuscenes_bev_pilot_scores.csv -text
