@@ -1,7 +1,8 @@
 # Final submission acceptance checklist
 
-Source: the final-project rubric supplied by Aryan in this chat on December 5,
-2026. Deliver exactly three submission items: compiled LaTeX report PDF (50
+Source: the final-project rubric supplied in chat and updated with the Canvas
+instructions shown on December 11, 2026. Deliver exactly three submission items:
+compiled LaTeX report PDF (50
 points), GitHub repository link (30 points), and accessible video link, at most
 120 seconds (20 points). Put repository and video links at the top of the
 report and/or in the Canvas submission text. This is a readiness checklist,
@@ -21,8 +22,10 @@ not a claim that incomplete items have been delivered.
   illustration with the implemented actor-box pilot.
 - [x] Experimental setup, baseline, latency and memory results drafted.
 - [x] Reproducible feature/condition/coverage/verifier/trigger-rate ablations.
-- [x] Traceable score-level qualitative examples and independent interpretation;
-  raw images are unavailable, so visual scene descriptions are not invented.
+- [x] Traceable score-level qualitative examples and independent interpretation.
+- [x] Reconstruct genuine held-out camera/actor-BEV inputs from the official
+  nuScenes mini archive by exact token; commit source/output SHA-256 provenance
+  and avoid invented visual scene descriptions.
 - [x] Quantitative plots and architecture figure available as vector PDFs.
 - [x] Refresh the architecture figure and check label readability at paper size.
 - [x] Complete conclusion, concrete future work and formatted references.
@@ -30,6 +33,8 @@ not a claim that incomplete items have been delivered.
   placeholders, and compile the complete six-page review draft. The real video
   URL is still pending and is explicitly marked in the header.
 - [x] Inspect every review PDF page for clipping, missing glyphs and layout errors.
+- [x] Verify bibliography entries against primary publication pages; correct
+  BEV-InMLLM authorship/venue and DriveLM's ECCV publication metadata.
 - [x] Confirm source claims distinguish proposal, implementation, measurements
   and future work. State two test scenes, weak labels, annotation-derived BEV,
   uncalibrated candidate scores and zero verifier approvals.
@@ -56,6 +61,8 @@ Abstract, contributions, final figures and PDF review are joint work.
 - [x] Both teammates review and make meaningful commits for work actually done.
 - [x] Review staged changes and merge without erasing substantive authorship.
 - [x] Verify the default-branch README, local artifact links and public access.
+- [x] Add a measured-run evidence map, genuine vector outputs, exact replay
+  transcript and artifact-to-paper traceability to the repository documentation.
 
 The pilot keeps the VLM frozen, so there is no full-model training command or
 trained checkpoint to submit. The logistic gate is refitted by evaluation.
@@ -68,7 +75,11 @@ Never describe recorded-score replay as fresh image inference.
 - [x] Storyboard includes pipeline, working local replay and quantitative results.
 - [x] Script includes the negative result and main limitations.
 - [x] Title/end-card assets name the project, GitHub and both teammates.
+- [x] Revise the storyboard for the mandatory real-presenter requirement: at
+  least 60 seconds on camera, face visible, and full name displayed.
 - [ ] Record/edit/export; measure duration and ensure it is at most 120 seconds.
+- [ ] Confirm the final edit contains at least 60 full seconds of real-person
+  on-camera speaking with the presenter's full name visible on screen.
 - [ ] Upload to YouTube Public/Unlisted or accessible Google Drive.
 - [ ] Check viewing permissions from a logged-out or permitted SJSU session.
 - [ ] Place the final accessible link in the report/README/submission text.
@@ -79,11 +90,13 @@ technical accuracy. No live cloud session is required for the demonstration.
 ## Agreed constraints and remaining verification
 
 - Finish the existing negative-results pilot; no new VLM inference or semantic BEV.
-- Internal completion target December 14, 2026 Pacific Time, with December 15
-  as buffer. Exact official Canvas deadline/timezone and page limit need checking.
+- Internal completion target December 14, 2026 Pacific Time. Canvas displays
+  December 15 at 11:59 p.m. as the due date and December 16 at 5:00 p.m. as the
+  hard cutoff; confirm the Canvas account timezone before submission.
 - IEEE conference format, with no invented page cap.
-- Narrated screen recording, target <=115 seconds; both teammates if practical.
-  Final host: unlisted YouTube or accessible Google Drive; real URL pending.
+- Narrated video, target <=115 seconds, with at least 60 seconds of real-person
+  on-camera speaking, face visible, and full name displayed. Final host: unlisted
+  YouTube or accessible Google Drive; real URL pending.
 
 ## Working order
 
@@ -100,8 +113,9 @@ technical accuracy. No live cloud session is required for the demonstration.
   acceptance record `9245fd8`.
 - Authorship preserved: Aryan's report/demo commit `aa736fd`; Harshit's method,
   results, provenance and integration commits remain separate in history.
-- Verification: 23 unit/integration tests pass; CPU replay succeeds; all 38
-  relative README links resolve; report source builds to a six-page PDF.
-- Still open: final video recording/upload/permission check, real video URL in
-  report and README, final PDF rebuild, exact Canvas deadline confirmation and
+- Verification: 26 unit/integration tests pass; CPU replay succeeds; local
+  Markdown links resolve; report source builds to a visually inspected six-page
+  PDF with genuine qualitative evidence.
+- Still open: final on-camera video recording/upload/permission check, real video
+  URL in report and README, final PDF rebuild, Canvas timezone confirmation and
   submission. These items must not be marked complete until performed.

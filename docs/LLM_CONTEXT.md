@@ -1,5 +1,30 @@
 # CrossViewGuard: authoritative LLM handoff
 
+## December 12 rubric and evidence update
+
+- Canvas displays a due date of **December 15, 2026 at 11:59 p.m.** and a hard
+  cutoff of **December 16 at 5:00 p.m.** Confirm the Canvas account timezone.
+- The video must be at most two minutes and include at least one full minute of
+  a real person speaking on camera, face clearly visible, with full name shown.
+  `video/script_and_storyboard.md` now keeps a presenter visible for about 102
+  seconds and uses picture-in-picture evidence rather than passive slide reading.
+- `docs/measured_run_evidence.md` maps every main result to committed JSON/CSV,
+  includes the exact CPU replay transcript, and embeds five genuine vector
+  evidence figures. Controlled camera corruptions remain explicitly labeled.
+- `scripts/export_nuscenes_evidence.py` reconstructs two genuine held-out input
+  cases from the official nuScenes v1.0-mini archive. The wrong-agreement and
+  correct-camera panels are committed under `docs/assets/evidence/`; their
+  provenance JSON pins the 4,168,148,189-byte archive, all 12 source JPEGs,
+  annotation tokens, frozen score CSV and outputs with SHA-256. This is a
+  preprocessing reconstruction joined to recorded scores, not fresh inference.
+- The README now foregrounds the real 364-keyframe nuScenes/Qwen run and no
+  longer contains the sentence describing when either teammate joined.
+- All eight bibliography entries were checked against primary publication
+  pages. BEV-InMLLM authorship/venue and DriveLM's ECCV metadata were corrected.
+- A fresh December 12 audit verified the score SHA-256, reproduced the CPU demo,
+  passed all 26 tests, rebuilt the IEEE PDF, and visually inspected every page.
+  The PDF remains a review draft only because the hosted video URL is pending.
+
 ## December 9 final-integration status
 
 - Aryan's report/demo commit `aa736fd` was reviewed and merged without
@@ -7,7 +32,7 @@
 - Harshit's follow-up commit `79c2193` corrects the recorded-score provenance,
   identifies the original score-archive commit, refreshes the repository map,
   and adds a regression test for the evidence SHA-256.
-- `PYTHONPATH=src python3 -m unittest discover -s tests -v` passes all 23 tests,
+- `PYTHONPATH=src python3 -m unittest discover -s tests -v` passes all 26 tests,
   including independent archive-tampering and split/accounting regressions.
 - `python3 scripts/run_local_demo.py` reproduces the 364-keyframe results and
   central negative finding without a GPU or fresh VLM inference.
@@ -15,11 +40,10 @@
   plots and architecture diagram are vector graphics. The committed PDF remains
   a review draft only because the final hosted video URL is not yet available.
 - The integrated history is on public default branch `main`, including
-  acceptance record `9245fd8`; PR #1 is recorded by GitHub as merged. All 38
-  relative links in the main README
-  resolve to committed files.
-- Remaining human-dependent work: confirm the exact Canvas deadline/timezone
-  and any page limit; record and upload the <=2-minute narrated demo; verify its
+  acceptance record `9245fd8`; PR #1 is recorded by GitHub as merged. All 47
+  relative links in the current main README resolve to local files.
+- Remaining human-dependent work: confirm the Canvas account timezone; record
+  and upload the <=2-minute on-camera demo; verify its
   public/SJSU viewing permission; insert that URL into the report and README;
   rebuild/inspect the final PDF; then submit the PDF, repository URL and video
   URL. No new model experiment is required for the agreed final scope.
@@ -39,7 +63,8 @@ Use this document when a new coding or writing agent takes over the project. Rea
 - **Course track:** Research Track
 - **Research lane:** Safety and Evaluation, supported by BEV/fusion and driving VLMs
 - **Immediate presentation:** Dec 3, 2026, four minutes for this two-person team
-- **Final deadline:** Dec 15, 2026, according to the team's current course information
+- **Final deadline:** Canvas displays Dec 15, 2026 at 11:59 p.m.; hard cutoff
+  Dec 16 at 5:00 p.m. Confirm the account timezone before submission.
 
 ## Course deliverables and grading
 
@@ -47,7 +72,10 @@ The final submission totals 100 points:
 
 1. **Conference-style LaTeX report PDF — 50 points.** It needs title/authors/links, a 150–250-word abstract, introduction and contributions, related work, methodology and mathematical/system details, experiments and ablations, resource profiling, failure/negative analysis, conclusion/future work, and references. Architecture diagrams and plots must be vector graphics.
 2. **GitHub repository and individual contribution history — 30 points.** The repository must be public or shared with `kaikai.liu@sjsu.edu`, have a clear README and reproducible setup/inference/evaluation instructions, and show meaningful real commits by both teammates.
-3. **Accessible video demo — 20 points.** Maximum two minutes; YouTube public/unlisted or accessible Google Drive; it must pitch the project and show working or visual results.
+3. **Accessible video demo — 20 points.** Maximum two minutes; at least one full
+   minute must show a real presenter speaking on camera with a clear face and
+   displayed full name. Host on public/unlisted YouTube or accessible Google
+   Drive; pitch the project and show working or visual results.
 
 The separate Dec 3 presentation is four minutes. It should cover problem/application, landscape/baselines, method, controlled evidence, resource tradeoffs, negative findings, and limitations. Both names must be on slide 1.
 
@@ -140,6 +168,10 @@ The project initially had proposal-stage material and no completed backend exper
 12. The SVG summarizer was found to contain old hard-coded 16-frame plot labels. It was fixed to derive test frame/scene counts and B4 risk dynamically, and the expanded plots were regenerated.
 13. CSV counts, split disjointness, JSON parsing, SVG XML, Git paths, authorship, and tests were checked before pushing to `main`.
 14. The GPU pod was stopped and verified at $0/hour. Its ephemeral dataset and model cache no longer exist.
+15. On December 12, the official mini archive was downloaded again locally to
+    reconstruct exact held-out inputs by sample token. No VLM inference was
+    rerun; the resulting images are traceable qualitative context for the frozen
+    score rows and are covered by a provenance-hash regression.
 
 ## Verified expanded results
 

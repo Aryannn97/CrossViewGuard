@@ -24,7 +24,7 @@ class Figure:
         FIG.mkdir(exist_ok=True)
         self.path = FIG / name
         self.pdf = Canvas(str(self.path.with_suffix(".pdf")), pagesize=(width, height),
-                          pageCompression=1, pdfVersion=(1, 5))
+                          pageCompression=1, pdfVersion=(1, 5), invariant=1)
         self.pdf.setTitle("CrossViewGuard " + name)
         self.svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}pt" height="{height}pt" viewBox="0 0 {width} {height}">',
                     '<rect width="100%" height="100%" fill="white"/>']
@@ -145,6 +145,28 @@ def sweep():
     f.line(125,177,140,177,AMBER,2);f.text(144,180,'Accepted error',8);f.save()
 
 
+def failure_cases():
+    cases=json.loads((RESULTS/'failure_cases.json').read_text())['cases']
+    labels={
+        'triggered_wrong_agreement':'Wrong camera--BEV agreement',
+        'untriggered_wrong_camera':'Low-risk camera error',
+        'triggered_correct_camera':'Correct camera action rejected',
+    }
+    f=Figure('failure_cases',252,213)
+    f.text(8,12,'Deterministic held-out score records',9,bold=True)
+    for i,row in enumerate(cases):
+        y=23+i*60
+        f.rect(7,y,238,52,'#f8fafc','#cbd5e1')
+        f.text(13,y+12,labels[row['case']],8.5,bold=True)
+        f.text(13,y+25,f"{row['corruption'].replace('_',' ')} | proxy: {row['label']}",7.7,color=GRAY)
+        f.text(13,y+39,f"Camera: {row['camera_action']}  {row['camera_confidence']:.3f}",7.7)
+        f.text(121,y+39,f"BEV: {row['bev_action']}  {row['bev_confidence']:.3f}",7.7)
+        outcome=f"risk {row['fitted_risk']:.3f} | {'trigger' if row['trigger'] else 'no trigger'} | {row['b4_outcome']}"
+        f.text(13,y+49,outcome,7.7,color=AMBER if row['b4_outcome']=='ABSTAIN' else TEAL,bold=True)
+    f.text(8,208,'Confidence/risk values are replayed from frozen test scores.',7.5,color=GRAY)
+    f.save()
+
+
 if __name__=='__main__':
-    architecture();accuracy();feature();sweep()
-    print('Regenerated four vector PDF/SVG figures from recorded evidence.')
+    architecture();accuracy();feature();sweep();failure_cases()
+    print('Regenerated five vector PDF/SVG figures from recorded evidence.')

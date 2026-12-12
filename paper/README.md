@@ -18,8 +18,8 @@ tectonic -X compile paper/main.tex --outdir paper/build
 If `tectonic` is not on `PATH`, use any standard LaTeX installation that
 provides `IEEEtran`, `amsmath`, `booktabs`, `graphicx`, `hyperref` and `xcolor`.
 
-To regenerate the four report-sized vector PDF/SVG figures from the recorded
-JSON, install the optional report dependency and run:
+To regenerate the five evidence PDF/SVG figures from the recorded JSON, install
+the optional report dependency and run:
 
 ```bash
 python -m pip install -r requirements-report.txt
@@ -30,7 +30,22 @@ This does not run a model. The main demo and tests require no reportlab/GPU
 packages. `figures/architecture.svg` and the PDF share the same drawing code.
 `docs/assets/crossviewguard_architecture.svg` mirrors the current architecture;
 the older PNG and its legacy generator preserve proposal artwork and are not
-used in the report or video plan.
+used in the report or video plan. Four vector figures and one genuine nuScenes
+input panel appear in the six-page report; `figures/failure_cases.svg` provides
+an additional score-level diagnostic for the README/video evidence package.
+
+The qualitative input panel is regenerated separately from the official
+nuScenes v1.0-mini archive and the frozen score CSV:
+
+```bash
+python scripts/export_nuscenes_evidence.py \
+  --dataset-root /path/to/extracted/nuscenes-mini \
+  --archive /path/to/v1.0-mini.tgz
+```
+
+This command reruns deterministic preprocessing, not VLM inference. It records
+the archive, every source camera JPEG, annotation tokens and exported-image
+hashes in `docs/assets/evidence/provenance.json`.
 
 Failure records can be regenerated with
 `python scripts/extract_failure_cases.py`; their full IDs and declared selection

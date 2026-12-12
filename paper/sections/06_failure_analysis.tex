@@ -22,37 +22,36 @@ therefore support method diagnosis, not deployment, collision avoidance, or
 a general safety claim.
 
 \subsection{Traceable failure records}
-Table~\ref{tab:cases} shows exported-score examples chosen by a declared rule:
-sort test sample identifiers and select the first row satisfying each of
-three predicates (triggered wrong agreement, untriggered wrong camera, and
-triggered correct camera). The first two records are the same frame under
-different conditions. A low-risk decision can still be wrong, while a correct
-camera decision can be rejected because the verifier is unconfident. These are
-score-level qualitative examples; the raw scene images are not in the
-repository, so no visual scene narrative or causal label audit is inferred.
+We export three score rows using a declared deterministic rule: the first
+triggered wrong agreement, untriggered wrong camera, and triggered correct
+camera after sorting test identifiers. The first two are the same frame under
+blurred and clean conditions, showing that a low-risk decision can still be
+wrong; the third shows a correct camera decision rejected by an unconfident
+verifier. Full values remain in the committed failure-case JSON/CSV.
 
-\begin{table}[t]
-\centering
-\caption{Deterministically selected score records. Frame IDs use six leading
-characters; full records are in the failure-case JSON/CSV. ACC means
-ACCELERATE, MNT means MAINTAIN; C/B denote camera/BEV.}
-\label{tab:cases}
-\begin{tabular}{llll}
-\toprule
-Frame / input & Proxy & C / B & B4\\
-\midrule
-050b2d / blur & STOP & ACC / ACC & Abstain\\
-050b2d / clean & STOP & MNT / ACC & Accept\\
-1ddf7a / blur & ACC & ACC / ACC & Abstain\\
-\bottomrule
-\end{tabular}
-\end{table}
+After the run, the exact source inputs for the wrong-agreement row were
+reconstructed by sample token from the official nuScenes mini archive.
+Figure~\ref{fig:genuine-failure} shows that genuine input. We do not infer a
+causal scene story or claim that the weak proxy is the uniquely safe action.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../docs/assets/evidence/050b2d9c4bb647b7ab4ee94bdb538e1d_gaussian_blur_input_pair.png}
+  \caption{Genuine held-out nuScenes input for the deterministically selected
+  wrong-agreement record. The six-camera mosaic is degraded with the pilot's
+  radius-3.5 Gaussian blur; the actor-box BEV is reconstructed from current
+  nuScenes 3D annotations. The proxy is STOP, while the frozen camera/BEV
+  predictions are both ACCELERATE (.214/.236). The visualization reruns
+  preprocessing, not VLM inference; source and output hashes are committed.}
+  \label{fig:genuine-failure}
+\end{figure}
 
 For the first record, camera/BEV confidences are .214/.236 and fitted risk is
 .663, just above the .660 routing threshold. The clean version has risk .611
 and is accepted despite its error. In the third record the camera is correct,
 but BEV confidence .309 still fails the .6 requirement. These values can be
-regenerated without accessing the unavailable source images.
+regenerated from the recorded scores without accessing images; reproducing the
+visual panel additionally requires the official nuScenes mini archive.
 
 \subsection{Observed mechanisms and causal limits}
 At the selected threshold B4 is algebraically equivalent, on every test row,

@@ -14,10 +14,12 @@ Negative-Results Study of Conditional BEV Verification for Driving VLMs*.
 - [LaTeX source and build instructions](paper/README.md).
 - [Independent failure analysis](docs/pilot_failure_analysis.md) and
   [traceable score records](results/nuscenes_bev_pilot_full_mini/failure_cases.json).
-- [Narration script/storyboard](video/script_and_storyboard.md): target 1:55;
-  recording and accessible YouTube/Google Drive link are pending.
-- [Agreed scope and dates](docs/final_delivery_plan.md): internal target December
-  14, 2026 Pacific Time; exact official Canvas deadline/page limit unverified.
+- [On-camera video script/storyboard](video/script_and_storyboard.md): target
+  1:55, with at least one minute of a real presenter speaking on camera, face
+  visible and full name displayed; recording and accessible hosting are pending.
+- [Agreed scope and dates](docs/final_delivery_plan.md): Canvas due December 15,
+  2026 at 11:59 p.m.; hard cutoff December 16 at 5:00 p.m. The Canvas account
+  timezone should still be checked before submission.
 - [Submission audit](docs/submission_audit.md): verified checks,
   provenance correction, and remaining human/publication steps.
 
@@ -35,11 +37,84 @@ semantic-BEV expansion is planned for this final submission.
 | Supporting technical area | BEV/Fusion and vision-language models for autonomous driving |
 | Project type | Two-person, research-oriented, evidence-driven semester project |
 
-The original proposal and September 2026 commits were created by Aryan before Harshit joined the project. The proposal files preserve that original context; this README reflects the current team.
-
 ## Abstract
 
 Driving vision-language models (VLMs) can return plausible decisions when camera inputs are blurred, dark, blocked, or missing. CrossViewGuard studies whether a bird's-eye-view (BEV) representation can serve as an on-demand second opinion, with abstention when evidence is weak. The proposed design uses a camera VLM, an error-risk gate, and a separate BEV action score. The current implementation is a limited pilot: frozen Qwen2.5-VL-3B inference on nuScenes-mini camera mosaics and an annotation-derived actor-box BEV, with weak future-motion proxy labels and controlled camera corruptions. Its fitted risk gate did not produce a reliable calibrated system, and the actor-only BEV performed poorly. The results are exploratory and do not support a safety claim; a mapped semantic BEV, larger scene-disjoint evaluation, and probability-calibration improvements remain open work.
+
+## Measured run evidence
+
+The figures below come from the committed **364-keyframe nuScenes-mini run**
+with frozen Qwen2.5-VL-3B scores. They are regenerated from
+`results/nuscenes_bev_pilot_full_mini/`; they are not the synthetic demo.
+Camera degradations (blur, low light, and front-camera blackout) are controlled
+synthetic corruptions applied to real nuScenes images. The actor-box BEV uses
+real nuScenes annotations but is not a camera-derived perception output.
+
+### Implemented inference and replay path
+
+![Implemented camera/BEV inference and CPU replay architecture](paper/figures/architecture.svg)
+
+### Held-out input accuracy
+
+![Held-out accuracy across clean, degraded-camera, and actor-BEV inputs](paper/figures/accuracy.svg)
+
+### Gate feature ablation
+
+![Failure-detection AUROC for risk-gate feature subsets](paper/figures/feature_ablation.svg)
+
+### Trigger-rate, coverage, error, and latency trade-off
+
+![Validation-selected routing sweep on the held-out test split](paper/figures/trigger_sweep.svg)
+
+### Genuine held-out input examples
+
+These are reconstructed from the official nuScenes v1.0-mini files using the
+same repository preprocessing functions, then joined to the frozen recorded
+score rows. They are not AI-generated scene illustrations and they are not a
+fresh inference rerun. SHA-256 hashes for every source JPEG and output are in
+[`docs/assets/evidence/provenance.json`](docs/assets/evidence/provenance.json).
+
+**Recorded wrong agreement:** proxy `STOP`; camera `ACCELERATE`; actor-box BEV
+`ACCELERATE`; final policy `ABSTAIN`.
+
+![Genuine nuScenes camera mosaic and actor-box BEV for a recorded wrong agreement](docs/assets/evidence/050b2d9c4bb647b7ab4ee94bdb538e1d_gaussian_blur_evidence.png)
+
+**Recorded correct clean-camera classification:** proxy and camera both
+`MAINTAIN`; actor-box BEV `ACCELERATE`.
+
+![Genuine nuScenes camera mosaic and actor-box BEV for a recorded correct camera classification](docs/assets/evidence/ed2e7d24f2ad41abb3d37cd9a0ca8e89_clean_evidence.png)
+
+Fresh CPU replay on December 12, 2026 produced the following summary after
+verifying the recorded-score SHA-256:
+
+```text
+CrossViewGuard | OFFLINE SCORE REPLAY
+Recorded Qwen scores; no new VLM inference; no vehicle safety claim.
+Source: 364 keyframes / 10 scenes; test: 73 keyframes / 2 scenes.
+
+Policy                              Coverage  Accepted error   BEV use
+B0 camera forced                      100.0%           75.0%      0.0%
+B1 confidence-only abstention          88.0%           75.5%      0.0%
+B2 BEV-only                           100.0%           90.4%    100.0%
+B3 always-on agreement                  0.0%       undefined    100.0%
+B4 conditional verification            78.1%           71.5%     21.9%
+
+BEV approvals: 0/64 triggered cases.
+Wrong camera-BEV agreements: 41/45 triggered agreements.
+Matched 78.1% coverage: confidence-only error 73.2%; gate error 71.5%.
+```
+
+Reproduce that evidence locally with:
+
+```bash
+python scripts/verify_recorded_provenance.py
+python scripts/run_local_demo.py
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+The current verification result is **26/26 tests passing**. See the
+[measured-run evidence map](docs/measured_run_evidence.md) for provenance,
+artifact-to-paper traceability, and deterministic failure examples.
 
 ## Research question
 
@@ -263,7 +338,9 @@ Dataset starting points are the [DriveBench QA annotations](https://huggingface.
 - [x] Reproducible post-hoc feature, condition, matched-coverage, verifier and trigger-rate ablations
 - [x] Final-scope ablations and complete IEEE report review draft (team approval pending)
 - [x] Exploratory real VLM inference, real-data pilot metrics, and RTX 4090 profiling
-- [ ] Reviewed report with real video URL, and final narrated video of at most two minutes
+- [ ] Reviewed report with real video URL, and final video of at most two minutes
+  containing at least one minute of real-person on-camera speaking with a visible
+  face and displayed full name
 - [x] Report/demo branch merged into `main`; public default-branch links checked
 
 Temperature scaling, semantic/map-aware BEV, and a reliably calibrated verifier

@@ -6,14 +6,18 @@ Aryan supplied the following decisions on December 5, 2026:
 - No fresh VLM inference, paid GPU run, semantic-BEV expansion or replacement
   experiment. Local replay and clearly labeled synthetic demonstrations are in scope.
 - Internal completion target: **December 14, 2026, Pacific Time**. December 15
-  remains an emergency buffer. No time of day was specified for the internal target.
-- The team currently understands the course deadline as December 15, but the
-  official Canvas time/timezone and any page limit remain unverified.
+  remains an emergency buffer.
+- Canvas displays a due date of **Tuesday, December 15, 2026 at 11:59 p.m.**
+  and a hard cutoff of **Wednesday, December 16, 2026 at 5:00 p.m.** Verify the
+  Canvas account timezone before relying on those displayed times. No report
+  page limit is stated in the supplied final-project instructions.
 - Use IEEE conference LaTeX, all rubric sections, and vector diagrams/plots.
   Do not infer a page cap from another conference's publication rules.
-- Prepare a narrated screen recording no longer than **1 minute 55 seconds**.
-  Both teammates should speak briefly if practical. Host on unlisted YouTube or
-  accessible Google Drive after recording and permission checks.
+- Prepare a narrated video no longer than **1 minute 55 seconds**. At least one
+  full minute must show a real presenter speaking on camera with a clearly
+  visible face and full name displayed. Use picture-in-picture, genuine terminal
+  replay, and measured figures rather than passive slide reading. Host on
+  unlisted YouTube or accessible Google Drive after permission checks.
 
 ## Prepared in this checkout
 
@@ -31,8 +35,8 @@ fake hosted link is supplied.
 
 ## Actions remaining for people
 
-1. Check the actual Canvas assignment for deadline/timezone and any page limit.
-   Record the exact text and assignment URL in this document after verification.
+1. Confirm the Canvas account timezone and retain the displayed deadline/hard
+   cutoff above in the team's submission checklist.
 2. Aryan and Harshit read/review their sections, figures and limitations. Verify
    the contribution record against work actually performed and reviewed.
 3. Record narration/screen capture using the script, measure the exported file
