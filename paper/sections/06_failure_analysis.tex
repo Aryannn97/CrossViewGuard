@@ -34,17 +34,17 @@ reconstructed by sample token from the official nuScenes mini archive.
 Figure~\ref{fig:genuine-failure} shows that genuine input. We do not infer a
 causal scene story or claim that the weak proxy is the uniquely safe action.
 
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=\columnwidth]{../docs/assets/evidence/050b2d9c4bb647b7ab4ee94bdb538e1d_gaussian_blur_input_pair.png}
-  \caption{Genuine held-out nuScenes input for the deterministically selected
-  wrong-agreement record. The six-camera mosaic is degraded with the pilot's
-  radius-3.5 Gaussian blur; the actor-box BEV is reconstructed from current
-  nuScenes 3D annotations. The proxy is STOP, while the frozen camera/BEV
-  predictions are both ACCELERATE (.214/.236). The visualization reruns
-  preprocessing, not VLM inference; source and output hashes are committed.}
+  \includegraphics[width=0.98\textwidth]{../docs/assets/evidence/050b2d9c4bb647b7ab4ee94bdb538e1d_result_case_study.png}
+  \caption{Result-oriented trace for one genuine held-out nuScenes frame. The
+  clean mosaic, radius-3.5 Gaussian-blur condition, and current actor-box BEV
+  are reconstructed from official dataset files. The clean camera error is
+  accepted; blur changes the recorded action and raises fitted risk above the
+  routing threshold; the agreeing BEV remains wrong and too unconfident, so the
+  final policy abstains. Predictions are frozen recorded scores, not a rerun.}
   \label{fig:genuine-failure}
-\end{figure}
+\end{figure*}
 
 For the first record, camera/BEV confidences are .214/.236 and fitted risk is
 .663, just above the .660 routing threshold. The clean version has risk .611

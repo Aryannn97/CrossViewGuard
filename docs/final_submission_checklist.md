@@ -30,7 +30,7 @@ not a claim that incomplete items have been delivered.
 - [x] Refresh the architecture figure and check label readability at paper size.
 - [x] Complete conclusion, concrete future work and formatted references.
 - [x] Enable bibliography, resolve citations/cross-references, remove prose handoff
-  placeholders, and compile the complete six-page review draft. The real video
+  placeholders, and compile the complete seven-page review draft. The real video
   URL is still pending and is explicitly marked in the header.
 - [x] Inspect every review PDF page for clipping, missing glyphs and layout errors.
 - [x] Verify bibliography entries against primary publication pages; correct
@@ -63,6 +63,8 @@ Abstract, contributions, final figures and PDF review are joint work.
 - [x] Verify the default-branch README, local artifact links and public access.
 - [x] Add a measured-run evidence map, genuine vector outputs, exact replay
   transcript and artifact-to-paper traceability to the repository documentation.
+- [x] Replace the small qualitative panel with a full-width, readable genuine
+  nuScenes clean/blur/actor-BEV case study and recorded decision trace.
 
 The pilot keeps the VLM frozen, so there is no full-model training command or
 trained checkpoint to submit. The logistic gate is refitted by evaluation.
@@ -114,7 +116,7 @@ technical accuracy. No live cloud session is required for the demonstration.
 - Authorship preserved: Aryan's report/demo commit `aa736fd`; Harshit's method,
   results, provenance and integration commits remain separate in history.
 - Verification: 26 unit/integration tests pass; CPU replay succeeds; local
-  Markdown links resolve; report source builds to a visually inspected six-page
+  Markdown links resolve; report source builds to a visually inspected seven-page
   PDF with genuine qualitative evidence.
 - Still open: final on-camera video recording/upload/permission check, real video
   URL in report and README, final PDF rebuild, Canvas timezone confirmation and

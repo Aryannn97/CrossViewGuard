@@ -96,7 +96,7 @@ rerun. Exact source filenames and SHA-256 hashes are recorded in
 
 ### Recorded wrong agreement under blur
 
-![Genuine nuScenes blur input and actor-box BEV for the recorded wrong-agreement case](assets/evidence/050b2d9c4bb647b7ab4ee94bdb538e1d_gaussian_blur_evidence.png)
+![Genuine nuScenes clean/blur/BEV inputs and recorded routing trace for the wrong-agreement case](assets/evidence/050b2d9c4bb647b7ab4ee94bdb538e1d_result_case_study.png)
 
 The future-motion proxy is `STOP`, while both recorded branches predict
 `ACCELERATE`. CrossViewGuard abstains because this row exceeds the fitted risk

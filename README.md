@@ -77,7 +77,7 @@ fresh inference rerun. SHA-256 hashes for every source JPEG and output are in
 **Recorded wrong agreement:** proxy `STOP`; camera `ACCELERATE`; actor-box BEV
 `ACCELERATE`; final policy `ABSTAIN`.
 
-![Genuine nuScenes camera mosaic and actor-box BEV for a recorded wrong agreement](docs/assets/evidence/050b2d9c4bb647b7ab4ee94bdb538e1d_gaussian_blur_evidence.png)
+![Genuine nuScenes clean/blur/BEV case study with recorded conditional decision trace](docs/assets/evidence/050b2d9c4bb647b7ab4ee94bdb538e1d_result_case_study.png)
 
 **Recorded correct clean-camera classification:** proxy and camera both
 `MAINTAIN`; actor-box BEV `ACCELERATE`.

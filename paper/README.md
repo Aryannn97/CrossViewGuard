@@ -30,9 +30,11 @@ This does not run a model. The main demo and tests require no reportlab/GPU
 packages. `figures/architecture.svg` and the PDF share the same drawing code.
 `docs/assets/crossviewguard_architecture.svg` mirrors the current architecture;
 the older PNG and its legacy generator preserve proposal artwork and are not
-used in the report or video plan. Four vector figures and one genuine nuScenes
-input panel appear in the six-page report; `figures/failure_cases.svg` provides
-an additional score-level diagnostic for the README/video evidence package.
+used in the report or video plan. Four vector figures and one full-width,
+result-oriented nuScenes case study appear in the seven-page report. The case
+study enlarges the genuine clean camera mosaic, corrupted mosaic, actor-box BEV
+and recorded decision trace; `figures/failure_cases.svg` provides an additional
+score-level diagnostic for the README/video evidence package.
 
 The qualitative input panel is regenerated separately from the official
 nuScenes v1.0-mini archive and the frozen score CSV:

@@ -84,9 +84,10 @@ B0/B4 terminal rows, and `paper/figures/feature_ablation.pdf`. Large overlays:
 ## 1:29-1:47 - Negative result and diagnosis (18 seconds on camera)
 
 Visual: presenter remains visible beside
-`docs/assets/evidence/050b2d9c4bb647b7ab4ee94bdb538e1d_gaussian_blur_evidence.png`.
+`docs/assets/evidence/050b2d9c4bb647b7ab4ee94bdb538e1d_result_case_study.png`.
 Label it `OFFICIAL nuScenes INPUT + FROZEN RECORDED SCORES`; zoom from the real
-blurred camera mosaic to the actor-box BEV, then to the incorrect actions.
+clean mosaic to the blurred condition, the actor-box BEV, and the recorded
+decision trace.
 
 > The important result is zero approvals among 64 triggered cases. Camera and
 > BEV agreed 45 times, but 41 agreements were wrong. The apparent benefit came

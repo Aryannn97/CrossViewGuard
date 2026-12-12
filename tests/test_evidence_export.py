@@ -41,6 +41,9 @@ class EvidenceExportTests(unittest.TestCase):
             for relative_path, expected in case["outputs"].items():
                 actual = hashlib.sha256((ROOT / relative_path).read_bytes()).hexdigest()
                 self.assertEqual(actual, expected, relative_path)
+        study = provenance["result_case_study"]
+        actual = hashlib.sha256((ROOT / study["output"]).read_bytes()).hexdigest()
+        self.assertEqual(actual, study["sha256"], study["output"])
 
 
 if __name__ == "__main__":

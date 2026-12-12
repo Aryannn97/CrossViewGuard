@@ -36,9 +36,11 @@
   including independent archive-tampering and split/accounting regressions.
 - `python3 scripts/run_local_demo.py` reproduces the 364-keyframe results and
   central negative finding without a GPU or fresh VLM inference.
-- The six-page IEEE report builds from source with Tectonic; its quantitative
-  plots and architecture diagram are vector graphics. The committed PDF remains
-  a review draft only because the final hosted video URL is not yet available.
+- The seven-page IEEE report builds from source with Tectonic; its quantitative
+  plots and architecture diagram are vector graphics. A full-width genuine
+  nuScenes failure case keeps the clean/blur/BEV decision trace readable at
+  paper size. The committed PDF remains a review draft only because the final
+  hosted video URL is not yet available.
 - The integrated history is on public default branch `main`, including
   acceptance record `9245fd8`; PR #1 is recorded by GitHub as merged. All 47
   relative links in the current main README resolve to local files.

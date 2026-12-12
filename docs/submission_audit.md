@@ -2,7 +2,7 @@
 
 ## Verdict
 
-The experiment, analyses, CPU demonstration and six-page report review draft
+The experiment, analyses, CPU demonstration and seven-page report review draft
 exist. The project is **not yet fully submitted or publication-ready**. This
 audit does not certify a video, final team approval or Canvas delivery.
 
@@ -25,7 +25,7 @@ work are on `main`. These audit fixes were first prepared on branch
   match the manifest.
 - Regenerated the four report figures successfully; their SVG content was
   unchanged. Discarded PDF timestamp-only changes from this validation run.
-- Inspected all six pages of the committed review PDF. Sections, equations,
+- Inspected all seven pages of the committed review PDF. Sections, equations,
   vector figures and references are present without visible clipping. The
   pending-video text is real and remains a submission blocker.
 - Independently rebuilt the current manuscript successfully with Tectonic.
@@ -40,8 +40,9 @@ work are on `main`. These audit fixes were first prepared on branch
   token. The evidence manifest pins the archive, all 12 source camera JPEGs,
   annotation tokens, frozen score archive and exported visuals with SHA-256.
 - Visually inspected the genuine wrong-agreement and correct-camera panels.
-  The report now includes a genuine camera/actor-BEV failure input, clearly
-  labeled as a preprocessing reconstruction joined to frozen model scores.
+  The report now includes a full-width, result-oriented camera/actor-BEV case
+  study with a legible recorded decision trace, clearly labeled as a
+  preprocessing reconstruction joined to frozen model scores.
 
 ## Corrections prepared by this audit
 
