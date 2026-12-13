@@ -27,15 +27,24 @@ was performed for the post-hoc analyses in this report.
 The contributions are:
 \begin{itemize}
   \item A reproducible, scene-disjoint evaluation connecting four camera
-  conditions, independently scored actor-box BEV, five routing baselines, and
+  conditions, an independently scored actor-box BEV, five routing baselines, and
   forward-time cost accounting on 364 keyframes.
-  \item A calibration-fit feature analysis showing that confidence plus the
-  top-two margin reaches 0.718 test failure AUROC, close to 0.722 for all four
-  gate features; reliable probability calibration is not achieved.
-  \item A concrete verifier diagnosis: zero approvals among 64 triggered test
-  rows, with 41 wrong predictions among 45 camera--BEV agreements. The observed
-  B4 selection benefit is attributable to abstention, not BEV correction.
+  \item A diagnosis of why the verifier never approves a triggered case. No recorded confidence in
+  any split reaches the policy's fixed 0.600 requirement, so zero of 64
+  triggered test rows are approved; and on the 45 triggered rows where the two
+  branches do agree, 41 agreements are wrong. Agreement is therefore not a
+  usable reliability signal in this configuration.
+  \item A disaggregation of the held-out split showing that a single aggregate
+  accuracy conceals two very different regimes, together with a measured
+  calibration-to-test label-prior shift. These bound what the pilot's absolute
+  numbers can support.
+  \item A matched-coverage comparison with an exact paired test, showing the
+  observed selection benefit over confidence-only abstention is four errors in
+  228 and is not statistically distinguishable from chance.
+  \item Concrete, inspectable mechanisms behind the negative result, including a
+  single prompt shared by both modalities that misdescribes the rendered BEV
+  layout, and the absence of any ego-state input, reported as candidate causes
+  rather than proven ones.
   \item A CPU-only replay and traceable failure records that separate measured
-  VLM scores from synthetic demonstrations, and distinguish observed mechanisms
-  from explanations requiring further experiments.
+  VLM scores from synthetic demonstrations.
 \end{itemize}

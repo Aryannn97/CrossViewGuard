@@ -1,133 +1,70 @@
-# CrossViewGuard two-minute video plan
+# CrossViewGuard: 2-minute video script (final)
 
-**Target duration: 1:55 (115 seconds).** The course hard limit is 2:00.
-The final edit must contain at least **60 full seconds of a real person speaking
-on camera**, with the presenter's face clearly visible and full name displayed.
-This plan keeps a presenter visible for approximately 102 seconds, including
-picture-in-picture segments, so small edits do not violate the rule.
+**Target 1:50. Hard limit 2:00.** About 255 spoken words at a relaxed ~140 wpm.
+**Full-face, full-screen time: 0:00-0:45 and 1:28-1:50 = 67 seconds.**
+That clears the 60-second rule without counting any picture-in-picture.
 
-Use the recorded nuScenes/Qwen evidence throughout. The terminal replay is real
-CPU execution over frozen model scores; say that plainly. Do not show stock road
-footage or generated scenes as if they were experiment inputs.
+Every number below matches the final report. Every image shown is a genuine
+nuScenes input or a figure generated from recorded scores.
 
-## Recording layout
+## Before you record
 
-- Record one presenter at 1080p in a quiet, well-lit location; frame head and
-  shoulders and look at the camera rather than reading from the screen.
-- Keep a lower third visible during every face-camera segment:
-  `Full Name | CrossViewGuard`. If speakers switch, change the displayed name.
-- For evidence segments, keep the presenter in a large picture-in-picture box
-  occupying roughly 25-30% of the frame; do not reduce the face to a tiny icon.
-- Use genuine terminal capture plus the committed vector figures. Animate a
-  crop or highlight, not a sequence of static full-screen slides.
-- Record both teammates if practical. If only one teammate records, that person
-  may deliver the complete script, but both authors remain credited on the end card.
+- 1080p, face lit from the front (window or lamp behind the camera, never behind you).
+- Frame head and shoulders, eyes on the lens, not the screen.
+- Lower third on screen the whole time you are visible: **Harshit Jangam | CrossViewGuard | SJSU CMPE 249**.
+  If Aryan speaks any part, swap the name for his segment.
+- Read the script twice out loud with a timer before recording. If you run over 1:55, cut the line marked *(cut first)*.
+- Record the face segments and the screen segments separately; it makes editing far easier.
 
-## 0:00-0:05 - Visual hook (5 seconds, face optional)
+---
 
-Visual: `video/title.svg`. Brief sound cue or quick zoom into `41 / 45`.
+## 0:00-0:08 | Cold open (full face)
 
-Spoken line:
+**Screen:** you, full screen. At 0:05 a single caption pops in: `41 of 45 agreements were wrong`.
 
-> Two models can agree and still be wrong.
+> Two AI models looked at the same street, agreed on what the car should do, and were both wrong. That happened forty-one times out of forty-five.
 
-## 0:05-0:38 - Problem and research question (33 seconds on camera)
+## 0:08-0:45 | The problem and the idea (full face)
 
-Visual: presenter full screen. Display the presenter's full name. Briefly hold up
-or point to two labels added in editing: `CAMERA VIEW` and `BIRD'S-EYE VIEW`.
+**Screen:** you, full screen. Two small labels slide in beside you as you say them: `CAMERA VIEW`, `BIRD'S-EYE VIEW`.
 
-> Driving vision-language models can give plausible actions even when cameras
-> are blurred, dark, or missing. We built CrossViewGuard to test a simple idea:
-> accept low-risk camera decisions, ask a bird's-eye-view branch to verify
-> high-risk cases, and abstain when the two views cannot support the same action.
-> Our question was not whether BEV sounds useful. It was whether this second view
-> actually provides independent evidence under camera failure.
+> Driving vision-language models can sound confident even when the camera is blurred, dark, or partly missing. We built CrossViewGuard to test a simple safety idea. When the camera answer looks risky, ask a second view of the scene, a bird's-eye map of the surrounding vehicles, to check it. If the two agree, accept. If not, refuse to answer.
+>
+> The real question was whether that second view actually adds evidence, or just adds a second opinion.
 
-## 0:38-0:52 - Implemented pipeline (14 seconds on camera, picture-in-picture)
+## 0:45-1:00 | What we ran (picture-in-picture, face ~30% of frame)
 
-Visual: presenter remains clearly visible with name displayed. Show a readable
-crop of `paper/figures/architecture.pdf`; highlight camera scoring, risk gate,
-BEV scoring, and abstention in order.
+**Screen:** `paper/figures/real_scene_1077.pdf`, full page. Slow zoom from the clean mosaic to the blurred one, then to the BEV on the right.
 
-> We ran frozen Qwen2.5-VL on 364 real nuScenes-mini keyframes: four camera
-> conditions and one annotation-derived actor-box BEV per frame. A logistic gate
-> was fit only on calibration scenes, thresholds were chosen on validation
-> scenes, and the final results came from two held-out scenes.
+> We ran a frozen Qwen vision-language model on three hundred sixty-four real nuScenes frames, under clean, blurred, low-light and lost-camera conditions, plus that bird's-eye view. These are the actual images the model saw.
 
-## 0:52-1:08 - Working reproducibility demo (16 seconds on camera, picture-in-picture)
+## 1:00-1:12 | It runs (picture-in-picture)
 
-Visual: keep the presenter visible. Run this command in a large terminal:
+**Screen:** terminal, large font. Run `python scripts/run_local_demo.py`; cut straight to the finished summary table. Small label: `CPU REPLAY OF RECORDED SCORES`.
 
-```bash
-python scripts/run_local_demo.py
-```
+> Everything replays on a laptop CPU from the recorded scores, so anyone can reproduce every number in the paper with one command.
 
-Cut from launch to the completed summary if needed. Add a small label:
-`CPU REPLAY OF RECORDED QWEN SCORES`. Never imply replay time is VLM latency.
+## 1:12-1:28 | The finding (picture-in-picture)
 
-> This command verifies the frozen score archive, refits the gate, evaluates all
-> five policies, and regenerates the ablations and vector plots on CPU. It is a
-> reproducibility replay of recorded Qwen outputs, not fresh model inference.
+**Screen:** `paper/figures/confidence_distribution.pdf`. Highlight the red 0.600 line, then the cluster of bars far to the left of it. Then cut to `paper/figures/real_scene_1100.pdf` and zoom on the BEV answer `ACCELERATE`.
 
-## 1:08-1:29 - Quantitative evidence (21 seconds on camera, picture-in-picture)
+> Here is why it failed. The checker needed sixty percent confidence to approve anything. The model never got above forty-nine percent, on any frame. And when the two views did agree, it was because both had collapsed to the same answer: accelerate. *(cut first:)* Even on a scene where every frame was labelled stop.
 
-Visual: presenter stays visible. Move between `paper/figures/accuracy.pdf`, the
-B0/B4 terminal rows, and `paper/figures/feature_ablation.pdf`. Large overlays:
-`73 held-out keyframes / 2 scenes`, `26/26 tests`, `7.22 GiB peak GPU memory`.
+## 1:28-1:50 | Takeaway (full face)
 
-> Clean camera accuracy was 38.4 percent and fell to 8.2 percent under blur.
-> Actor-box BEV reached only 9.6 percent. Conditional routing used BEV on 21.9
-> percent of cases and reported 71.5 percent accepted error at 78.1 percent
-> coverage. Because coverage differs, that is not proof of improvement over the
-> 75 percent full-coverage camera error.
+**Screen:** you, full screen. At 1:45 fade to `video/end.svg` with both names and the GitHub link.
 
-## 1:29-1:47 - Negative result and diagnosis (18 seconds on camera)
+> So the small improvement we measured came from the system refusing to answer, not from the second view, and a statistical test says even that could be chance. The lesson: two models agreeing is only evidence if they could have disagreed. That is a result we can actually defend, and every number is in the repo.
 
-Visual: presenter remains visible beside
-`docs/assets/evidence/050b2d9c4bb647b7ab4ee94bdb538e1d_result_case_study.png`.
-Label it `OFFICIAL nuScenes INPUT + FROZEN RECORDED SCORES`; zoom from the real
-clean mosaic to the blurred condition, the actor-box BEV, and the recorded
-decision trace.
+---
 
-> The important result is zero approvals among 64 triggered cases. Camera and
-> BEV agreed 45 times, but 41 agreements were wrong. The apparent benefit came
-> from abstention, not successful verification. The actor-only BEV lacked maps,
-> route, signals, velocity, and history, so its agreement did not earn trust.
+## Final checks before upload
 
-## 1:47-1:55 - Takeaway and end card (8 seconds; first 4 on camera)
-
-Visual: presenter for the first sentence, then `video/end.svg` with both author
-names and the repository URL.
-
-> A second view is not automatically a safety check; it must demonstrate
-> complementary evidence. This is a reproducible negative result, not a vehicle
-> safety claim.
-
-## Evidence assets
-
-- `paper/figures/architecture.pdf`: implemented recorded-inference/replay path.
-- `paper/figures/accuracy.pdf`: real held-out condition accuracies.
-- `paper/figures/feature_ablation.pdf`: measured failure-ranking ablation.
-- `paper/figures/trigger_sweep.pdf`: coverage/error/latency trade-off.
-- `docs/assets/evidence/*_evidence.png`: genuine official nuScenes inputs joined
-  to frozen recorded score rows; source and output hashes are in `provenance.json`.
-- `video/title.svg`, `video/negative_result.svg`, `video/end.svg`: vector cards
-  generated from recorded diagnostics.
-- `docs/measured_run_evidence.md`: exact replay transcript, artifact map, and
-  deterministic failure examples.
-
-## Final compliance checks
-
-- [ ] Exported duration is at most 2:00; internal target is at most 1:55.
-- [ ] At least 60 full seconds show a real person actively speaking on camera.
-- [ ] The visible person is well lit, their face is clear, and their full name is displayed.
-- [ ] The video is not passive Zoom slide reading; it uses direct explanation,
-  picture-in-picture, genuine terminal execution, and animated evidence crops.
-- [ ] Every number matches `docs/measured_run_evidence.md` and the report.
-- [ ] Synthetic corruptions are described as controlled corruptions; no generated
-  or stock road scene is presented as an experiment sample.
-- [ ] The terminal segment is labeled as CPU replay of recorded Qwen scores.
-- [ ] Both author names and the GitHub URL appear before the video ends.
-- [ ] Upload to public/unlisted YouTube or accessible Google Drive and verify the
-  link from a logged-out or permitted SJSU session.
-- [ ] Add the verified URL to `paper/main.tex`, README, and the Canvas submission.
+- [ ] Exported length at most 2:00 (aim 1:50).
+- [ ] At least 60 seconds of your face, full screen, actively speaking. (Planned: 67 s.)
+- [ ] Full name visible on screen whenever you are.
+- [ ] No stock or AI-generated road footage. Only the nuScenes panels and generated figures.
+- [ ] Terminal segment labelled as CPU replay of recorded scores.
+- [ ] Both author names and the GitHub URL on the end card.
+- [ ] Upload as YouTube Unlisted (or Drive, "anyone with the link"). Open the link in a private window to confirm it plays.
+- [ ] Paste the URL into `paper/main.tex` (the `Video:` line), README, and the Canvas comment box.

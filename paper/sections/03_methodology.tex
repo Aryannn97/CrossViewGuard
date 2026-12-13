@@ -24,6 +24,45 @@ $c_i=\max_a p_i^C(a)$ its restricted-choice confidence, and $m_i$ the gap
 between the largest and second-largest scores. These scores are not
 temperature calibrated probabilities.
 
+\subsection{Prompt and scoring interface}
+
+Both modalities are scored with one identical prompt string. The recorded run
+issues the following text with a single image, and no other context:
+
+\begin{quote}\footnotesize\ttfamily
+Classify the ego vehicle's immediate driving behavior from the input. Choose
+one code only: 1 STOP, 2 SLOW\_OR\_YIELD, 3 MAINTAIN, 4 ACCELERATE, 5 LEFT,
+6 RIGHT. For camera input, use all labeled views. For top-down input, the
+arrow points forward and the ego vehicle is at the bottom center. Predict the
+most plausible immediate behavior from visible scene context. Output only the
+single digit. Code:
+\end{quote}
+
+Fig.~\ref{fig:inputs} shows every input for one held-out keyframe. Three properties of this interface matter for the results. First, the camera
+and BEV branches are not prompted separately, so each branch receives
+instructions written for the other. Second, the sentence describing the
+top-down layout states that the ego vehicle is at the bottom center, while the
+renderer places it at the image center, so the BEV branch is given an incorrect
+description of its own input. Third, the prompt asks for the most plausible
+immediate behavior from visible context, whereas the target is derived from
+observed future ego motion; these are related but not identical quantities. No
+numeric ego speed, velocity, route, or history field is supplied to the model
+in either branch.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{real_scene_1077.pdf}
+  \caption{Every input the model received for one held-out keyframe from
+  \texttt{scene-1077}, with its recorded outcome. Camera mosaics and the
+  actor-box BEV are reconstructed from the official nuScenes mini files with the
+  repository's own preprocessing; the three corruptions are regenerated with the
+  pilot's \texttt{corrupt\_camera} function, which reproduces the exported blur
+  input pixel for pixel. Labels, confidences, fitted risks and routing outcomes
+  are replayed from frozen recorded scores. Note the ego arrow at the image
+  center, although the shared prompt describes it at the bottom center.}
+  \label{fig:inputs}
+\end{figure*}
+
 \subsection{Weak future-motion labels}
 
 Labels are derived from the ego trajectory surrounding each sampled
@@ -91,7 +130,7 @@ The implemented B4 policy is
 \textsc{Abstain}, & \text{otherwise}.
 \end{cases}
 \end{equation}
-We compare it with forced camera prediction (B0), confidence-only abstention
+Fig.~\ref{fig:architecture} summarizes the recorded inference and replay path. We compare it with forced camera prediction (B0), confidence-only abstention
 (B1), BEV-only prediction (B2), and always-on camera--BEV agreement (B3).
 
 \begin{figure*}[t]

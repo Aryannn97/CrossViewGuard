@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252pt" height="212pt" viewBox="0 0 252 212">
+<rect width="100%" height="100%" fill="white"/>
+<text x="8" y="14" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="start">Clean-camera test confusion matrix</text>
+<text x="8" y="26" fill="#64748b" font-family="Helvetica,Arial,sans-serif" font-size="7.6" font-weight="normal" text-anchor="start">Rows: weak proxy label. Columns: predicted action.</text>
+<text x="71.5" y="33" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="middle">STOP</text>
+<text x="98.5" y="33" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="middle">SLOW</text>
+<text x="125.5" y="33" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="middle">MAIN</text>
+<text x="152.5" y="33" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="middle">ACCL</text>
+<text x="179.5" y="33" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="middle">LEFT</text>
+<text x="206.5" y="33" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="middle">RGHT</text>
+<text x="53" y="54.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="end">STOP</text>
+<rect x="58" y="38" width="25.5" height="25.5" fill="#a7f3d0" stroke="#e2e8f0"/>
+<text x="70.75" y="54.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="bold" text-anchor="middle">6</text>
+<rect x="85" y="38" width="25.5" height="25.5" fill="#93c5fd" stroke="#e2e8f0"/>
+<text x="97.75" y="54.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">17</text>
+<rect x="112" y="38" width="25.5" height="25.5" fill="#93c5fd" stroke="#e2e8f0"/>
+<text x="124.75" y="54.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">11</text>
+<rect x="139" y="38" width="25.5" height="25.5" fill="#dbeafe" stroke="#e2e8f0"/>
+<text x="151.75" y="54.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">2</text>
+<rect x="166" y="38" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="193" y="38" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="53" y="81.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="end">SLOW</text>
+<rect x="58" y="65" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="85" y="65" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="112" y="65" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="139" y="65" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="166" y="65" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="193" y="65" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="53" y="108.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="end">MAIN</text>
+<rect x="58" y="92" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="85" y="92" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="112" y="92" width="25.5" height="25.5" fill="#a7f3d0" stroke="#e2e8f0"/>
+<text x="124.75" y="108.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="bold" text-anchor="middle">22</text>
+<rect x="139" y="92" width="25.5" height="25.5" fill="#dbeafe" stroke="#e2e8f0"/>
+<text x="151.75" y="108.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">7</text>
+<rect x="166" y="92" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="193" y="92" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="53" y="135.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="end">ACCL</text>
+<rect x="58" y="119" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="85" y="119" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="112" y="119" width="25.5" height="25.5" fill="#dbeafe" stroke="#e2e8f0"/>
+<text x="124.75" y="135.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">7</text>
+<rect x="139" y="119" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="166" y="119" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="193" y="119" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="53" y="162.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="end">LEFT</text>
+<rect x="58" y="146" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="85" y="146" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="112" y="146" width="25.5" height="25.5" fill="#dbeafe" stroke="#e2e8f0"/>
+<text x="124.75" y="162.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">1</text>
+<rect x="139" y="146" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="166" y="146" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="193" y="146" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="53" y="189.5" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="end">RGHT</text>
+<rect x="58" y="173" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="85" y="173" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="112" y="173" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="139" y="173" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="166" y="173" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="193" y="173" width="25.5" height="25.5" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="8" y="208" fill="#64748b" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="start">Diagonal shaded green. 28 of 73 clean predictions are correct.</text>
+</svg>

@@ -1,6 +1,6 @@
 \subsection{Input-condition accuracy}
 
-\begin{table}[t]
+\begin{table}[tb]
 \centering
 \caption{Held-out accuracy against weak future-motion proxy labels. The test
 split contains 73 keyframes from two scenes.}
@@ -18,18 +18,78 @@ Actor-box BEV & 7/73 & 9.6\% \\
 \end{tabular}
 \end{table}
 
-The test majority-class baseline is 49.3\%, exceeding every input condition.
+Table~\ref{tab:input-accuracy} reports held-out accuracy for each input. The test majority-class baseline is 49.3\%, exceeding every input condition.
 Blur causes the largest camera degradation. The actor-box BEV is also weak
 under this prompt/rendering configuration. Missing road geometry, signals,
 route, or temporal context may contribute, but their effects were not isolated.
 
-\begin{figure}[t]
+\subsection{The aggregate conceals two regimes}
+
+The held-out split contains two scenes, and they behave very differently.
+Table~\ref{tab:per-scene} and Fig.~\ref{fig:per-scene} disaggregate every
+input condition by scene. On \texttt{scene-1077}, clean camera accuracy is
+59.5\%, above the 49.3\% aggregate majority rate. On \texttt{scene-1100}, whose
+36 keyframes all carry the STOP proxy, clean accuracy is 16.7\% and both the
+blurred camera and the actor-box BEV are correct on no frame at all.
+Figs.~\ref{fig:inputs} and~\ref{fig:genuine-failure} show one real keyframe
+from each scene under all four camera conditions, with the recorded decision
+for every input.
+
+\begin{table}[tb]
+\centering
+\caption{Held-out accuracy disaggregated by test scene. The reported aggregate
+is an average over two dissimilar scenes, not a stable population estimate.}
+\label{tab:per-scene}
+\begin{tabular}{lrr}
+\toprule
+Input & scene-1077 & scene-1100 \\
+ & (37 frames) & (36 frames) \\
+\midrule
+Clean camera      & 59.5\% & 16.7\% \\
+Gaussian blur     & 16.2\% &  0.0\% \\
+Low light         & 45.9\% & 13.9\% \\
+Front camera lost & 24.3\% & 22.2\% \\
+Actor-box BEV     & 18.9\% &  0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
   \centering
-  \includegraphics[width=\columnwidth]{accuracy.pdf}
-  \caption{Held-out action accuracy by input. Results are descriptive because
-  only two scenes contribute test keyframes.}
-  \label{fig:accuracy}
+  \includegraphics[width=\columnwidth]{per_scene_accuracy.pdf}
+  \caption{Held-out accuracy by test scene. The aggregate numbers in
+  Table~\ref{tab:input-accuracy} pool these two columns.}
+  \label{fig:per-scene}
 \end{figure}
+
+Two readings are available and the data do not separate them. The scene may be
+genuinely harder, or the proxy labeling may be degenerate on it: a scene whose
+every sampled keyframe is assigned STOP offers the model no within-scene
+variation to recover. What the record establishes is narrower than either
+reading. All 36 sampled keyframes of \texttt{scene-1100} received the STOP
+proxy; the official scene description does not state that the vehicle was
+stationary, and we did not measure its trajectory separately. We therefore do
+not claim the vehicle was parked. We claim only that half of the held-out
+evaluation rests on a scene with a single proxy label, that the 49.3\%
+majority baseline is largely an artifact of that scene, and that an aggregate
+over two such scenes cannot support a generalization claim in either direction.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\columnwidth]{confusion.pdf}
+  \caption{Clean-camera confusion on the held-out split. MAINTAIN is recovered
+  on 22 of 29 frames; ACCELERATE is never recovered, and STOP frames are mostly
+  answered with SLOW/YIELD or MAINTAIN.}
+  \label{fig:confusion}
+\end{figure}
+
+The confusion matrix in Fig.~\ref{fig:confusion} sharpens this. The clean
+camera branch is not uniformly weak: it recovers MAINTAIN on 22 of 29 frames.
+It recovers none of the 7 ACCELERATE frames and only 6 of 36 STOP frames,
+answering the remainder with SLOW/YIELD or MAINTAIN. MAINTAIN is also the
+dominant calibration label, so the branch performs best on the class its
+fitting distribution favored.
+
 
 \subsection{Policy comparison and compute}
 
@@ -51,7 +111,7 @@ B4 conditional verification & 78.1\% & 71.5\% & .173 & 21.9\% & 131.5 ms & 255.6
 \end{tabular}
 \end{table*}
 
-B4 shows 3.5 percentage points lower accepted-action error than B0 while
+Table~\ref{tab:policies} compares the five routing policies. B4 shows 3.5 percentage points lower accepted-action error than B0 while
 answering fewer cases. This is not a controlled claim of improvement because
 the policies operate at different coverage. At B4's 78.1\% coverage,
 confidence-only ranking gives 73.2\% error versus 71.5\% for the pilot gate.
@@ -61,7 +121,7 @@ allocated GPU memory is 7,392 MiB (7.22 GiB) for all policies because the model
 remains loaded. These resource values do not measure full application latency.
 
 \subsection{Condition-wise selection effects}
-\begin{table}[t]
+\begin{table}[tb]
 \centering
 \caption{Condition-wise selection on 73 rows per condition. B0 has full
 coverage; B4 error is conditional on its accepted subset.}
@@ -82,9 +142,29 @@ error decrease is therefore partly a change in condition mix; accepted error
 actually increases within blur and front loss. Table~\ref{tab:conditions}
 prevents interpreting an aggregate selection effect as uniform robustness.
 
+\subsection{Predicted-action collapse}
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\columnwidth]{prediction_mix.pdf}
+  \caption{Predicted-action distribution on the held-out split. Blur and the
+  actor-box BEV both answer ACCELERATE on 72 of 73 keyframes.}
+  \label{fig:prediction-mix}
+\end{figure}
+
+Fig.~\ref{fig:prediction-mix} shows where the predictions actually go. Under
+Gaussian blur the camera branch answers ACCELERATE on 72 of 73 keyframes, and
+the actor-box BEV answers ACCELERATE on 72 of 73 keyframes independently.
+Neither branch ever predicts LEFT or RIGHT on any test row, in any condition.
+Two near-constant predictors that have collapsed onto the same constant will
+agree frequently and carry no joint information, which is the mechanism behind
+the 41 wrong agreements reported in Section~\ref{sec:failure}. Agreement
+between branches is only evidence when the branches are capable of
+disagreeing for input-dependent reasons.
+
 \subsection{Risk-gate ablation}
 
-\begin{figure}[t]
+\begin{figure}[tb]
   \centering
   \includegraphics[width=\columnwidth]{feature_ablation.pdf}
   \caption{Failure-ranking AUROC for calibration-fit feature subsets. The
@@ -92,15 +172,38 @@ prevents interpreting an aggregate selection effect as uniform robustness.
   \label{fig:feature-ablation}
 \end{figure}
 
-Confidence alone gives 0.563 test AUROC. Confidence plus top-two margin reaches
+Fig.~\ref{fig:feature-ablation} compares gate feature subsets. Confidence alone gives 0.563 test AUROC. Confidence plus top-two margin reaches
 0.718, compared with 0.722 for the full gate. Adding the known condition
 features therefore contributes only 0.004 AUROC beyond confidence and margin.
 The full gate's test Brier score is 0.207 and ECE is 0.213, so it ranks some
 failures but does not provide reliable calibrated error probabilities.
+Fig.~\ref{fig:reliability} shows the shape of that miscalibration: in the two
+most populated bins, covering 181 of 292 rows, the gate predicts risk near
+0.55 and 0.65 while the observed error rate is 0.82 and 0.88. The gate is
+systematically underestimates how often the camera branch is wrong, so
+its output must be treated as a ranking score and not as a probability.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\columnwidth]{reliability.pdf}
+  \caption{Reliability of the fitted risk gate on held-out rows. Points sit
+  above the diagonal across the populated range, so the gate systematically underestimates the camera branch's error rate.}
+  \label{fig:reliability}
+\end{figure}
+
+\subsection{Is the selection benefit real?}
+
+B4 and confidence-only selection both accept 228 of 292 rows, so their accepted
+error counts are directly comparable. B4 makes 163 accepted errors against 167.
+On the 172 rows both policies accept, both return the same camera action, so
+the comparison measures selection and not prediction correction. Of the 98
+discordant rows, 51 favor B4 and 47 favor confidence-only. An exact two-sided
+paired binomial test gives $p=0.76$. The four-error difference is not
+distinguishable from chance, and no claim of a selection benefit is supported.
 
 \subsection{Routing sweep}
 
-\begin{figure}[t]
+\begin{figure}[tb]
   \centering
   \includegraphics[width=\columnwidth]{trigger_sweep.pdf}
   \caption{Validation-selected trigger sweep. Higher trigger rates reduce
@@ -109,7 +212,7 @@ failures but does not provide reliable calibrated error probabilities.
   \label{fig:trigger-sweep}
 \end{figure}
 
-Increasing the validation target trigger rate monotonically lowers observed
+Fig.~\ref{fig:trigger-sweep} sweeps the trigger rate. Increasing the validation target trigger rate monotonically lowers observed
 test coverage and accepted error while raising mean forward latency. Because
 the BEV never approves a triggered test row, this curve measures increasingly
 aggressive gate-based abstention rather than successful conditional

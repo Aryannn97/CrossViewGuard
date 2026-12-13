@@ -1,18 +1,31 @@
-CrossViewGuard provides a reproducible negative result for conditional
-actor-box BEV verification around a frozen driving-scene VLM. Camera accuracy
-falls from 38.4\% clean to 8.2\% under blur, while the BEV reaches only 9.6\%
-against weak motion-proxy labels. The gate ranks some failures, but no
-triggered prediction passes verification. B4's 71.5\% accepted error at 78.1\%
-coverage therefore measures gate-based abstention, with no demonstrated
-decision benefit from the additional view. Four fewer errors than
-confidence-only selection at matched coverage do not establish generalization
-from two test scenes.
+CrossViewGuard set out to test whether an independently scored BEV could verify
+a driving VLM's camera decision on cases flagged as high risk. In this pilot it
+could not, and the reasons are specific rather than general. The verifier
+approved none of 64 triggered cases because its fixed 0.600 confidence
+requirement sits outside the entire recorded confidence range of the scorer.
+Where the two branches did agree, 41 of 45 agreements were wrong, because under
+blur and in the BEV branch both had collapsed onto the same near-constant
+answer. Two predictors that cannot disagree for input-dependent reasons cannot
+verify one another. The routing policy's lower accepted error therefore
+measures abstention: at matched coverage it is four fewer errors out of 228,
+which an exact paired test does not separate from chance.
 
-The immediate methodological priorities are to validate action targets,
-align the prompt and rendered coordinate convention, and expand the number
-of independent evaluation scenes. Subsequent work can test map, route, and
-temporal context, genuinely predicted or perturbed BEV, and probability
-calibration on suitable held-out data. Those changes require new experiments
-and are outside this report. The present evidence supports a bounded lesson:
-a second representation must demonstrate task-relevant, complementary
-information before its agreement can justify accepting a camera action.
+The absolute accuracies should be read with equal care. Disaggregating the
+held-out split shows clean camera accuracy of 59.5\% on one scene and 16.7\% on
+the other, whose 36 keyframes all carry the STOP proxy, and the calibration
+split is dominated by a different action than the evaluation splits. We
+diagnose why cross-view agreement was uninformative in this pilot. We do not
+claim that cross-view agreement is uninformative in general, that actor
+information is inherently insufficient, or that richer semantic-BEV approaches
+fail.
+
+The immediate priorities follow directly from the defects identified here:
+prompt each modality separately and correct the stated BEV coordinate
+convention, run the blank-image control that separates image-driven behavior
+from prompt and label priors, validate the verifier threshold against observed
+scores before fixing it, audit the action targets, and expand the number of
+independent evaluation scenes. Map, route, and temporal context, a genuinely
+predicted or perturbed BEV, and probability calibration remain open. The
+bounded lesson is that a second representation must be shown to carry
+task-relevant, input-dependent information before its agreement can justify
+accepting a decision.

@@ -5,6 +5,7 @@ Optional build dependency: requirements-report.txt. No inference is performed.
 Coordinates use points, with an origin at the top left, in both output formats.
 """
 from __future__ import annotations
+import csv
 import html
 import json
 import math
@@ -167,6 +168,197 @@ def failure_cases():
     f.save()
 
 
+
+
+EXTRAS = RESULTS / "report_extras"
+ROSE, VIOLET, AMBER2 = "#e11d48", "#7c3aed", "#d97706"
+ACTION_COLOR = {"STOP": "#e11d48", "SLOW_OR_YIELD": AMBER2, "MAINTAIN": BLUE,
+                "ACCELERATE": TEAL, "LEFT": VIOLET, "RIGHT": "#94a3b8"}
+SCENE_NAME = {"d25718445d89453381c659b9c8734939": "scene-1077",
+              "e233467e827140efa4b42d2b4c435855": "scene-1100"}
+
+
+def _rows(name):
+    with (EXTRAS / name).open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def per_scene():
+    """Held-out accuracy split by test scene: the aggregate hides two regimes."""
+    rows = _rows("per_scene_test_accuracy.csv")
+    order = [("clean", ["Clean"]), ("gaussian_blur", ["Blur"]), ("low_light", ["Low", "light"]),
+             ("front_camera_loss", ["Front", "lost"]), ("actor_box_bev", ["Actor", "BEV"])]
+    scenes = ["d25718445d89453381c659b9c8734939", "e233467e827140efa4b42d2b4c435855"]
+    lookup = {(r["scene_id"], r["condition"]): r for r in rows}
+    f = Figure("per_scene_accuracy", 252, 196)
+    x0, y0, w, h = 32, 26, 212, 112
+    grid(f, x0, y0, w, h)
+    f.text(32, 14, "Held-out accuracy by test scene", 9, bold=True)
+    colors = [BLUE, ROSE]
+    for i, (cond, label) in enumerate(order):
+        gx = x0 + 6 + 42 * i
+        for s, scene in enumerate(scenes):
+            row = lookup[(scene, cond)]
+            v = float(row["accuracy"])
+            x = gx + s * 15
+            y = y0 + h * (1 - v)
+            f.rect(x, y, 13, y0 + h - y, colors[s])
+            f.text(x + 6.5, y - 5, f"{100 * v:.0f}", 7, bold=True, anchor="middle")
+        for j, line in enumerate(label):
+            f.text(gx + 15, 151 + j * 9, line, 8, anchor="middle")
+    f.rect(32, 171, 9, 7, BLUE)
+    f.text(45, 178, "scene-1077 (37 frames, mixed labels)", 7.6)
+    f.rect(32, 182, 9, 7, ROSE)
+    f.text(45, 189, "scene-1100 (36 frames, all STOP proxy)", 7.6)
+    f.save()
+
+
+def confidence_distribution():
+    """All recorded confidence mass sits far below the fixed 0.600 verifier gate."""
+    rows = _rows("confidence_distribution.csv")
+    cam = [float(r["confidence"]) for r in rows if r["branch"] == "camera"]
+    bev = [float(r["confidence"]) for r in rows if r["branch"] == "bev"]
+    lo, hi, nb = 0.15, 0.65, 25
+    width = (hi - lo) / nb
+
+    def hist(values):
+        counts = [0] * nb
+        for v in values:
+            k = min(nb - 1, int((v - lo) / width))
+            if k >= 0:
+                counts[k] += 1
+        return counts
+
+    hc, hb = hist(cam), hist(bev)
+    top = max(max(hc), max(hb))
+    f = Figure("confidence_distribution", 252, 196)
+    x0, y0, w, h = 30, 26, 212, 108
+    f.text(30, 14, "Recorded confidence vs the fixed verifier gate", 9, bold=True)
+    f.line(x0, y0 + h, x0 + w, y0 + h, "#cbd5e1", 0.8)
+    for i in range(nb):
+        bx = x0 + w * i / nb
+        bw = w / nb - 1.2
+        for counts, color in ((hc, BLUE), (hb, TEAL)):
+            if counts[i]:
+                bh = h * counts[i] / top
+                f.rect(bx, y0 + h - bh, bw, bh, color)
+    tx = x0 + w * (0.600 - lo) / (hi - lo)
+    f.line(tx, y0 - 4, tx, y0 + h, ROSE, 1.1, True)
+    f.text(tx - 3, y0 + 4, "B4 requires 0.600", 7.6, color=ROSE, anchor="end")
+    mx = x0 + w * (0.485 - lo) / (hi - lo)
+    f.line(mx, y0 + 30, mx, y0 + h, GRAY, 0.8, True)
+    f.text(mx - 3, y0 + 38, "max observed 0.485", 7.2, color=GRAY, anchor="end")
+    for v in (0.2, 0.3, 0.4, 0.5, 0.6):
+        f.text(x0 + w * (v - lo) / (hi - lo), y0 + h + 11, f"{v:.1f}", 8, anchor="middle")
+    f.text(x0 + w / 2, y0 + h + 24, "Restricted six-token softmax confidence", 8.5, anchor="middle")
+    f.rect(30, 171, 9, 7, BLUE)
+    f.text(43, 178, "Camera branch (all splits)", 7.6)
+    f.rect(140, 171, 9, 7, TEAL)
+    f.text(153, 178, "BEV branch", 7.6)
+    f.text(30, 190, "Uniform over six actions is 0.167; no row reaches the threshold.", 7.4, color=GRAY)
+    f.save()
+
+
+def prediction_mix():
+    """Blur and BEV collapse onto a single action, so agreement is uninformative."""
+    rows = _rows("prediction_distribution_test.csv")
+    mix = {}
+    for r in rows:
+        mix.setdefault((r["branch"], r["condition"]), {})[r["predicted_action"]] = int(r["count"])
+    order = [("camera", "clean", "Clean"), ("camera", "gaussian_blur", "Blur"),
+             ("camera", "low_light", "Low light"), ("camera", "front_camera_loss", "Front lost"),
+             ("bev", "actor_box_bev", "Actor BEV")]
+    f = Figure("prediction_mix", 252, 190)
+    x0, w = 62, 168
+    f.text(8, 14, "Predicted action mix on 73 test keyframes", 9, bold=True)
+    for i, (branch, cond, label) in enumerate(order):
+        y = 26 + i * 23
+        counts = mix.get((branch, cond), {})
+        total = sum(counts.values()) or 1
+        f.text(x0 - 6, y + 11, label, 8.2, anchor="end")
+        cx = x0
+        for action in ("STOP", "SLOW_OR_YIELD", "MAINTAIN", "ACCELERATE", "LEFT", "RIGHT"):
+            n = counts.get(action, 0)
+            if not n:
+                continue
+            seg = w * n / total
+            f.rect(cx, y, seg, 15, ACTION_COLOR[action])
+            if seg > 16:
+                f.text(cx + seg / 2, y + 11, str(n), 7.5, color="#ffffff", bold=True, anchor="middle")
+            cx += seg
+    ly = 150
+    for j, action in enumerate(("STOP", "SLOW_OR_YIELD", "MAINTAIN", "ACCELERATE")):
+        col = j % 2
+        row = j // 2
+        lx = 20 + col * 118
+        f.rect(lx, ly + row * 12, 9, 7, ACTION_COLOR[action])
+        f.text(lx + 13, ly + row * 12 + 7, action.replace("_OR_", " or "), 7.4)
+    f.text(8, 186, "LEFT and RIGHT are never predicted on any test row.", 7.4, color=GRAY)
+    f.save()
+
+
+def confusion():
+    """Clean-camera test confusion: ACCELERATE and STOP are essentially never recovered."""
+    rows = _rows("confusion_clean_camera_test.csv")
+    actions = ["STOP", "SLOW_OR_YIELD", "MAINTAIN", "ACCELERATE", "LEFT", "RIGHT"]
+    short = ["STOP", "SLOW", "MAIN", "ACCL", "LEFT", "RGHT"]
+    table = {r["true_label"]: r for r in rows}
+    f = Figure("confusion", 252, 212)
+    x0, y0, cell = 58, 38, 27
+    f.text(8, 14, "Clean-camera test confusion matrix", 9, bold=True)
+    f.text(8, 26, "Rows: weak proxy label. Columns: predicted action.", 7.6, color=GRAY)
+    for j, name in enumerate(short):
+        f.text(x0 + cell * j + cell / 2, y0 - 5, name, 7.4, anchor="middle")
+    for i, true in enumerate(actions):
+        y = y0 + cell * i
+        f.text(x0 - 5, y + cell / 2 + 3, short[i], 7.4, anchor="end")
+        for j, pred in enumerate(actions):
+            n = int(table[true][pred]) if true in table else 0
+            x = x0 + cell * j
+            shade = "#ffffff" if n == 0 else ("#dbeafe" if n < 10 else "#93c5fd")
+            if i == j and n:
+                shade = "#a7f3d0"
+            f.rect(x, y, cell - 1.5, cell - 1.5, shade, "#e2e8f0")
+            if n:
+                f.text(x + (cell - 1.5) / 2, y + cell / 2 + 3, str(n), 8, bold=(i == j), anchor="middle")
+    f.text(8, 208, "Diagonal shaded green. 28 of 73 clean predictions are correct.", 7.4, color=GRAY)
+    f.save()
+
+
+def reliability():
+    """The fitted gate systematically under-states risk in its most populated bins."""
+    rows = [r for r in _rows("reliability_bins.csv") if r["count"] and int(r["count"]) > 0]
+    f = Figure("reliability", 252, 200)
+    x0, y0, w, h = 34, 24, 200, 124
+    f.rect(x0, y0, w, h, "#ffffff", "#e2e8f0")
+    for tick in (0, 0.25, 0.5, 0.75, 1.0):
+        gx = x0 + w * tick
+        gy = y0 + h * (1 - tick)
+        f.line(x0, gy, x0 + w, gy, "#f1f5f9", 0.5)
+        f.text(x0 - 5, gy + 3, f"{tick:.2f}", 7.4, anchor="end")
+        f.text(gx, y0 + h + 11, f"{tick:.2f}", 7.4, anchor="middle")
+    f.line(x0, y0 + h, x0 + w, y0, GRAY, 0.9, True)
+    f.text(x0 + w - 6, y0 + h - 8, "perfect calibration", 7.2, color=GRAY, anchor="end")
+    pts = []
+    for r in rows:
+        px = x0 + w * float(r["mean_predicted_risk"])
+        py = y0 + h * (1 - float(r["observed_error_rate"]))
+        pts.append((px, py, int(r["count"])))
+    for (ax, ay, _), (bx, by, _) in zip(pts, pts[1:]):
+        f.line(ax, ay, bx, by, AMBER, 1.4)
+    for px, py, n in pts:
+        rad = 2.2 + min(6.0, n / 18.0)
+        f.rect(px - rad, py - rad, rad * 2, rad * 2, AMBER)
+        f.text(px, py - rad - 3, str(n), 6.6, color=GRAY, anchor="middle")
+    f.text(x0 + w / 2, y0 + h + 24, "Mean predicted camera-error risk", 8.5, anchor="middle")
+    f.text(8, 14, "Risk-gate reliability on held-out rows", 9, bold=True)
+    f.text(8, 186, "Vertical axis: observed error rate. Marker area scales with bin count.", 7.2, color=GRAY)
+    f.text(8, 195, "Points above the diagonal mean the gate under-states the real error rate.", 7.2, color=GRAY)
+    f.save()
+
+
+
 if __name__=='__main__':
     architecture();accuracy();feature();sweep();failure_cases()
-    print('Regenerated five vector PDF/SVG figures from recorded evidence.')
+    per_scene();confidence_distribution();prediction_mix();confusion();reliability()
+    print('Regenerated ten vector PDF/SVG figures from recorded evidence.')

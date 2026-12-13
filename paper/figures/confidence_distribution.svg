@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252pt" height="196pt" viewBox="0 0 252 196">
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="14" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="start">Recorded confidence vs the fixed verifier gate</text>
+<line x1="30" y1="134" x2="242" y2="134" stroke="#cbd5e1" stroke-width="0.8"/>
+<rect x="38.480000000000004" y="114.86075949367088" width="7.28" height="19.139240506329113" fill="#2563eb" stroke="none"/>
+<rect x="46.96" y="26.0" width="7.28" height="108.0" fill="#2563eb" stroke="none"/>
+<rect x="46.96" y="133.21880650994575" width="7.28" height="0.7811934900542495" fill="#0f766e" stroke="none"/>
+<rect x="55.44" y="39.86618444846293" width="7.28" height="94.13381555153707" fill="#2563eb" stroke="none"/>
+<rect x="55.44" y="129.11754068716095" width="7.28" height="4.882459312839059" fill="#0f766e" stroke="none"/>
+<rect x="63.92" y="89.8625678119349" width="7.28" height="44.1374321880651" fill="#2563eb" stroke="none"/>
+<rect x="63.92" y="122.08679927667269" width="7.28" height="11.913200723327305" fill="#0f766e" stroke="none"/>
+<rect x="72.4" y="121.69620253164557" width="7.28" height="12.30379746835443" fill="#2563eb" stroke="none"/>
+<rect x="72.4" y="118.18083182640144" width="7.28" height="15.819168173598554" fill="#0f766e" stroke="none"/>
+<rect x="80.88" y="127.94575045207957" width="7.28" height="6.054249547920434" fill="#2563eb" stroke="none"/>
+<rect x="80.88" y="119.15732368896926" width="7.28" height="14.842676311030742" fill="#0f766e" stroke="none"/>
+<rect x="89.36" y="133.41410488245933" width="7.28" height="0.5858951175406871" fill="#2563eb" stroke="none"/>
+<rect x="89.36" y="123.45388788426763" width="7.28" height="10.546112115732369" fill="#0f766e" stroke="none"/>
+<rect x="97.84" y="127.55515370705244" width="7.28" height="6.444846292947559" fill="#0f766e" stroke="none"/>
+<rect x="106.32" y="130.09403254972875" width="7.28" height="3.905967450271248" fill="#0f766e" stroke="none"/>
+<rect x="114.8" y="133.41410488245933" width="7.28" height="0.5858951175406871" fill="#0f766e" stroke="none"/>
+<rect x="123.28" y="133.21880650994575" width="7.28" height="0.7811934900542495" fill="#0f766e" stroke="none"/>
+<rect x="165.68" y="133.41410488245933" width="7.28" height="0.5858951175406871" fill="#0f766e" stroke="none"/>
+<line x1="220.79999999999998" y1="22" x2="220.79999999999998" y2="134" stroke="#e11d48" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="217.79999999999998" y="30" fill="#e11d48" font-family="Helvetica,Arial,sans-serif" font-size="7.6" font-weight="normal" text-anchor="end">B4 requires 0.600</text>
+<line x1="172.04" y1="56" x2="172.04" y2="134" stroke="#64748b" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="169.04" y="64" fill="#64748b" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="normal" text-anchor="end">max observed 0.485</text>
+<text x="51.2" y="145" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">0.2</text>
+<text x="93.6" y="145" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">0.3</text>
+<text x="136.0" y="145" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">0.4</text>
+<text x="178.39999999999998" y="145" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">0.5</text>
+<text x="220.79999999999998" y="145" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="normal" text-anchor="middle">0.6</text>
+<text x="136.0" y="158" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="8.5" font-weight="normal" text-anchor="middle">Restricted six-token softmax confidence</text>
+<rect x="30" y="171" width="9" height="7" fill="#2563eb" stroke="none"/>
+<text x="43" y="178" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.6" font-weight="normal" text-anchor="start">Camera branch (all splits)</text>
+<rect x="140" y="171" width="9" height="7" fill="#0f766e" stroke="none"/>
+<text x="153" y="178" fill="#17324d" font-family="Helvetica,Arial,sans-serif" font-size="7.6" font-weight="normal" text-anchor="start">BEV branch</text>
+<text x="30" y="190" fill="#64748b" font-family="Helvetica,Arial,sans-serif" font-size="7.4" font-weight="normal" text-anchor="start">Uniform over six actions is 0.167; no row reaches the threshold.</text>
+</svg>

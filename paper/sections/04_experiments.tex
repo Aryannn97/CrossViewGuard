@@ -11,6 +11,33 @@ keyframe. The run therefore makes 1,820 VLM forward calls. The score export
 contains 1,456 camera-condition rows, with the corresponding BEV score
 repeated across the four conditions for policy evaluation.
 
+The resulting splits are not balanced across the action space, and the
+imbalance is not identical between them. Table~\ref{tab:label-split} reports
+the proxy-label composition of each split. Calibration is dominated by
+MAINTAIN, while validation and test are dominated by STOP, and validation
+contains only two of the six actions. The gate is therefore fitted under one
+label prior and evaluated under another. Both held-out scenes are night
+recordings: \texttt{scene-1077} (``night, big street, bus stop, high speed,
+construction vehicle'') and \texttt{scene-1100} (``night, peds in sidewalk,
+peds cross crosswalk, scooter, PMD, difficult lighting''). The low-light
+corruption is therefore applied on top of scenes that are already dark.
+
+\begin{table}[t]
+\centering
+\caption{Proxy-label composition by split, counted once per keyframe. The
+calibration prior differs markedly from the evaluation prior.}
+\label{tab:label-split}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Split & Sc. & Frames & STOP & SL/Y & MAIN & ACC & L/R \\
+\midrule
+Calibration & 6 & 218 & 24 & 11 & 143 & 27 & 13 \\
+Validation  & 2 &  73 & 37 &  0 &  36 &  0 &  0 \\
+Test        & 2 &  73 & 36 &  0 &  29 &  7 &  1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Model and hardware}
 
 Qwen2.5-VL-3B-Instruct remains frozen and runs in bfloat16 on a cloud NVIDIA
@@ -52,12 +79,22 @@ synthetic bootstrap interval is transferred to the real-data study.
 
 \subsection{Ablation protocol}
 
+No blank-image or text-only control was run. Such a control is the natural
+test of how much of the camera branch's behavior is driven by the image rather
+than by the prompt and the label prior, and its absence is a limitation of this
+study rather than a result; we list it as future work rather than inferring it
+from the recorded scores.
+
 Post-hoc ablations refit logistic gates on calibration rows for five feature
 sets: confidence; known condition features; confidence plus condition
 features; confidence plus margin; and all four pilot features. AUROC is
 measured once on held-out test rows. We also compare condition-specific B0 and
 B4 behavior, match confidence-only selection to B4's accepted-row count, and
-sweep thresholds selected from validation risk. No new VLM inference is used.
+sweep thresholds selected from validation risk. We additionally disaggregate
+every held-out metric by test scene, tabulate the predicted-action distribution
+per condition, and compare B4 against matched-coverage confidence-only
+selection with an exact two-sided paired binomial test over discordant accepted
+rows. No new VLM inference is used.
 
 \subsection{Reproducible local demonstration}
 The CPU entrypoint from the repository root is

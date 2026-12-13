@@ -1,14 +1,29 @@
+\label{sec:failure}
 The verifier produces the project's central negative result. At the chosen
 risk threshold, 64 test rows trigger BEV. None is approved because triggered
-test BEV confidence peaks at 0.309, below the fixed 0.6 threshold. Camera and
+test BEV confidence peaks at 0.309, below the fixed 0.6 threshold.
+Fig.~\ref{fig:confidence} places that number in context. Across every split and
+both branches, the restricted six-token softmax never produces a confidence
+above 0.485, against a uniform value of 0.167. The 0.600 requirement is not a
+narrowly missed operating point; it sits outside the entire recorded range of
+the scorer it was meant to gate. We state this as an empirical fact about the
+recorded run rather than a mathematical impossibility: a restricted softmax can
+in principle exceed 0.600, but nothing in this pilot ever did, and the
+threshold was never validated against observed scores before being fixed.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{confidence_distribution.pdf}
+  \caption{Recorded confidence for both branches across all splits, against the
+  fixed 0.600 verifier requirement. No row in any split reaches it.}
+  \label{fig:confidence}
+\end{figure} Camera and
 BEV nevertheless predict the same action on 45 triggered rows, and 41 of
 those agreements are wrong against the proxy label. Lowering the confidence
 threshold would therefore admit many shared errors rather than rescue camera
 failures.
 
-Prediction distributions expose a collapse toward ACCELERATE: Gaussian-blur
-camera input and actor-box BEV each predict ACCELERATE on 72 of 73 test
-keyframes. This behavior makes agreement a poor reliability signal. The BEV
+The prediction collapse in Fig.~\ref{fig:prediction-mix}, where blur and the actor-box BEV both answer ACCELERATE on 72 of 73 keyframes, is why agreement is a poor reliability signal. The BEV
 representation has privileged object boxes but omits the context needed to
 infer driving behavior, including lane topology, signals, ego route, actor
 velocity, and temporal history.
@@ -36,13 +51,14 @@ causal scene story or claim that the weak proxy is the uniquely safe action.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.98\textwidth]{../docs/assets/evidence/050b2d9c4bb647b7ab4ee94bdb538e1d_result_case_study.png}
-  \caption{Result-oriented trace for one genuine held-out nuScenes frame. The
-  clean mosaic, radius-3.5 Gaussian-blur condition, and current actor-box BEV
-  are reconstructed from official dataset files. The clean camera error is
-  accepted; blur changes the recorded action and raises fitted risk above the
-  routing threshold; the agreeing BEV remains wrong and too unconfident, so the
-  final policy abstains. Predictions are frozen recorded scores, not a rerun.}
+  \includegraphics[width=\textwidth]{real_scene_1100.pdf}
+  \caption{The traced failure frame from \texttt{scene-1100}, whose sampled
+  keyframes all carry the STOP proxy, under all four camera conditions. The camera
+  branch is wrong in every condition. The gate abstains on blur and low light but
+  accepts the wrong clean and front-camera-lost answers, the latter at risk 0.656,
+  just below the 0.660 threshold. The BEV agrees with the blurred camera on
+  ACCELERATE at confidence 0.236, so the triggered row is not verified. Inputs are
+  official nuScenes files; predictions are frozen recorded scores, not a rerun.}
   \label{fig:genuine-failure}
 \end{figure*}
 
@@ -62,16 +78,24 @@ BEV contribution. This is a diagnostic consequence of zero approvals, not a
 new measured online-system benchmark. Both branches share a frozen backbone;
 separate image passes do not establish statistical error independence.
 
-The fixed 0.6 verifier threshold exceeds even the 0.485 maximum observed across
-all splits. It was a policy constant, not a successfully validated BEV
-operating point. Simply lowering it is not a supported repair: 41/45 triggered
+The fixed 0.6 verifier threshold exceeds the 0.485 maximum observed across all
+splits and branches. It was a policy constant carried into evaluation, not a
+validated BEV operating point. Simply lowering it is not a supported repair: 41/45 triggered
 agreements are wrong. Any new threshold study would need its own validation
 protocol rather than tuning on the known test failures.
 
-Code inspection identifies an additional representation inconsistency: the
-prompt describes the ego vehicle at the bottom center, whereas the renderer
-places it at the image center. Category precedence also merges bicycles and
-motorcycles into vehicles. These facts help bound what the recorded pilot
+Code inspection identifies three concrete defects in the recorded
+configuration. First, a single prompt string is issued to both branches, so the
+camera branch receives an instruction about top-down layout and the BEV branch
+receives an instruction about labeled camera views; neither branch is addressed
+on its own terms. Second, within that shared prompt the sentence describing the
+top-down input states that the ego vehicle is at the bottom center, while the
+renderer places it at the image center, so the BEV branch is given an incorrect
+description of the image it is being asked to read. Third, category precedence
+merges bicycles and motorcycles into the general vehicle color. No ego speed,
+route, or temporal field is supplied in either branch, so a representation
+asked to judge immediate ego behavior is given no direct evidence of ego
+motion. These facts help bound what the recorded pilot
 tested, but no controlled rerun isolates their effect. Missing map/route/history,
 target ambiguity, rendering/prompt mismatch and model-domain mismatch remain
 candidate explanations, not proven root causes. In particular, the BEV result

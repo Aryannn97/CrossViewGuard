@@ -19,7 +19,13 @@ scorer, rather than retrained driving agents or a leaderboard comparison.
 BEV-InMLLM incorporates instruction-aware BEV features to improve spatial,
 multi-view, and temporal driving understanding \cite{ding2024bevinmllm}.
 BEV-VLM combines camera/LiDAR BEV with HD-map alignment for trajectory planning
-\cite{chen2026bevvlm}. Consequently, neither BEV input nor BEV-assisted language
+\cite{chen2026bevvlm}. Both build on a line of learned BEV perception in which the
+representation is predicted from sensor data, by lifting image features into a
+rasterized BEV grid \cite{philion2020liftsplat} or by aggregating multi-camera
+and temporal features with BEV queries \cite{li2022bevformer}. Our actor raster
+is not such a representation: it is rendered directly from ground-truth
+annotations, so it bypasses perception error while also carrying none of the
+learned map or temporal context those systems provide. Consequently, neither BEV input nor BEV-assisted language
 reasoning is a novelty claim here. Our actor raster contains substantially less
 context than those representations and is scored separately rather than
 fused with the camera input. Its failure cannot refute the usefulness of richer
@@ -27,7 +33,12 @@ BEV representations or directly compare their task performance.
 
 \subsection{Calibration and selective prediction}
 Selective classification trades coverage for conditional error by rejecting
-some predictions \cite{geifman2017selective}. This distinction requires
+some predictions \cite{geifman2017selective}, and later work integrates the
+reject option into training rather than thresholding a pretrained model
+\cite{geifman2019selectivenet}. The standard reference point for the
+thresholding approach is the maximum softmax probability baseline
+\cite{hendrycks2017baseline}, which our B1 policy instantiates and which our
+gate must beat to justify its extra features. This distinction requires
 reporting acceptance alongside error and comparing methods at matched
 coverage. Confidence calibration concerns whether probability estimates track
 empirical correctness; temperature scaling is a standard post-processing
