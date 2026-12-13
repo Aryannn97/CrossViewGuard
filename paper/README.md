@@ -29,6 +29,7 @@ the optional report dependency and run:
 ```bash
 python -m pip install -r requirements-report.txt
 python scripts/generate_report_figures.py
+python scripts/generate_real_capture_figures.py
 ```
 
 This does not run a model. The main demo and tests require no reportlab/GPU

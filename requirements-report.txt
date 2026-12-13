@@ -1,2 +1,3 @@
 # Optional figure regeneration only. CPU score replay remains standard-library only.
 reportlab==4.4.9
+Pillow>=10.0
