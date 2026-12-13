@@ -252,7 +252,7 @@ These are experimental targets, not promised results. A negative result remains 
 - **Storage:** 954 GB total with approximately 95 GB free at the time of the proposal audit
 - **Planned experiment compute:** the laptop will handle coding, data preparation, visualization, metrics, and lightweight smoke tests. Full six-camera VLM inference will use one university or cloud NVIDIA GPU with approximately 12-16 GB VRAM. The 4 GB laptop GPU is not treated as sufficient for the full evaluation workload.
 - **Physical hardware:** no car, robot, LiDAR, radar, or camera purchase is required
-- **Maintainer for Claude Code or other coding assistance:** Aryan Dandwekar
+- **Repository maintainers:** Aryan Dandwekar and Harshit Jangam
 
 The storage plan uses nuScenes mini and a carefully selected DriveBench subset rather than downloading every available dataset split. Cached VLM scores will be retained, while redundant media and temporary outputs will be removed after validation.
 
@@ -261,7 +261,7 @@ The storage plan uses nuScenes mini and a carefully selected DriveBench subset r
 ```text
 CrossViewGuard/
 |-- configs/       # historical proposal config and measured-pilot provenance
-|-- docs/          # protocol, literature, limitations, handoffs and checklists
+|-- docs/          # protocol, literature, limitations and checklists
 |-- paper/         # IEEE LaTeX source, bibliography, vector figures and review PDF
 |-- proposal/      # original proposal source and submitted document
 |-- results/       # committed score exports, metrics, ablations and vector plots
@@ -342,8 +342,6 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 ## Implemented versus planned model work
 
 The repository contains the policy primitive, synthetic studies, an evaluator for **precomputed** camera/BEV scores, and an exploratory nuScenes-mini pilot runner. The pilot builds six-view camera mosaics, controlled camera corruptions, weak trajectory-derived labels, and an annotation-derived actor-box BEV; frozen Qwen scores both modalities. The mini split has only ten scenes, labels are motion proxies, and no HD map expansion is included. The evaluator fits a small logistic error-risk gate on calibration rows, selects its trigger threshold on validation, and reports test metrics. In the current pilot the gate is poorly calibrated and conditional verification does not meaningfully reduce error. None of this is safety validation or a well-powered benchmark. See [the protocol and measured results](docs/nuscenes_bev_pilot.md).
-
-For team/agent continuation, use the [authoritative LLM handoff](docs/LLM_CONTEXT.md). For presentation understanding, speaker-note preparation, and likely questions, use the [presentation-preparation handoff](docs/PRESENTATION_PREP_HANDOFF.md).
 
 The score evaluator checks schema and scene leakage; it does not itself generate VLM scores. The pilot runner is separate and writes a paired camera/BEV score CSV. There are no model checkpoints or driving images in this repository. The proposed model is [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct); inference requires a compatible GPU runtime and legally obtained data.
 

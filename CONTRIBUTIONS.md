@@ -28,7 +28,7 @@ rewrite or conceal the original commits.
   rubric-aligned evidence mapping, and the readable clean/blur/BEV failure
   trace (`scripts/export_nuscenes_evidence.py`, `docs/assets/evidence/`;
   commits `264c88d`, `e00824a`).
-- Led technical integration, reproducibility checks, local handoffs, and the
+- Led technical integration, reproducibility checks, branch integration, and the
   methodology/results accuracy review (`ce9a1f3`, `79c2193`, `9245fd8`).
 
 ## Aryan Manish Dandwekar
