@@ -1,0 +1,17 @@
+{
+  "evidence_type": "post-hoc paired test on frozen scores; no new inference",
+  "binary_endpoint": "one iff the policy accepts this row and its camera action is wrong",
+  "why_endpoint_is_comparable": "both methods accept 228 of 292 rows; accepted-error count is therefore proportional to selective risk",
+  "b4_accepted_rows": 228,
+  "confidence_accepted_rows": 228,
+  "common_accepted_rows": 172,
+  "b4_accepted_errors": 163,
+  "confidence_accepted_errors": 167,
+  "b_confidence_wrong_b4_not_wrong": 51,
+  "c_b4_wrong_confidence_not_wrong": 47,
+  "discordant_total": 98,
+  "exact_two_sided_binomial_p_value": 0.7620362195292433,
+  "interpretation": "The four-error difference is not statistically significant. On the 172 rows accepted by both policies, both return the same camera action; the comparison measures selection, not prediction correction.",
+  "risk_threshold": 0.6604721300744837,
+  "bev_confidence_threshold": 0.6
+}

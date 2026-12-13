@@ -2,6 +2,36 @@
 
 **Conditional BEV Verification and Calibrated Abstention for Driving VLMs Under Camera Failure**
 
+CrossViewGuard is a reproducible negative-results study of whether an
+annotation-derived actor-box bird's-eye view can verify a frozen driving VLM
+under camera failure. On 292 paired held-out conditions, conditional routing
+reduced accepted error from 75.0% at full coverage to 71.5% at 78.1% coverage,
+but the BEV verifier approved **0 of 64** triggered rows: the observed selection
+effect came from abstention, not successful cross-view correction.
+
+| Frozen-score policy | Coverage | Accepted error | BEV calls |
+|---|---:|---:|---:|
+| B0 forced camera | 100.0% | 75.0% | 0.0% |
+| B4 conditional verification | 78.1% | 71.5% | 21.9% |
+
+**Links:** [report review PDF](paper/CrossViewGuard-report-review.pdf) ·
+[public repository](https://github.com/Aryannn97/CrossViewGuard) ·
+video URL pending recording and permission verification
+
+Reproduce the committed evidence on CPU—these commands replay frozen scores;
+they do not rerun Qwen inference:
+
+```bash
+python scripts/verify_recorded_provenance.py
+python scripts/run_local_demo.py
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+All headline numbers map to the frozen CSV and provenance manifest. See the
+[measured-run evidence map](docs/measured_run_evidence.md),
+[report-only derived tables](results/nuscenes_bev_pilot_full_mini/report_extras/),
+and [team contribution record](CONTRIBUTIONS.md).
+
 ## Final study and deliverables
 
 The final study is the existing **364-keyframe negative-results pilot**. The
@@ -112,7 +142,7 @@ python scripts/run_local_demo.py
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The current verification result is **26/26 tests passing**. See the
+The current verification result is **29/29 tests passing**. See the
 [measured-run evidence map](docs/measured_run_evidence.md) for provenance,
 artifact-to-paper traceability, and deterministic failure examples.
 

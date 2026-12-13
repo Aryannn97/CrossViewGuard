@@ -20,8 +20,8 @@ work are on `main`. These audit fixes were first prepared on branch
 - Replayed the committed scores on CPU. Confirmed B4 accepts 228/292 rows,
   with 163 errors, 64 BEV calls and zero BEV approvals. Matched-coverage
   confidence ranking has 167 errors. Historical results were not rewritten.
-- Original 20 unit/integration tests passed. With the provenance and evidence
-  regressions, all 26 tests passed. Scene splits and four paired conditions
+- Original 20 unit/integration tests passed. With the provenance, evidence, and
+  report-export regressions, all 29 tests passed. Scene splits and four paired conditions
   match the manifest.
 - Regenerated the four report figures successfully; their SVG content was
   unchanged. Discarded PDF timestamp-only changes from this validation run.
@@ -58,6 +58,9 @@ work are on `main`. These audit fixes were first prepared on branch
    364-frame study; correct the stale final-status checklist.
 5. Add an evidence exporter and hash regression for genuine qualitative inputs;
    do not substitute AI-generated or hand-drawn road scenes.
+6. Add seven provenance-pinned report exports for per-scene accuracy, split
+   priors, prediction/confidence distributions, the clean confusion matrix,
+   reliability bins, and the exact matched-coverage selection test.
 
 `main` already carried the corrected hash. Its hash test still failed on a
 Windows checkout with newline conversion, which the `.gitattributes` rule fixes.

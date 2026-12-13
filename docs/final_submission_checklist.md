@@ -115,7 +115,7 @@ technical accuracy. No live cloud session is required for the demonstration.
   acceptance record `9245fd8`.
 - Authorship preserved: Aryan's report/demo commit `aa736fd`; Harshit's method,
   results, provenance and integration commits remain separate in history.
-- Verification: 26 unit/integration tests pass; CPU replay succeeds; local
+- Verification: 29 unit/integration tests pass; CPU replay succeeds; local
   Markdown links resolve; report source builds to a visually inspected seven-page
   PDF with genuine qualitative evidence.
 - Still open: final on-camera video recording/upload/permission check, real video

@@ -15,6 +15,11 @@ mkdir -p paper/build
 tectonic -X compile paper/main.tex --outdir paper/build
 ```
 
+`paper/IEEEtran.cls` (v1.8b) and `paper/IEEEtran.bst` (v1.14) are vendored
+unchanged under the LaTeX Project Public License from the Tectonic/TeX bundle.
+Keeping them beside `main.tex` removes the report's IEEE-template dependency on
+live CTAN access. Other standard LaTeX packages listed below are still required.
+
 If `tectonic` is not on `PATH`, use any standard LaTeX installation that
 provides `IEEEtran`, `amsmath`, `booktabs`, `graphicx`, `hyperref` and `xcolor`.
 

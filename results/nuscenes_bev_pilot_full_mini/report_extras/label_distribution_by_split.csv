@@ -1,0 +1,4 @@
+split,scene_count,keyframe_count,STOP,SLOW_OR_YIELD,MAINTAIN,ACCELERATE,LEFT,RIGHT
+calibration,6,218,24,11,143,27,6,7
+validation,2,73,37,0,36,0,0,0
+test,2,73,36,0,29,7,1,0

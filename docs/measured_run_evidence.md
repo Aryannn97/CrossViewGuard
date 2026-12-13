@@ -37,8 +37,16 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
 The first command must print the pinned SHA-256. The second performs CPU-only
-replay; it does not call Qwen. The December 12, 2026 verification completed with
-26/26 tests passing.
+replay; it does not call Qwen. The December 13, 2026 verification completed with
+29/29 tests passing.
+
+Seven additional report tables are generated deterministically from the same
+frozen CSV under
+[`results/nuscenes_bev_pilot_full_mini/report_extras/`](../results/nuscenes_bev_pilot_full_mini/report_extras/).
+Their sidecar pins the source and output SHA-256 values. The equal-coverage
+accepted-error comparison is 167/228 for confidence ranking versus 163/228 for
+the pilot gate; its exact paired accepted-wrong test is not significant
+(`p=0.7620`). This is a selection comparison, not a BEV correction result.
 
 ## Exact replay summary
 

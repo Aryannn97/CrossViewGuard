@@ -22,7 +22,7 @@
 - All eight bibliography entries were checked against primary publication
   pages. BEV-InMLLM authorship/venue and DriveLM's ECCV metadata were corrected.
 - A fresh December 12 audit verified the score SHA-256, reproduced the CPU demo,
-  passed all 26 tests, rebuilt the IEEE PDF, and visually inspected every page.
+  passed all 29 tests, rebuilt the IEEE PDF, and visually inspected every page.
   The PDF remains a review draft only because the hosted video URL is pending.
 
 ## December 9 final-integration status
@@ -32,8 +32,12 @@
 - Harshit's follow-up commit `79c2193` corrects the recorded-score provenance,
   identifies the original score-archive commit, refreshes the repository map,
   and adds a regression test for the evidence SHA-256.
-- `PYTHONPATH=src python3 -m unittest discover -s tests -v` passes all 26 tests,
+- `PYTHONPATH=src python3 -m unittest discover -s tests -v` passes all 29 tests,
   including independent archive-tampering and split/accounting regressions.
+- Seven deterministic report exports now live under
+  `results/nuscenes_bev_pilot_full_mini/report_extras/`, with source/output
+  hashes and byte-identical regeneration tests. The exact paired
+  accepted-wrong comparison at equal coverage gives `p=0.7620`.
 - `python3 scripts/run_local_demo.py` reproduces the 364-keyframe results and
   central negative finding without a GPU or fresh VLM inference.
 - The seven-page IEEE report builds from source with Tectonic; its quantitative

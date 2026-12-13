@@ -1,0 +1,24 @@
+{
+  "evidence_type": "deterministic derivations from frozen recorded VLM scores; no new inference",
+  "source_csv": "results/nuscenes_bev_pilot_full_mini/nuscenes_bev_pilot_scores.csv",
+  "source_csv_sha256": "78b9cb59edfddd4ab21ef3806a6840bca6ca9e65024aa2bbc10bea99ac990833",
+  "score_archive_commit": "88fde33694a8583a2e5682ae73f49ba61ade217f",
+  "generator": "scripts/generate_report_extras.py",
+  "gate_fit_split": "calibration",
+  "threshold_selection_split": "validation",
+  "evaluation_split": "test",
+  "output_sha256": {
+    "per_scene_test_accuracy.csv": "003303877546d2075eefcc482dd444db74d53c32699af7a21c90ce06bdf6a050",
+    "label_distribution_by_split.csv": "781c21b9315e01baf26a21e571b8ad9edeb22af7d67570eee9039553b991f08b",
+    "prediction_distribution_test.csv": "c1f6b4cd000f446ad136fd7fde8d665bbd120b58d30a576a8ff866374bb99b91",
+    "confidence_distribution.csv": "6609b51d2adb7c715806e5119ec7c6a11bfc66bee54c64487270d17ab0ddb428",
+    "confusion_clean_camera_test.csv": "7b3eb0129b25a579571b3621a4de1e7be0bb3c47b81ae39614f72ac03d893284",
+    "reliability_bins.csv": "223b1c32ae52825f7b6fb2ebdbae121964f5624c17cbfa6f5d9d1f9333f92a8e",
+    "mcnemar_b4_vs_confidence.json": "44c7c2ffce3483d91492d1a594a440d6bc92d62e395fa744ec589ec17ef41fa9"
+  },
+  "notes": [
+    "Camera conditions are paired observations of the same keyframes.",
+    "BEV distributions are deduplicated to one score per keyframe.",
+    "Weak future-motion labels are not human driving-intent or safety labels."
+  ]
+}
