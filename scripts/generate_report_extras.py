@@ -206,7 +206,7 @@ def generate(source: Path = SOURCE, output: Path = DEFAULT_OUTPUT) -> dict:
         "bev_confidence_threshold": 0.6,
     }
     (output / "mcnemar_b4_vs_confidence.json").write_text(
-        json.dumps(mcnemar, indent=2) + "\n", encoding="utf-8")
+        json.dumps(mcnemar, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     output_files = [
         "per_scene_test_accuracy.csv", "label_distribution_by_split.csv",
@@ -216,7 +216,7 @@ def generate(source: Path = SOURCE, output: Path = DEFAULT_OUTPUT) -> dict:
     ]
     provenance = {
         "evidence_type": "deterministic derivations from frozen recorded VLM scores; no new inference",
-        "source_csv": str(source.relative_to(ROOT)),
+        "source_csv": source.relative_to(ROOT).as_posix(),
         "source_csv_sha256": source_hash,
         "score_archive_commit": manifest["score_archive_commit"],
         "generator": "scripts/generate_report_extras.py",
@@ -230,7 +230,7 @@ def generate(source: Path = SOURCE, output: Path = DEFAULT_OUTPUT) -> dict:
             "Weak future-motion labels are not human driving-intent or safety labels.",
         ],
     }
-    (output / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+    (output / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8", newline="\n")
     return provenance
 
 
