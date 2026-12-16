@@ -10,11 +10,12 @@ on 45 triggered rows, and 41 of those agreements are wrong, so agreement is not
 a usable reliability signal here. The apparent error reduction of conditional
 routing, 71.5\% accepted error at 78.1\% coverage against 75.0\% at full
 coverage, comes from gate-based abstention rather than cross-view correction;
-at matched coverage it amounts to four fewer errors out of 228, which an exact
-paired test does not distinguish from chance ($p=0.76$). Disaggregating the
+at matched coverage it amounts to only four fewer errors out of 228.
+Disaggregating the
 held-out split explains the low absolute accuracy: one of its two scenes
 carries the STOP proxy on all 36 of its keyframes, and clean camera accuracy
 differs sharply across the two scenes, 59.5\% against 16.7\%. We trace the
-verifier failure to concrete, inspectable causes, including a single prompt
+verifier failure to concrete configuration defects, including a single prompt
 shared by both modalities that misdescribes the BEV layout, and we release a
-reproducible CPU replay harness over the frozen scores.
+reproducible CPU replay harness over the frozen scores. The causal effects of
+these defects remain untested; this pilot does not establish driving safety.

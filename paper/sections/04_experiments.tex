@@ -91,10 +91,14 @@ features; confidence plus margin; and all four pilot features. AUROC is
 measured once on held-out test rows. We also compare condition-specific B0 and
 B4 behavior, match confidence-only selection to B4's accepted-row count, and
 sweep thresholds selected from validation risk. We additionally disaggregate
-every held-out metric by test scene, tabulate the predicted-action distribution
+input accuracy by test scene, tabulate the predicted-action distribution
 per condition, and compare B4 against matched-coverage confidence-only
-selection with an exact two-sided paired binomial test over discordant accepted
-rows. No new VLM inference is used.
+selection. A row-wise exact paired-binomial calculation is included only as
+a nominal diagnostic: repeated conditions and temporal neighbors violate its
+independent-pairs assumption. It is not a scene-level significance test.
+No new VLM inference is used. We do not rerun driving-specialized models such
+as DriveLM or BEV-VLM on this proxy task; the experimental baselines isolate
+routing choices around one frozen backbone, not state-of-the-art model quality.
 
 \subsection{Reproducible local demonstration}
 The CPU entrypoint from the repository root is
@@ -102,7 +106,9 @@ The CPU entrypoint from the repository root is
 python scripts/run\_local\_demo.py
 \end{quote}
 It refits the gate, evaluates B0--B4, and regenerates ablations and vector plots from the
-committed expanded CSV. It needs neither model weights nor a GPU. Its separate
+committed expanded CSV. It needs neither model weights nor a GPU. The report
+uses repository snapshot \href{https://github.com/Aryannn97/CrossViewGuard/tree/3dec4c0}{\texttt{3dec4c0}};
+the manifest pins the measured score archive by SHA-256. Its separate
 output directory includes source-score hashes, logs, and a summary. Synthetic
 policy demonstrations remain separately labeled examples of assumed behavior;
 their numbers are not evidence for the results below. Future raw-image reruns

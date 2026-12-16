@@ -28,9 +28,13 @@ route, or temporal context may contribute, but their effects were not isolated.
 The held-out split contains two scenes, and they behave very differently.
 Table~\ref{tab:per-scene} and Fig.~\ref{fig:per-scene} disaggregate every
 input condition by scene. On \texttt{scene-1077}, clean camera accuracy is
-59.5\%, above the 49.3\% aggregate majority rate. On \texttt{scene-1100}, whose
+59.5\%. On \texttt{scene-1100}, whose
 36 keyframes all carry the STOP proxy, clean accuracy is 16.7\% and both the
 blurred camera and the actor-box BEV are correct on no frame at all.
+For context, each scene's own majority-label reference is 78.4\% (29/37,
+always MAINTAIN) and 100\% (36/36, always STOP), respectively. Both clean
+accuracies are below these within-scene references. These are descriptive
+references computed from test labels, not additional trained or tuned policies.
 Figs.~\ref{fig:inputs} and~\ref{fig:genuine-failure} show one real keyframe
 from each scene under all four camera conditions, with the recorded decision
 for every input.
@@ -38,7 +42,7 @@ for every input.
 \begin{table}[tb]
 \centering
 \caption{Held-out accuracy disaggregated by test scene. The reported aggregate
-is an average over two dissimilar scenes, not a stable population estimate.}
+pools frames from two dissimilar scenes, not a stable population estimate.}
 \label{tab:per-scene}
 \begin{tabular}{lrr}
 \toprule
@@ -85,10 +89,12 @@ over two such scenes cannot support a generalization claim in either direction.
 
 The confusion matrix in Fig.~\ref{fig:confusion} sharpens this. The clean
 camera branch is not uniformly weak: it recovers MAINTAIN on 22 of 29 frames.
-It recovers none of the 7 ACCELERATE frames and only 6 of 36 STOP frames,
-answering the remainder with SLOW/YIELD or MAINTAIN. MAINTAIN is also the
-dominant calibration label, so the branch performs best on the class its
-fitting distribution favored.
+It recovers none of the 7 ACCELERATE frames and only 6 of 36 STOP frames;
+the remaining STOP frames receive 17 SLOW/YIELD, 11 MAINTAIN, and 2
+ACCELERATE predictions. MAINTAIN is also the
+dominant calibration label, but the VLM is frozen: calibration labels train
+the error gate, not the camera scorer. This association is not evidence that
+our calibration split caused the model's action preference.
 
 
 \subsection{Policy comparison and compute}
@@ -154,10 +160,10 @@ prevents interpreting an aggregate selection effect as uniform robustness.
 
 Fig.~\ref{fig:prediction-mix} shows where the predictions actually go. Under
 Gaussian blur the camera branch answers ACCELERATE on 72 of 73 keyframes, and
-the actor-box BEV answers ACCELERATE on 72 of 73 keyframes independently.
+the separately scored actor-box BEV also answers ACCELERATE on 72 of 73 keyframes.
 Neither branch ever predicts LEFT or RIGHT on any test row, in any condition.
 Two near-constant predictors that have collapsed onto the same constant will
-agree frequently and carry no joint information, which is the mechanism behind
+agree frequently without useful discrimination in this pilot, consistent with
 the 41 wrong agreements reported in Section~\ref{sec:failure}. Agreement
 between branches is only evidence when the branches are capable of
 disagreeing for input-dependent reasons.
@@ -180,14 +186,14 @@ failures but does not provide reliable calibrated error probabilities.
 Fig.~\ref{fig:reliability} shows the shape of that miscalibration: in the two
 most populated bins, covering 181 of 292 rows, the gate predicts risk near
 0.55 and 0.65 while the observed error rate is 0.82 and 0.88. The gate is
-systematically underestimates how often the camera branch is wrong, so
+systematically underestimating how often the camera branch is wrong, so
 its output must be treated as a ranking score and not as a probability.
 
 \begin{figure}[tb]
   \centering
   \includegraphics[width=\columnwidth]{reliability.pdf}
   \caption{Reliability of the fitted risk gate on held-out rows. Points sit
-  above the diagonal across the populated range, so the gate systematically underestimates the camera branch's error rate.}
+  above the diagonal in the most populated bins, exposing underestimation of the camera branch's error rate.}
   \label{fig:reliability}
 \end{figure}
 
@@ -198,8 +204,12 @@ error counts are directly comparable. B4 makes 163 accepted errors against 167.
 On the 172 rows both policies accept, both return the same camera action, so
 the comparison measures selection and not prediction correction. Of the 98
 discordant rows, 51 favor B4 and 47 favor confidence-only. An exact two-sided
-paired binomial test gives $p=0.76$. The four-error difference is not
-distinguishable from chance, and no claim of a selection benefit is supported.
+paired binomial calculation gives a nominal $p=0.76$ for the binary endpoint
+``accepted and wrong.'' However, the paired rows are temporally correlated
+and repeat each frame under four conditions, violating the independent-pairs
+assumption. The value is a diagnostic calculation, not a valid population-level
+significance guarantee. We therefore report the four-error difference
+descriptively and make no claim of a generalizable selection benefit.
 
 \subsection{Routing sweep}
 
