@@ -3,17 +3,26 @@
 The report uses an IEEE conference layout and separate section files so both
 team members can work without editing the same prose file.
 
-The completed prose is a **review draft** of the existing negative-results
-study. Its remaining publication blocker is the real narrated video URL and
-team review. The old proposal title's calibrated-abstention goal is not
-presented as an achieved result in the current title.
+The submission PDF is `CrossViewGuard_Final_Report.pdf`. Its first page links
+the repository and genuine recorded demo, https://youtu.be/6v2EIIZlPgQ.
+The previous `CrossViewGuard-report-review.pdf`, where present in Git, is
+historical review material and is omitted from the final source archive; do not
+submit that older draft. The original proposal's calibration
+goal is not presented as an achieved result.
 
 Build from the repository root:
 
 ```bash
 mkdir -p paper/build
 tectonic -X compile paper/main.tex --outdir paper/build
+python scripts/embed_report_fonts.py paper/build/main.pdf paper/CrossViewGuard_Final_Report.pdf
 ```
+
+The second step requires Ghostscript (`gs` or `gswin64c`). It embeds the
+standard Helvetica fonts used inside vector figures, retaining vector paths,
+image resolution and clickable links. The delivered final PDF has all fonts
+embedded; recompiling LaTeX alone preserves the content but not that final
+font-embedding pass.
 
 `paper/IEEEtran.cls` (v1.8b) and `paper/IEEEtran.bst` (v1.14) are vendored
 unchanged under the LaTeX Project Public License from the Tectonic/TeX bundle.
@@ -36,11 +45,12 @@ This does not run a model. The main demo and tests require no reportlab/GPU
 packages. `figures/architecture.svg` and the PDF share the same drawing code.
 `docs/assets/crossviewguard_architecture.svg` mirrors the current architecture;
 the older PNG and its legacy generator preserve proposal artwork and are not
-used in the report or video plan. Four vector figures and one full-width,
-result-oriented nuScenes case study appear in the seven-page report. The case
-study enlarges the genuine clean camera mosaic, corrupted mosaic, actor-box BEV
-and recorded decision trace; `figures/failure_cases.svg` provides an additional
-score-level diagnostic for the README/video evidence package.
+used in the report. The final report combines vector quantitative diagnostics
+and architecture with two full-width genuine nuScenes input panels and their
+recorded decision traces. `figures/failure_cases.svg` provides an additional
+score-level diagnostic. Run `python scripts/generate_report_extras.py` to
+regenerate the additional per-scene, distribution and reliability tables;
+these consume frozen scores and do not run a model.
 
 The qualitative input panel is regenerated separately from the official
 nuScenes v1.0-mini archive and the frozen score CSV:

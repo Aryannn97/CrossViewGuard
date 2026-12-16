@@ -14,9 +14,9 @@ effect came from abstention, not successful cross-view correction.
 | B0 forced camera | 100.0% | 75.0% | 0.0% |
 | B4 conditional verification | 78.1% | 71.5% | 21.9% |
 
-**Links:** [report review PDF](paper/CrossViewGuard-report-review.pdf) ·
+**Links:** [final report PDF](paper/CrossViewGuard_Final_Report.pdf) ·
 [public repository](https://github.com/Aryannn97/CrossViewGuard) ·
-video link to be added
+[video demo](https://youtu.be/6v2EIIZlPgQ)
 
 Reproduce the committed evidence on CPU—these commands replay frozen scores;
 they do not rerun Qwen inference:
@@ -39,7 +39,7 @@ original subtitle above records the proposal; calibration and a semantic/map-awa
 verifier were not achieved. The current report is titled *CrossViewGuard: A
 Negative-Results Study of Conditional BEV Verification for Driving VLMs*.
 
-- [IEEE report](paper/CrossViewGuard-report-review.pdf): sections, references
+- [IEEE report](paper/CrossViewGuard_Final_Report.pdf): sections, references
   and vector figures.
 - [LaTeX source and build instructions](paper/README.md).
 - [Independent failure analysis](docs/pilot_failure_analysis.md) and
@@ -164,7 +164,7 @@ that were not achieved.
 CrossViewGuard/
 |-- configs/       # measured-pilot manifest and recorded-score provenance
 |-- docs/          # protocol, data notes, analysis and evidence assets
-|-- paper/         # IEEE LaTeX source, bibliography, vector figures and review PDF
+|-- paper/         # IEEE LaTeX source, bibliography, vector figures and final PDF
 |-- results/       # committed score exports, metrics, ablations and vector plots
 |-- scripts/       # inference, CPU replay, evaluation, analysis and figure generation
 |-- src/           # reusable routing policy and metric primitives
@@ -241,9 +241,9 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 The repository contains the policy primitive, synthetic studies, an evaluator for **precomputed** camera/BEV scores, and an exploratory nuScenes-mini pilot runner. The pilot builds six-view camera mosaics, controlled camera corruptions, weak trajectory-derived labels, and an annotation-derived actor-box BEV; frozen Qwen scores both modalities. The mini split has only ten scenes, labels are motion proxies, and no HD map expansion is included. The evaluator fits a small logistic error-risk gate on calibration rows, selects its trigger threshold on validation, and reports test metrics. In the current pilot the gate is poorly calibrated and conditional verification does not meaningfully reduce error. None of this is safety validation or a well-powered benchmark. See [the protocol and measured results](docs/nuscenes_bev_pilot.md).
 
-The score evaluator checks schema and scene leakage; it does not itself generate VLM scores. The pilot runner is separate and writes a paired camera/BEV score CSV. There are no model checkpoints or driving images in this repository. The recorded pilot used [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct); fresh inference requires a compatible GPU runtime and legally obtained data.
+The score evaluator checks schema and scene leakage; it does not itself generate VLM scores. The pilot runner is separate and writes a paired camera/BEV score CSV. Model checkpoints and the full raw dataset are not included; selected genuine reconstructed image panels are included under `docs/assets/evidence/`. The recorded pilot used [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct); fresh inference requires a compatible GPU runtime and legally obtained data.
 
-Dataset starting points are the [DriveBench QA annotations](https://huggingface.co/datasets/drive-bench/arena), its [official image/data preparation instructions](https://github.com/worldbench/DriveBench/blob/main/docs/DATA_PREPAER.md), and the [official nuScenes download/tutorial site](https://www.nuscenes.org/tutorials/nuscenes_tutorial.html). These sources have separate image/annotation access and use terms; read [the feasibility note](docs/dataset_feasibility.md) before combining them. No dataset content is vendored here.
+Dataset starting points are the [DriveBench QA annotations](https://huggingface.co/datasets/drive-bench/arena), its [official image/data preparation instructions](https://github.com/worldbench/DriveBench/blob/main/docs/DATA_PREPAER.md), and the [official nuScenes download/tutorial site](https://www.nuscenes.org/tutorials/nuscenes_tutorial.html). These sources have separate image/annotation access and use terms; read [the feasibility note](docs/dataset_feasibility.md) before combining them. The full datasets are not vendored here; the selected reconstructed evidence panels noted above are included.
 
 ## Reproducible policy demonstration
 
