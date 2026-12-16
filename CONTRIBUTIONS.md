@@ -27,28 +27,22 @@ rewrite or conceal the original commits.
 - Added genuine nuScenes qualitative evidence with source/output hashes,
   rubric-aligned evidence mapping, and the readable clean/blur/BEV failure
   trace (`scripts/export_nuscenes_evidence.py`, `docs/assets/evidence/`;
-  commits `264c88d`, `e00824a`).
+  commits `830d2f0`, `286d9e5`).
 - Led technical integration, reproducibility checks, branch integration, and the
   methodology/results accuracy review (`ce9a1f3`, `79c2193`, `9245fd8`).
 
 ## Aryan Manish Dandwekar
 
 - Created the initial project scope, proposal, literature survey, novelty
-  audit, architecture concept, package skeleton, and routing-policy foundation
-  (`proposal/`, `docs/literature_survey.md`,
-  `docs/ai_novelty_feasibility_audit.md`, `src/crossviewguard/decision.py`;
-  commits `b5826cb`, `38b4693`).
+  analysis, architecture concept, package skeleton, and routing-policy
+  foundation (`src/crossviewguard/decision.py`; commits `b5826cb`, `38b4693`).
 - Produced the first complete conference-style negative-results report and its
-  source sections, bibliography, vector figures, failure analysis, delivery
-  plan, checklist, and video storyboard (`paper/`, `video/`,
-  `docs/pilot_failure_analysis.md`; commit `aa736fd`).
+  source sections, bibliography, vector figures, and failure analysis
+  (`paper/`, `docs/pilot_failure_analysis.md`; commit `aa736fd`).
 - Added the fail-closed recorded-score provenance verifier, split/accounting
-  regressions, repository audit, and refreshed documentation
-  (`scripts/verify_recorded_provenance.py`, `tests/test_recorded_provenance.py`,
-  `docs/submission_audit.md`; commit `2655e18`).
-- Owns final narrative review, references, video recording/editing/upload, and
-  final-link publication. Those human-dependent items are recorded as pending
-  until the corresponding commits and accessible URL exist.
+  regressions, and refreshed documentation
+  (`scripts/verify_recorded_provenance.py`, `tests/test_recorded_provenance.py`;
+  commit `4fabde2`).
 
 ## Joint review and final delivery
 
