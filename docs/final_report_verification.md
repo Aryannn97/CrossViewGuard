@@ -3,9 +3,12 @@
 ## Source snapshot and scope
 
 The repository was fetched without authentication and inspected at `3dec4c0` on
-`main`. This delivery revises its LaTeX paper and README locally. No commits,
-pushes, PR changes or Canvas submissions were performed. The original measured
-scores and committed result exports remain unchanged.
+`main`, and the LaTeX paper and README were revised locally; the audit itself
+made no commits or pushes. Those revisions were published afterwards, on
+December 15, through
+[PR #2](https://github.com/Aryannn97/CrossViewGuard/pull/2) (merge commit
+`2b816d3`). No Canvas submission has been performed or verified. The original
+measured scores and committed result exports remain unchanged.
 
 The final rubric asks for report PDF, repository URL and video URL. Earlier
 proposal/planning files intentionally removed from current Git do not need to
@@ -102,16 +105,25 @@ A fresh YouTube metadata check independently returned 117 seconds and Unlisted
 status. Continuous on-camera speech/name visibility and logged-out playback
 remain manual checks, not certified requirements.
 
+## Publication
+
+Two report-extras tests failed on Windows during publication, as did two tests
+on unmodified `3dec4c0`: Git converted line endings on checkout, and the
+generator wrote backslash paths and CRLF JSON. Commit `8dac757` fixed the
+generator and `.gitattributes` without changing scores or results. A fresh
+Windows clone of `main` at `2b816d3` (Python 3.12) then passed the provenance
+check, CPU replay and all 29 tests. Its final report PDF has SHA-256
+`6d2b70212a83176f6b3727896c09ebe541fcc4ba7700d720b9c94e3ef2a460a1`, and the
+README's local links resolve. The README links the final PDF and the video; the
+old review PDF remains in the repository as historical material.
+
 ## Remaining delivery actions
 
 1. Both teammates approve the final manuscript and its claim boundaries.
-2. Apply/upload the source package and final PDF to the repository if desired;
-   the public repository still has its old review PDF/video placeholder until
-   those changes are published. The package's README points to the new PDF.
-3. Check the real video in a private/logged-out browser, time on-camera speech
+2. Check the real video in a private/logged-out browser, time on-camera speech
    and visible name, and confirm <=120 seconds. Do not fabricate a compliance
    assertion if any requirement is unmet.
-4. Submit the final PDF plus the repository and genuine video URLs to Canvas.
+3. Submit the final PDF plus the repository and genuine video URLs to Canvas.
    No official Canvas submission or receipt has been verified in this audit.
 
 ## Key limitations intentionally retained
